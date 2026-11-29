@@ -1406,17 +1406,23 @@ export const TRANSLATIONS = {
 }
 
 const CATEGORY_ID_MAP = {
-  'alam & curug': 'Taman & Alam',
-  'taman & alam': 'Taman & Alam',
+  semua: 'Semua',
+  'alam & curug': 'Alam & Curug',
+  'taman kota': 'Taman Kota',
+  'rekreasi & wahana': 'Rekreasi & Wahana',
+  kuliner: 'Kuliner',
+  'edukasi & budaya': 'Edukasi & Budaya',
 }
 
 const CATEGORY_EN_MAP = {
   semua: 'All',
-  'alam & curug': 'Parks & Nature',
+  'alam & curug': 'Nature & Waterfalls',
+  'taman kota': 'City Parks',
+  'rekreasi & wahana': 'Recreation & Rides',
   'taman & alam': 'Parks & Nature',
   'wisata alam': 'Nature',
-  'ruang publik': 'Public Space',
-  'rekreasi keluarga': 'Family Recreation',
+  'ruang publik': 'City Parks',
+  'rekreasi keluarga': 'Recreation & Rides',
   agrowisata: 'Agrotourism',
   kuliner: 'Culinary',
   belanja: 'Shopping',

@@ -70,9 +70,9 @@
                                     name="category"
                                     class="liquid-glass-input min-h-[44px] w-full rounded-xl px-3.5 py-2.5 pr-9 text-[13.5px] appearance-none"
                                 >
-                                    <option value="Alam & Curug" {{ old('category', $spot->category) == 'Alam & Curug' ? 'selected' : '' }} class="bg-[#161D15] text-[#F5F2EB]">Alam & Curug</option>
-                                    <option value="Kuliner" {{ old('category', $spot->category) == 'Kuliner' ? 'selected' : '' }} class="bg-[#161D15] text-[#F5F2EB]">Kuliner</option>
-                                    <option value="Edukasi & Budaya" {{ old('category', $spot->category) == 'Edukasi & Budaya' ? 'selected' : '' }} class="bg-[#161D15] text-[#F5F2EB]">Edukasi & Budaya</option>
+                                    @foreach(($allowedCategories ?? ['Alam & Curug', 'Taman Kota', 'Rekreasi & Wahana', 'Kuliner', 'Edukasi & Budaya']) as $catOpt)
+                                        <option value="{{ $catOpt }}" {{ old('category', $spot->category) == $catOpt ? 'selected' : '' }} class="bg-[#161D15] text-[#F5F2EB]">{{ $catOpt }}</option>
+                                    @endforeach
                                 </select>
                                 <svg
                                     width="14"

@@ -17,6 +17,8 @@ class AdminTouristSpotController extends Controller
 
     private const ALLOWED_CATEGORIES = [
         'Alam & Curug',
+        'Taman Kota',
+        'Rekreasi & Wahana',
         'Kuliner',
         'Edukasi & Budaya',
     ];
@@ -51,14 +53,13 @@ class AdminTouristSpotController extends Controller
             'avgRating' => $averageRating,
         ];
 
-        $categoriesCount = [
-            'Semua' => $totalSpots,
-            'Alam & Curug' => TouristSpot::where('category', 'Alam & Curug')->count(),
-            'Kuliner' => TouristSpot::where('category', 'Kuliner')->count(),
-            'Edukasi & Budaya' => TouristSpot::where('category', 'Edukasi & Budaya')->count(),
-        ];
+        $allowedCategories = self::ALLOWED_CATEGORIES;
+        $categoriesCount = ['Semua' => $totalSpots];
+        foreach ($allowedCategories as $catName) {
+            $categoriesCount[$catName] = TouristSpot::where('category', $catName)->count();
+        }
 
-        return view('admin.spots.index', compact('spots', 'category', 'search', 'totalSpots', 'categoriesCount', 'stats'));
+        return view('admin.spots.index', compact('spots', 'category', 'search', 'totalSpots', 'categoriesCount', 'allowedCategories', 'stats'));
     }
 
     /**
@@ -67,7 +68,8 @@ class AdminTouristSpotController extends Controller
     public function create()
     {
         $totalSpots = TouristSpot::count();
-        return view('admin.spots.create', compact('totalSpots'));
+        $allowedCategories = self::ALLOWED_CATEGORIES;
+        return view('admin.spots.create', compact('totalSpots', 'allowedCategories'));
     }
 
     /**
@@ -77,7 +79,7 @@ class AdminTouristSpotController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'category' => 'required|string|in:Alam & Curug,Kuliner,Edukasi & Budaya',
+            'category' => 'required|string|in:' . implode(',', self::ALLOWED_CATEGORIES),
             'latitude' => 'required|numeric|between:-90,90',
             'longitude' => 'required|numeric|between:-180,180',
             'address' => 'nullable|string|max:500',
@@ -183,7 +185,9 @@ class AdminTouristSpotController extends Controller
         $returnQuery = $this->formatRawListParams($returnContext);
         $backToListUrl = route('admin.spots.index', $returnQuery);
 
-        return view('admin.spots.edit', compact('spot', 'totalSpots', 'returnQuery', 'backToListUrl'));
+        $allowedCategories = self::ALLOWED_CATEGORIES;
+
+        return view('admin.spots.edit', compact('spot', 'totalSpots', 'allowedCategories', 'returnQuery', 'backToListUrl'));
     }
 
     /**
@@ -196,7 +200,7 @@ class AdminTouristSpotController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'category' => 'required|string|in:Alam & Curug,Kuliner,Edukasi & Budaya',
+            'category' => 'required|string|in:' . implode(',', self::ALLOWED_CATEGORIES),
             'latitude' => 'required|numeric|between:-90,90',
             'longitude' => 'required|numeric|between:-180,180',
             'address' => 'nullable|string|max:500',

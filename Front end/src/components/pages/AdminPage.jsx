@@ -4,6 +4,8 @@ import AdminLocationPickerMap from '../map/AdminLocationPickerMap'
 import SafeImage from '../ui/SafeImage'
 import SabahMascot from '../ui/SabahMascot'
 import AdminMascotFeedback from '../ui/AdminMascotFeedback'
+import CategoryIcon from '../ui/CategoryIcon'
+import { ALL_CATEGORY, DESTINATION_CATEGORIES } from '../ui/categories'
 import { useAdminLocations } from '../../hooks/useAdminLocations'
 import { useAdminMascotFeedback } from '../../hooks/useAdminMascotFeedback'
 import { clearAuthStorage } from '../../utils/api'
@@ -43,7 +45,7 @@ function loadSavedAdminFilter() {
   return { query: '', category: 'Semua' }
 }
 
-const BASE_CATEGORIES = ['Alam & Curug', 'Kuliner', 'Edukasi & Budaya']
+const BASE_CATEGORIES = DESTINATION_CATEGORIES
 
 const WEEKDAYS = [
   { id: 'Senin', short: 'Sen' },
@@ -1202,8 +1204,8 @@ function AdminPage({ onLocationsMutated, onLogout }) {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                {['Semua', ...categoryOptions].map((cat) => {
+              <div className="no-scrollbar flex items-center gap-2.5 overflow-x-auto pr-5 md:flex-wrap md:overflow-visible md:pr-0">
+                {[ALL_CATEGORY, ...categoryOptions].map((cat) => {
                   const active = selectedCategoryFilter === cat
                   const count = categoryCounts[cat] ?? 0
                   return (
@@ -1212,13 +1214,16 @@ function AdminPage({ onLocationsMutated, onLogout }) {
                       type="button"
                       aria-pressed={active}
                       onClick={() => setSelectedCategoryFilter(cat)}
-                      className={`min-h-[36px] rounded-xl border px-3.5 text-[12px] font-semibold tabular-nums transition-colors ${
+                      className={`inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border px-3.5 text-[12px] font-semibold tabular-nums transition-colors ${
                         active
                           ? 'border-[#EBF0EB] bg-[#EBF0EB] text-[#161E16]'
                           : 'border-white/15 bg-white/[0.05] text-[#C8D3C8] hover:border-white/30 hover:text-[#EBF0EB]'
                       }`}
                     >
-                      {tCategory(cat)} ({count})
+                      <CategoryIcon category={cat} isActive={active} className="h-3.5 w-3.5" />
+                      <span>
+                        {tCategory(cat)} ({count})
+                      </span>
                     </button>
                   )
                 })}

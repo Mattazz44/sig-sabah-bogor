@@ -239,8 +239,10 @@ class TouristSpotSeeder extends Seeder
     }
 
     /**
-     * Memetakan kategori dataset mentah ke 3 kategori utama SIG Sabah:
+     * Memetakan kategori dataset mentah ke 5 kategori utama SIG Sabah:
      * - 'Alam & Curug'
+     * - 'Taman Kota'
+     * - 'Rekreasi & Wahana'
      * - 'Kuliner'
      * - 'Edukasi & Budaya'
      */
@@ -250,22 +252,39 @@ class TouristSpotSeeder extends Seeder
         $sub = mb_strtolower(trim($subCategory));
         $nm  = mb_strtolower(trim($name));
 
-        if (str_contains($cat, 'kuliner') || str_contains($cat, 'belanja') || 
-            str_contains($sub, 'kuliner') || str_contains($sub, 'pasar') || 
+        if (str_contains($cat, 'kuliner') || str_contains($cat, 'belanja') ||
+            str_contains($sub, 'kuliner') || str_contains($sub, 'pasar') ||
             str_contains($nm, 'pasar') || str_contains($nm, 'kuliner') || str_contains($nm, 'mall')) {
             return 'Kuliner';
         }
 
-        if (str_contains($cat, 'sejarah') || str_contains($cat, 'budaya') || 
-            str_contains($cat, 'edukasi') || str_contains($cat, 'landmark') || 
-            str_contains($cat, 'kampung') || str_contains($sub, 'heritage') || 
-            str_contains($sub, 'monumen') || str_contains($sub, 'museum') || 
-            str_contains($nm, 'museum') || str_contains($nm, 'prasasti') || 
+        if (str_contains($cat, 'sejarah') || str_contains($cat, 'budaya') ||
+            str_contains($cat, 'edukasi') || str_contains($cat, 'landmark') ||
+            str_contains($cat, 'kampung') || str_contains($sub, 'heritage') ||
+            str_contains($sub, 'monumen') || str_contains($sub, 'museum') ||
+            str_contains($nm, 'museum') || str_contains($nm, 'prasasti') ||
             str_contains($nm, 'tugu') || str_contains($nm, 'istana') || str_contains($nm, 'makam')) {
             return 'Edukasi & Budaya';
         }
 
-        // Default untuk wisata alam, ruang publik, taman kota, curug, agrowisata, rekreasi keluarga/air
+        if (str_contains($cat, 'rekreasi') || str_contains($cat, 'wahana') ||
+            str_contains($sub, 'waterpark') || str_contains($sub, 'wahana') ||
+            str_contains($nm, 'waterpark') || str_contains($nm, 'waterboom') ||
+            str_contains($nm, 'marcopolo') || str_contains($nm, 'aquagame') ||
+            str_contains($nm, 'devoyage') || str_contains($nm, 'kolam renang') ||
+            str_contains($nm, 'swimming pool') || str_contains($nm, 'jbound') ||
+            str_contains($nm, 'kampoeng air') || str_contains($nm, 'sport club') ||
+            str_contains($nm, 'golf') || str_contains($nm, 'country club')) {
+            return 'Rekreasi & Wahana';
+        }
+
+        if (str_contains($cat, 'taman kota') || str_contains($cat, 'ruang publik') ||
+            str_contains($sub, 'taman kota') || str_starts_with($nm, 'taman ') ||
+            str_contains($nm, 'alun-alun') || str_contains($nm, 'alun alun')) {
+            return 'Taman Kota';
+        }
+
+        // Default untuk wisata alam, curug, danau, kebun botani, dan hutan kota
         return 'Alam & Curug';
     }
 

@@ -73,6 +73,13 @@
             background-color: #0D110F;
         }
 
+        .no-scrollbar {
+            scrollbar-width: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
         .apple-glass-card {
             background-color: #161D19;
             border: 1px solid rgba(242, 236, 225, 0.07);

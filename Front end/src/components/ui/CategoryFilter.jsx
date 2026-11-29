@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ALL_CATEGORY, CATEGORIES } from './categories'
+import CategoryIcon from './CategoryIcon'
 import { CheckIcon, StarIcon, XIcon } from './VectorIcons'
 import { usePreferences } from '../../utils/preferences'
 
@@ -141,13 +142,14 @@ export default function CategoryFilter({
               aria-controls="tourist-list"
               id={`filter-${cat.toLowerCase().replace(/[^a-z]+/g, '-')}`}
               onClick={() => onChange(cat)}
-              className={`relative flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3.5 text-xs font-medium transition-all duration-150 active:scale-[0.95] before:absolute before:-inset-y-1.5 before:inset-x-0 ${
+              className={`relative flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-xs font-medium transition-all duration-150 active:scale-[0.95] before:absolute before:-inset-y-1.5 before:inset-x-0 ${
                 isActive
                   ? 'apple-retro-cta font-semibold'
-                  : 'apple-retro-bevel border border-[rgba(244,239,230,0.14)] bg-white/[0.07] text-[#F5F2EB]/80 hover:bg-white/[0.13] hover:text-[#F5F2EB]'
+                  : 'apple-retro-bevel border border-[rgba(244,239,230,0.14)] bg-white/[0.07] text-[#F5F2EB]/85 hover:bg-white/[0.13] hover:text-[#F5F2EB]'
               }`}
             >
-              {tCategory(cat)}
+              <CategoryIcon category={cat} isActive={isActive} className="h-3.5 w-3.5" />
+              <span>{tCategory(cat)}</span>
             </button>
           )
         })}
@@ -196,13 +198,14 @@ export default function CategoryFilter({
                   type="button"
                   tabIndex={filterOpen ? 0 : -1}
                   onClick={() => onChange(cat)}
-                  className={`rounded-xl border px-2.5 py-1.5 text-[11.5px] font-medium transition-all duration-150 active:scale-[0.95] ${
+                  className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11.5px] font-medium transition-all duration-150 active:scale-[0.95] ${
                     selected
                       ? 'border-[#E2D7B5]/45 bg-white/[0.14] font-semibold text-[#E2D7B5]'
                       : 'border-white/10 bg-white/[0.05] text-[#EBF0EB] hover:bg-white/[0.1]'
                   }`}
                 >
-                  {tCategory(cat)}
+                  <CategoryIcon category={cat} isActive={selected} className="h-3 w-3" />
+                  <span>{tCategory(cat)}</span>
                 </button>
               )
             })}

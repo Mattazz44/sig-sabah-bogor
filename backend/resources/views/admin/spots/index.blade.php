@@ -10,11 +10,24 @@
         'free' => 0,
         'avgRating' => 0,
     ];
-    $pillCategories = [
-        'Semua' => 'Semua',
-        'Alam & Curug' => 'Alam & Curug',
-        'Kuliner' => 'Kuliner',
-        'Edukasi & Budaya' => 'Edukasi & Budaya',
+    $allowedList = $allowedCategories ?? [
+        'Alam & Curug',
+        'Taman Kota',
+        'Rekreasi & Wahana',
+        'Kuliner',
+        'Edukasi & Budaya',
+    ];
+    $pillCategories = ['Semua' => 'Semua'];
+    foreach ($allowedList as $catItem) {
+        $pillCategories[$catItem] = $catItem;
+    }
+    $categoryIconColors = [
+        'Semua' => 'text-[#F5F2EB]/75',
+        'Alam & Curug' => 'text-[#4ADE80]',
+        'Taman Kota' => 'text-[#A3E635]',
+        'Rekreasi & Wahana' => 'text-[#38BDF8]',
+        'Kuliner' => 'text-[#FB923C]',
+        'Edukasi & Budaya' => 'text-[#F472B6]',
     ];
     $currentListParams = array_filter([
         'category' => ($category && $category !== 'Semua') ? $category : null,
@@ -138,21 +151,35 @@
             </a>
         </div>
 
-        <!-- Baris Tab Kategori Minimalis (Garis Bawah Halus, Tanpa Kotak Putih Mencolok) -->
-        <div class="flex flex-col gap-2.5 border-b border-[#F2ECE1]/[0.08] sm:flex-row sm:items-center sm:justify-between">
-            <nav aria-label="Filter kategori wisata" class="-mb-px flex flex-wrap items-center gap-x-1 gap-y-0.5 sm:flex-nowrap sm:gap-x-2">
+        <!-- Baris Tab Kategori Minimalis dengan Horizontal Scroll & Ikon -->
+        <div class="flex flex-col gap-2.5 border-b border-[#F2ECE1]/[0.08] lg:flex-row lg:items-center lg:justify-between">
+            <nav aria-label="Filter kategori wisata" class="no-scrollbar -mb-px flex min-w-0 items-center gap-2.5 overflow-x-auto pr-5">
                 @foreach($pillCategories as $catValue => $catLabel)
                     @php
                         $isActive = ($category === $catValue) || (empty($category) && $catValue === 'Semua');
                         $count = $categoriesCount[$catValue] ?? 0;
+                        $iconColor = $categoryIconColors[$catValue] ?? 'text-[#F5F2EB]/70';
                     @endphp
                     <a
                         href="{{ route('admin.spots.index', ['category' => $catValue, 'q' => request('q')]) }}"
                         data-admin-category-pill
                         data-category-value="{{ $catValue }}"
                         aria-current="{{ $isActive ? 'page' : 'false' }}"
-                        class="relative inline-flex min-h-[42px] shrink-0 items-center gap-1.5 border-b-2 px-2.5 py-2 text-[13px] transition-colors sm:min-h-[44px] sm:px-3 sm:py-2.5 {{ $isActive ? 'border-[#8FB596] font-semibold text-[#F5F2EB]' : 'border-transparent font-medium text-[#F5F2EB]/55 hover:border-[#F2ECE1]/20 hover:text-[#F5F2EB]/90' }}"
+                        class="relative inline-flex min-h-[42px] shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-2.5 py-2 text-[13px] transition-colors sm:min-h-[44px] sm:px-3 sm:py-2.5 {{ $isActive ? 'border-[#8FB596] font-semibold text-[#F5F2EB]' : 'border-transparent font-medium text-[#F5F2EB]/55 hover:border-[#F2ECE1]/20 hover:text-[#F5F2EB]/90' }}"
                     >
+                        @if($catValue === 'Alam & Curug')
+                            <svg class="h-3.5 w-3.5 shrink-0 {{ $iconColor }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-7 10h4l-3 5h12l-3-5h4L12 3Z"/><path d="M12 18v3"/></svg>
+                        @elseif($catValue === 'Taman Kota')
+                            <svg class="h-3.5 w-3.5 shrink-0 {{ $iconColor }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="4"/><path d="M8 12v8"/><path d="M13 15h8"/><path d="M14 15v5"/><path d="M20 15v5"/><path d="M13 12h8"/></svg>
+                        @elseif($catValue === 'Rekreasi & Wahana')
+                            <svg class="h-3.5 w-3.5 shrink-0 {{ $iconColor }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0 2 1 2 1"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0 2 1 2 1"/><path d="M9 8a3 3 0 1 1 6 0"/></svg>
+                        @elseif($catValue === 'Kuliner')
+                            <svg class="h-3.5 w-3.5 shrink-0 {{ $iconColor }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v7a3 3 0 0 0 6 0V2"/><path d="M9 2v20"/><path d="M18 22V2c-2.2 1.6-3 5-3 9h3"/></svg>
+                        @elseif($catValue === 'Edukasi & Budaya')
+                            <svg class="h-3.5 w-3.5 shrink-0 {{ $iconColor }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18"/><path d="M5 10v8"/><path d="M10 10v8"/><path d="M14 10v8"/><path d="M19 10v8"/><path d="M2 20h20"/><path d="m12 3 9 5H3l9-5Z"/></svg>
+                        @else
+                            <svg class="h-3.5 w-3.5 shrink-0 {{ $iconColor }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                        @endif
                         <span>{{ $catLabel }}</span>
                         <span class="font-mono text-[11.5px] tabular-nums {{ $isActive ? 'text-[#8FB596]' : 'text-[#F5F2EB]/40' }}">{{ $count }}</span>
                     </a>
@@ -160,7 +187,7 @@
             </nav>
 
             @if(!$spots->isEmpty())
-                <p class="pb-2.5 text-[12px] font-medium text-[#F5F2EB]/50 sm:pb-0">
+                <p class="shrink-0 pb-2.5 text-[12px] font-medium text-[#F5F2EB]/50 lg:pb-0">
                     Menampilkan <span class="font-mono tabular-nums text-[#F5F2EB]/85">{{ $spots->firstItem() }}–{{ $spots->lastItem() }}</span> dari <span class="font-mono tabular-nums text-[#F5F2EB]/85">{{ $spots->total() }}</span>
                 </p>
             @endif
