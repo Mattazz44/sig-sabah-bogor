@@ -145,6 +145,7 @@ function DraggableFrontCard({
           fallback={fallbackPhoto}
           alt={place.name}
           loading="eager"
+          decoding="async"
           className="h-full w-full object-cover object-center"
         />
         <div
@@ -331,7 +332,8 @@ function InteractivePhotoStack({
               src={thirdPlace.image || getBogorFallbackPhoto(thirdPlace)}
               fallback={getBogorFallbackPhoto(thirdPlace)}
               alt=""
-              loading="eager"
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-[#0E1310]/45" />
@@ -359,7 +361,8 @@ function InteractivePhotoStack({
               src={secondPlace.image || getBogorFallbackPhoto(secondPlace)}
               fallback={getBogorFallbackPhoto(secondPlace)}
               alt=""
-              loading="eager"
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0E1310]/80 via-[#0E1310]/25 to-transparent" />

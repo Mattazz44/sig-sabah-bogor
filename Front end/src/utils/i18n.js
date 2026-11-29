@@ -17,6 +17,13 @@ export const TRANSLATIONS = {
     'app.errorBoundaryTitle': 'Terjadi Kendala Memuat Aplikasi',
     'app.errorBoundaryDesc': 'Silakan muat ulang halaman untuk melanjutkan.',
     'app.reloadPage': 'Muat Ulang Halaman',
+    'install.bannerAria': 'Ajakan pasang aplikasi Sabah Bogor',
+    'install.title': 'Jelajahi Bogor Lebih Praktis!',
+    'install.subtitle': 'Pasang aplikasi Sabah Bogor di layar utamamu, ringan & akses cepat.',
+    'install.cta': 'Pasang App',
+    'install.closeAria': 'Tutup ajakan pasang aplikasi',
+    'install.iosInstruction': "Ketuk ikon Share [↑] lalu pilih 'Add to Home Screen'.",
+    'install.browserInstruction': "Buka menu browser lalu pilih 'Install App' atau 'Add to Home Screen'.",
 
     // Bottom Navigation
     'nav.mainAria': 'Navigasi utama',
@@ -708,6 +715,13 @@ export const TRANSLATIONS = {
     'app.errorBoundaryTitle': 'Something Went Wrong',
     'app.errorBoundaryDesc': 'Please reload the page to continue.',
     'app.reloadPage': 'Reload Page',
+    'install.bannerAria': 'Install Sabah Bogor app prompt',
+    'install.title': 'Explore Bogor Easier!',
+    'install.subtitle': 'Install Sabah Bogor on your home screen for instant access.',
+    'install.cta': 'Install App',
+    'install.closeAria': 'Dismiss install app prompt',
+    'install.iosInstruction': "Tap the Share icon [↑] then select 'Add to Home Screen'.",
+    'install.browserInstruction': "Open your browser menu and select 'Install App' or 'Add to Home Screen'.",
 
     // Bottom Navigation
     'nav.mainAria': 'Main navigation',

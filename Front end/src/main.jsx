@@ -1,15 +1,10 @@
 import { Component, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { setWorkerUrl } from 'maplibre-gl'
-import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
-import 'maplibre-gl/dist/maplibre-gl.css'
 import './index.css'
 import App from './App.jsx'
 import PreferencesProvider from './context/PreferencesProvider.jsx'
 import { loadStoredPreferences, translateKey } from './utils/preferences.js'
-
-setWorkerUrl(maplibreWorkerUrl)
 
 class ErrorBoundary extends Component {
   constructor(props) {

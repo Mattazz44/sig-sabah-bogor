@@ -1,19 +1,13 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useMatch, useNavigate } from 'react-router-dom'
 import { useFilteredTourists } from './hooks/useMapControls'
 import { useFavorites } from './hooks/useFavorites'
 import { useRecentlyViewed } from './hooks/useRecentlyViewed'
 import { useUserLocation } from './hooks/useUserLocation'
+import { usePwaInstall } from './hooks/usePwaInstall'
 import { ALL_CATEGORY } from './components/ui/categories'
 import SidebarContainer from './components/sidebar/SidebarContainer'
-import MapView from './components/map/MapContainer'
 import BottomNav from './components/ui/BottomNav'
-import ForYouPage from './components/pages/ForYouPage'
-import SavedActivitiesPage from './components/pages/SavedActivitiesPage'
-import ActivitiesPage from './components/pages/ActivitiesPage'
-import TouristDetailPage from './components/pages/TouristDetailPage'
-import ProfilePage from './components/pages/ProfilePage'
-import LoginModal from './components/ui/LoginModal'
 import { enrichTouristWithUserLocation } from './utils/distance'
 import {
   AUTH_EXPIRED_EVENT,
@@ -29,6 +23,38 @@ import { getBogorFallbackPhoto, getImageUrl } from './utils/imageHelper'
 import { pushAppNotification, removeFavoriteNotification } from './utils/notifications'
 import { usePreferences } from './utils/preferences'
 import { AlertTriangleIcon, RefreshIcon, XIcon } from './components/ui/VectorIcons'
+
+// Code Splitting: peta 3D MapLibre, halaman sekunder, detail wisata, modal login, & banner install dimuat on-demand
+const MapView = lazy(() => import('./components/map/MapContainer'))
+const ForYouPage = lazy(() => import('./components/pages/ForYouPage'))
+const SavedActivitiesPage = lazy(() => import('./components/pages/SavedActivitiesPage'))
+const ActivitiesPage = lazy(() => import('./components/pages/ActivitiesPage'))
+const TouristDetailPage = lazy(() => import('./components/pages/TouristDetailPage'))
+const ProfilePage = lazy(() => import('./components/pages/ProfilePage'))
+const LoginModal = lazy(() => import('./components/ui/LoginModal'))
+const MascotInstallBanner = lazy(() => import('./components/ui/MascotInstallBanner'))
+
+function MapSuspenseFallback() {
+  return (
+    <div
+      aria-busy="true"
+      className="h-full w-full bg-[#111711]"
+    />
+  )
+}
+
+function PageSuspenseFallback() {
+  return (
+    <div
+      aria-busy="true"
+      className="apple-canopy-bg flex h-[100dvh] w-full flex-col gap-4 px-5 pt-10 pb-28"
+    >
+      <div className="shimmer-skeleton h-8 w-44 rounded-xl bg-white/[0.05]" />
+      <div className="shimmer-skeleton h-48 w-full max-w-2xl rounded-2xl bg-white/[0.04]" />
+      <div className="shimmer-skeleton h-32 w-full max-w-2xl rounded-2xl bg-white/[0.04]" />
+    </div>
+  )
+}
 
 let handledOAuthCode = null
 let inFlightOAuthExchange = null
@@ -249,8 +275,15 @@ export default function App() {
   }, [previewPlace, selectedPlace, userPosition, locationFormatOpts])
 
   const selected = selectedForMap
+  const deferredQuery = useDeferredValue(query)
 
-  const filtered = useFilteredTourists(enrichedTourists, category, query, radiusKm)
+  const filtered = useFilteredTourists(enrichedTourists, category, deferredQuery, radiusKm)
+
+  const isActiveNavigating = activeTab === 'Navigasi' && Boolean(navigationTarget)
+  const pwaInstall = usePwaInstall({
+    delayMs: 3500,
+    disabled: isAdminRoute || isActiveNavigating || showLoginModal,
+  })
 
   const mapPlaces = useMemo(() => {
     if (selectedForMap && !filtered.some((p) => p.id === selectedForMap.id)) {
@@ -616,56 +649,62 @@ export default function App() {
       <div className="relative m-0 h-[100dvh] min-h-0 w-full flex-1 overflow-hidden p-0">
         {/* 3. TAMPILAN HALAMAN PROFIL (Akun Sendiri vs Orang Lain) */}
         {profileUser ? (
-          <ProfilePage
-            user={profileUser === 'self' && currentUser ? { isSelf: true, ...currentUser } : profileUser}
-            tourists={enrichedTourists}
-            favorites={favorites}
-            recentSlugs={recentSlugs}
-            onSelectPlace={handleSelect}
-            onBack={() => setProfileUser(null)}
-            onLogout={handleLogout}
-            onStartCustomRoute={handleStartCustomRoute}
-            onUpdateUser={(updatedUser) => {
-              setStoredUser(updatedUser)
-              setCurrentUser(updatedUser)
-            }}
-            currentUser={currentUser}
-            isLoggedIn={isLoggedIn}
-            onRequireLogin={() => setShowLoginModal(true)}
-          />
+          <Suspense fallback={<PageSuspenseFallback />}>
+            <ProfilePage
+              user={profileUser === 'self' && currentUser ? { isSelf: true, ...currentUser } : profileUser}
+              tourists={enrichedTourists}
+              favorites={favorites}
+              recentSlugs={recentSlugs}
+              onSelectPlace={handleSelect}
+              onBack={() => setProfileUser(null)}
+              onLogout={handleLogout}
+              onStartCustomRoute={handleStartCustomRoute}
+              onUpdateUser={(updatedUser) => {
+                setStoredUser(updatedUser)
+                setCurrentUser(updatedUser)
+              }}
+              currentUser={currentUser}
+              isLoggedIn={isLoggedIn}
+              onRequireLogin={() => setShowLoginModal(true)}
+            />
+          </Suspense>
         ) : selectedPlace ? (
           /* 1 & 2. Tampilkan Detail Wisata penuh jika selectedPlace tidak null */
-          <TouristDetailPage
-            key={selectedPlace.slug}
-            place={selectedPlace}
-            allPlaces={enrichedTourists}
-            onSelectPlace={handleOpenDetail}
-            onBack={handleBackToExplore}
-            onStartNavigation={handleStartNavigation}
-            isFavorite={isFavorite}
-            toggleFavorite={toggleFavorite}
-          />
+          <Suspense fallback={<PageSuspenseFallback />}>
+            <TouristDetailPage
+              key={selectedPlace.slug}
+              place={selectedPlace}
+              allPlaces={enrichedTourists}
+              onSelectPlace={handleOpenDetail}
+              onBack={handleBackToExplore}
+              onStartNavigation={handleStartNavigation}
+              isFavorite={isFavorite}
+              toggleFavorite={toggleFavorite}
+            />
+          </Suspense>
         ) : (
           <>
             {/* Menu Explore: Tampilkan Peta MapLibre 3D + Sidebar wisata */}
             {activeTab === 'Explore' && (
               <div className="relative m-0 h-[100dvh] w-full overflow-hidden p-0 animate-fade-enter">
-              <MapView
-                places={mapPlaces}
-                selected={selected}
-                onSelect={handleSelectOnMap}
-                onOpenDetail={handleOpenDetail}
-                onStartNavigation={handleStartNavigation}
-                onMarkerHover={setMapHoveredPlaceId}
-                onMapInteract={minimizeSheet}
-                userPosition={userPosition}
-                locationStatus={locationStatus}
-                onRequestLocation={handleRequestLocation}
-                navigationTarget={null}
-                onStopNavigation={handleStopNavigation}
-                isNavigationMode={false}
-                onRegisterHoverHandler={handleRegisterMapHover}
-              />
+              <Suspense fallback={<MapSuspenseFallback />}>
+                <MapView
+                  places={mapPlaces}
+                  selected={selected}
+                  onSelect={handleSelectOnMap}
+                  onOpenDetail={handleOpenDetail}
+                  onStartNavigation={handleStartNavigation}
+                  onMarkerHover={setMapHoveredPlaceId}
+                  onMapInteract={minimizeSheet}
+                  userPosition={userPosition}
+                  locationStatus={locationStatus}
+                  onRequestLocation={handleRequestLocation}
+                  navigationTarget={null}
+                  onStopNavigation={handleStopNavigation}
+                  isNavigationMode={false}
+                  onRegisterHoverHandler={handleRegisterMapHover}
+                />
+              </Suspense>
               <SidebarContainer
                 places={filtered}
                 selected={selected}
@@ -695,79 +734,103 @@ export default function App() {
           {/* Menu Navigasi: CLEAN UI (Peta Rute Navigasi dengan Single Titik atau Multi-Waypoints) */}
           {activeTab === 'Navigasi' && (
             <div className="relative m-0 h-[100dvh] w-full overflow-hidden p-0 animate-fade-enter">
-              <MapView
-                places={
-                  navigationTarget
-                    ? Array.isArray(navigationTarget)
-                      ? navigationTarget
-                      : [navigationTarget]
-                    : mapPlaces
-                }
-                selected={Array.isArray(navigationTarget) ? null : navigationTarget}
-                onSelect={handleSelectOnMap}
-                onOpenDetail={handleOpenDetail}
-                onStartNavigation={handleStartNavigation}
-                userPosition={userPosition}
-                locationStatus={locationStatus}
-                onRequestLocation={handleRequestLocation}
-                navigationTarget={navigationTarget}
-                onStopNavigation={handleStopNavigation}
-                isNavigationMode={true}
-              />
+              <Suspense fallback={<MapSuspenseFallback />}>
+                <MapView
+                  places={
+                    navigationTarget
+                      ? Array.isArray(navigationTarget)
+                        ? navigationTarget
+                        : [navigationTarget]
+                      : mapPlaces
+                  }
+                  selected={Array.isArray(navigationTarget) ? null : navigationTarget}
+                  onSelect={handleSelectOnMap}
+                  onOpenDetail={handleOpenDetail}
+                  onStartNavigation={handleStartNavigation}
+                  userPosition={userPosition}
+                  locationStatus={locationStatus}
+                  onRequestLocation={handleRequestLocation}
+                  navigationTarget={navigationTarget}
+                  onStopNavigation={handleStopNavigation}
+                  isNavigationMode={true}
+                />
+              </Suspense>
             </div>
           )}
 
           {/* Menu Untuk Anda: Halaman Rekomendasi "Untuk Anda" */}
           {activeTab === 'Untuk Anda' && (
-            <ForYouPage
-              tourists={enrichedTourists}
-              isLoading={isLoadingTourists}
-              isBackendError={isBackendError}
-              onRetryBackend={handleRetryBackend}
-              favorites={favorites}
-              toggleFavorite={toggleFavorite}
-              isFavorite={isFavorite}
-              recentSlugs={recentSlugs}
-              onSelectPlace={handleOpenDetail}
-              onStartNavigation={handleStartNavigation}
-              isLoggedIn={isLoggedIn}
-              currentUser={currentUser}
-              onRequireLogin={() => setShowLoginModal(true)}
-              onOpenProfile={setProfileUser}
-            />
-          )}
-
-          {/* Menu Tersimpan: Halaman "Aktivitas Tersimpan" */}
-          {(activeTab === 'Tersimpan' || activeTab === 'Aktivitas Tersimpan') && (
-            <SavedActivitiesPage
-              tourists={enrichedTourists}
-              isLoadingTourists={isLoadingTourists}
-              favorites={favorites}
-              recentSlugs={recentSlugs}
-              onSelectPlace={handleOpenDetail}
-              onStartCustomRoute={handleStartCustomRoute}
-              isLoggedIn={isLoggedIn}
-              currentUser={currentUser}
-              onRequireLogin={() => setShowLoginModal(true)}
-              onOpenProfile={setProfileUser}
-            />
-          )}
-
-            {/* Menu Aktivitas: Halaman Utama Aktivitas & Komunitas */}
-            {activeTab === 'Aktivitas' && (
-              <ActivitiesPage
+            <Suspense fallback={<PageSuspenseFallback />}>
+              <ForYouPage
                 tourists={enrichedTourists}
+                isLoading={isLoadingTourists}
+                isBackendError={isBackendError}
+                onRetryBackend={handleRetryBackend}
                 favorites={favorites}
+                toggleFavorite={toggleFavorite}
+                isFavorite={isFavorite}
+                recentSlugs={recentSlugs}
                 onSelectPlace={handleOpenDetail}
+                onStartNavigation={handleStartNavigation}
                 isLoggedIn={isLoggedIn}
                 currentUser={currentUser}
                 onRequireLogin={() => setShowLoginModal(true)}
                 onOpenProfile={setProfileUser}
               />
+            </Suspense>
+          )}
+
+          {/* Menu Tersimpan: Halaman "Aktivitas Tersimpan" */}
+          {(activeTab === 'Tersimpan' || activeTab === 'Aktivitas Tersimpan') && (
+            <Suspense fallback={<PageSuspenseFallback />}>
+              <SavedActivitiesPage
+                tourists={enrichedTourists}
+                isLoadingTourists={isLoadingTourists}
+                favorites={favorites}
+                recentSlugs={recentSlugs}
+                onSelectPlace={handleOpenDetail}
+                onStartCustomRoute={handleStartCustomRoute}
+                isLoggedIn={isLoggedIn}
+                currentUser={currentUser}
+                onRequireLogin={() => setShowLoginModal(true)}
+                onOpenProfile={setProfileUser}
+              />
+            </Suspense>
+          )}
+
+            {/* Menu Aktivitas: Halaman Utama Aktivitas & Komunitas */}
+            {activeTab === 'Aktivitas' && (
+              <Suspense fallback={<PageSuspenseFallback />}>
+                <ActivitiesPage
+                  tourists={enrichedTourists}
+                  favorites={favorites}
+                  onSelectPlace={handleOpenDetail}
+                  isLoggedIn={isLoggedIn}
+                  currentUser={currentUser}
+                  onRequireLogin={() => setShowLoginModal(true)}
+                  onOpenProfile={setProfileUser}
+                />
+              </Suspense>
             )}
           </>
         )}
       </div>
+
+      {/* Banner Interaktif Ajakan Install Aplikasi bermaskot (dimuat lazy setelah jeda 3.5 detik) */}
+      {pwaInstall.isVisible && (
+        <Suspense fallback={null}>
+          <MascotInstallBanner
+            isVisible={pwaInstall.isVisible}
+            isIosSafari={pwaInstall.isIosSafari}
+            canNativePrompt={pwaInstall.canNativePrompt}
+            liftAbovePeek={
+              activeTab === 'Explore' && !sheetExpanded && !selectedPlace && !profileUser
+            }
+            onInstall={pwaInstall.triggerInstall}
+            onDismiss={pwaInstall.dismiss}
+          />
+        </Suspense>
+      )}
 
       {/* 4. Fixed Bottom Navigation Bar tetap kokoh di paling bawah */}
       <BottomNav
@@ -777,11 +840,15 @@ export default function App() {
       />
 
       {/* MODAL GLOBAL LOG IN PAGE OVERLAY */}
-      <LoginModal
-        isOpen={showLoginModal}
-        onClose={() => setShowLoginModal(false)}
-        onLoginSuccess={handleLoginSuccess}
-      />
+      {showLoginModal && (
+        <Suspense fallback={null}>
+          <LoginModal
+            isOpen={showLoginModal}
+            onClose={() => setShowLoginModal(false)}
+            onLoginSuccess={handleLoginSuccess}
+          />
+        </Suspense>
+      )}
     </main>
   )
 }

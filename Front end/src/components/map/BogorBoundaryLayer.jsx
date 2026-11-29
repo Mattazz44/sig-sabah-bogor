@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import bogorBoundaryFallback from '../../data/bogor_boundary.json'
 import { apiFetch } from '../../utils/api'
 import { useMapLibre } from './mapContext'
 
@@ -9,7 +8,7 @@ const LINE_LAYER_ID = 'bogor-boundary-line'
 
 export default function BogorBoundaryLayer({ visible = true }) {
   const { map, isStyleLoaded } = useMapLibre()
-  const [boundaryData, setBoundaryData] = useState(bogorBoundaryFallback)
+  const [boundaryData, setBoundaryData] = useState(null)
 
   useEffect(() => {
     let active = true
@@ -24,7 +23,16 @@ export default function BogorBoundaryLayer({ visible = true }) {
         }
       })
       .catch(() => {
-        // Gunakan fallback data lokal bogor_boundary.json
+        // Muat fallback GeoJSON secara dinamis hanya bila endpoint /api/boundary gagal
+        import('../../data/bogor_boundary.json')
+          .then((mod) => {
+            if (active && mod?.default?.type === 'FeatureCollection') {
+              setBoundaryData(mod.default)
+            }
+          })
+          .catch(() => {
+            // Abaikan bila fallback gagal dimuat
+          })
       })
 
     return () => {

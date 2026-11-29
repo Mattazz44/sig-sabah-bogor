@@ -1,9 +1,10 @@
-import { memo, useEffect, useRef, useState } from 'react'
-import NotificationDrawer from '../ui/NotificationDrawer'
+import { Suspense, lazy, memo, useEffect, useRef, useState } from 'react'
 import GlassModal from '../ui/GlassModal'
 import SafeImage from '../ui/SafeImage'
 import SabahMascot from '../ui/SabahMascot'
 import ScrollToTopButton from '../ui/ScrollToTopButton'
+
+const NotificationDrawer = lazy(() => import('../ui/NotificationDrawer'))
 import {
   AlertTriangleIcon,
   BellIcon,
@@ -832,13 +833,17 @@ function ActivitiesPage({
       </GlassModal>
 
       {/* Drawer Notifikasi */}
-      <NotificationDrawer
-        isOpen={showNotificationDrawer}
-        onClose={() => setShowNotificationDrawer(false)}
-        tourists={tourists}
-        favorites={favorites}
-        onSelectPlace={onSelectPlace}
-      />
+      {showNotificationDrawer && (
+        <Suspense fallback={null}>
+          <NotificationDrawer
+            isOpen={showNotificationDrawer}
+            onClose={() => setShowNotificationDrawer(false)}
+            tourists={tourists}
+            favorites={favorites}
+            onSelectPlace={onSelectPlace}
+          />
+        </Suspense>
+      )}
       </div>
 
       <ScrollToTopButton

@@ -1,10 +1,12 @@
+import { Suspense, lazy, memo } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import TouristList from './TouristList'
-import TouristDetail from './TouristDetail'
 import ResponsiveSidebar from './ResponsiveSidebar'
 import { usePreferences } from '../../utils/preferences'
 
-export default function SidebarContainer({
+const TouristDetail = lazy(() => import('./TouristDetail'))
+
+function SidebarContainer({
   places,
   selected,
   hoveredPlaceId = null,
@@ -66,9 +68,18 @@ export default function SidebarContainer({
             />
           }
         />
-        <Route path="/place/:slug" element={<TouristDetail place={selected} />} />
+        <Route
+          path="/place/:slug"
+          element={
+            <Suspense fallback={null}>
+              <TouristDetail place={selected} />
+            </Suspense>
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </ResponsiveSidebar>
   )
 }
+
+export default memo(SidebarContainer)

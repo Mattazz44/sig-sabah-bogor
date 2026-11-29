@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion'
 import SearchBar from '../ui/SearchBar'
 import CategoryFilter from '../ui/CategoryFilter'
@@ -35,7 +35,7 @@ function formatCompactArea(address, fallbackArea) {
   return parts[0] || fallbackArea
 }
 
-export default function TouristList({
+function TouristList({
   places,
   selectedId = null,
   selectedStamp = 0,
@@ -154,20 +154,20 @@ export default function TouristList({
     }
   }, [sortMenuOpen])
 
-  const handleFilterChange = (patch) => {
+  const handleFilterChange = useCallback((patch) => {
     if ('minRating' in patch) setMinRating(patch.minRating)
     if ('onlyPopular' in patch) setOnlyPopular(patch.onlyPopular)
     if ('onlyFavorites' in patch) setOnlyFavorites(patch.onlyFavorites)
-  }
+  }, [])
 
-  const handleResetAllFilters = () => {
+  const handleResetAllFilters = useCallback(() => {
     onCategoryChange('Semua')
     onQueryChange('')
     onRadiusChange?.(0)
     setMinRating(0)
     setOnlyPopular(false)
     setOnlyFavorites(false)
-  }
+  }, [onCategoryChange, onQueryChange, onRadiusChange])
 
   const carouselSpots = useMemo(() => {
     const popularFirst = [...places].sort(
@@ -182,7 +182,7 @@ export default function TouristList({
     }
   }, [])
 
-  const handleCarouselScroll = () => {
+  const handleCarouselScroll = useCallback(() => {
     if (carouselRafRef.current) return
     carouselRafRef.current = requestAnimationFrame(() => {
       carouselRafRef.current = 0
@@ -211,7 +211,7 @@ export default function TouristList({
         onHoverPlace?.(closestId)
       }
     })
-  }
+  }, [activeCarouselId, onHoverPlace])
 
   const sortedPlaces = useMemo(() => {
     const refined = places.filter((place) => {
@@ -326,7 +326,7 @@ export default function TouristList({
             onPointerDown={(e) => e.stopPropagation()}
             className="no-scrollbar scroll-smooth mt-3 -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 py-1 md:-mx-5 md:px-5"
           >
-            {carouselSpots.map((spot) => {
+            {carouselSpots.map((spot, spotIdx) => {
               const isSpotSelected = selectedId !== null && spot.id === selectedId
               const isSpotSynced =
                 (hoveredPlaceId !== null && spot.id === hoveredPlaceId) ||
@@ -367,7 +367,9 @@ export default function TouristList({
                       alt={spot.name}
                       width={160}
                       height={100}
-                      loading="eager"
+                      loading={spotIdx < 2 ? 'eager' : 'lazy'}
+                      fetchPriority={spotIdx === 0 ? 'high' : undefined}
+                      decoding="async"
                       className={`h-full w-full object-cover object-center transition-transform duration-200 ease-out ${
                         isSpotSynced ? 'scale-105' : 'group-hover:scale-105'
                       }`}
@@ -574,7 +576,7 @@ export default function TouristList({
                 onHover={onHoverPlace}
                 isSelected={selectedId !== null && place.id === selectedId}
                 isMapHovered={hoveredPlaceId !== null && place.id === hoveredPlaceId}
-                isPriorityImage={index < 4}
+                isPriorityImage={index < 2}
                 saved={Boolean(isFavorite?.(place.slug))}
                 onToggleFavorite={toggleFavorite}
               />
@@ -596,3 +598,5 @@ export default function TouristList({
     </div>
   )
 }
+
+export default memo(TouristList)

@@ -1,11 +1,12 @@
-import { memo, useEffect, useMemo, useRef, useState } from 'react'
-import CustomRoutePage from './CustomRoutePage'
-import NotificationDrawer from '../ui/NotificationDrawer'
+import { Suspense, lazy, memo, useEffect, useMemo, useRef, useState } from 'react'
 import GlassModal from '../ui/GlassModal'
 import SafeImage from '../ui/SafeImage'
 import SabahMascot from '../ui/SabahMascot'
-import InteractivePhotoStack from '../ui/InteractivePhotoStack'
 import ScrollToTopButton from '../ui/ScrollToTopButton'
+
+const CustomRoutePage = lazy(() => import('./CustomRoutePage'))
+const NotificationDrawer = lazy(() => import('../ui/NotificationDrawer'))
+const InteractivePhotoStack = lazy(() => import('../ui/InteractivePhotoStack'))
 import { apiFetch, getAuthToken } from '../../utils/api'
 import { pushAppNotification } from '../../utils/notifications'
 import { DEFAULT_AVATAR_PLACEHOLDER, getBogorFallbackPhoto } from '../../utils/imageHelper'
@@ -308,14 +309,16 @@ function SavedActivitiesPage({
 
   if (activeFolderView === 'custom-route') {
     return (
-      <CustomRoutePage
-        tourists={tourists}
-        favorites={favorites}
-        userActivities={effectiveUserActivities}
-        currentUser={currentUser}
-        onBack={() => setActiveFolderView(null)}
-        onStartCustomRoute={onStartCustomRoute}
-      />
+      <Suspense fallback={<div className="h-full w-full bg-[#0E1310]" />}>
+        <CustomRoutePage
+          tourists={tourists}
+          favorites={favorites}
+          userActivities={effectiveUserActivities}
+          currentUser={currentUser}
+          onBack={() => setActiveFolderView(null)}
+          onStartCustomRoute={onStartCustomRoute}
+        />
+      </Suspense>
     )
   }
 
@@ -361,13 +364,15 @@ function SavedActivitiesPage({
             ) : (
               <div className="mt-2 space-y-7">
                 {recentPlaces.length >= 2 && (
-                  <InteractivePhotoStack
-                    idPrefix="recent-stack"
-                    places={recentPlaces}
-                    heading={t('motion.stackRecentHeading')}
-                    subtitle={t('motion.stackRecentHint')}
-                    onOpenDetail={onSelectPlace}
-                  />
+                  <Suspense fallback={<div className="shimmer-skeleton h-72 w-full rounded-2xl bg-white/[0.04]" />}>
+                    <InteractivePhotoStack
+                      idPrefix="recent-stack"
+                      places={recentPlaces}
+                      heading={t('motion.stackRecentHeading')}
+                      subtitle={t('motion.stackRecentHint')}
+                      onOpenDetail={onSelectPlace}
+                    />
+                  </Suspense>
                 )}
                 <ul className="divide-y divide-[#F2ECE1]/[0.07] overflow-hidden rounded-2xl bg-[#151C18]">
                   {recentPlaces.map((place) => (
@@ -908,13 +913,17 @@ function SavedActivitiesPage({
           </form>
         </GlassModal>
 
-        <NotificationDrawer
-          isOpen={showNotificationDrawer}
-          onClose={() => setShowNotificationDrawer(false)}
-          tourists={tourists}
-          favorites={favorites}
-          onSelectPlace={onSelectPlace}
-        />
+        {showNotificationDrawer && (
+          <Suspense fallback={null}>
+            <NotificationDrawer
+              isOpen={showNotificationDrawer}
+              onClose={() => setShowNotificationDrawer(false)}
+              tourists={tourists}
+              favorites={favorites}
+              onSelectPlace={onSelectPlace}
+            />
+          </Suspense>
+        )}
       </div>
 
       <ScrollToTopButton

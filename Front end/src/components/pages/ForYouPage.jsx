@@ -1,10 +1,11 @@
-import { memo, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, memo, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { apiFetch } from '../../utils/api'
 import SafeImage from '../ui/SafeImage'
 import SabahMascot from '../ui/SabahMascot'
-import InteractivePhotoStack from '../ui/InteractivePhotoStack'
 import ScrollToTopButton from '../ui/ScrollToTopButton'
+
+const InteractivePhotoStack = lazy(() => import('../ui/InteractivePhotoStack'))
 import {
   HeartIcon,
   MapPinIcon,
@@ -72,6 +73,7 @@ function enrichRecommendationItem(rawItem, touristBySlug) {
 
 function DestinationCard({
   place,
+  priority = false,
   favoriteActive,
   onToggleFavorite,
   onOpenDetail,
@@ -114,7 +116,9 @@ function DestinationCard({
             src={place.image || fallbackPhoto}
             fallback={fallbackPhoto}
             alt={place.name}
-            loading="eager"
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : undefined}
+            decoding="async"
             className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           />
           <div
@@ -454,12 +458,14 @@ function ForYouPage({
 
               {/* Interactive Stacked Photo Deck untuk Jelajah Cepat */}
               {curatedBogorPlaces.length >= 2 && (
-                <InteractivePhotoStack
-                  idPrefix="foryou-guest-stack"
-                  places={curatedBogorPlaces}
-                  onOpenDetail={handleCardOpen}
-                  onStartNavigation={onStartNavigation ? handleQuickRoute : undefined}
-                />
+                <Suspense fallback={<div className="shimmer-skeleton h-72 w-full rounded-2xl bg-white/[0.04]" />}>
+                  <InteractivePhotoStack
+                    idPrefix="foryou-guest-stack"
+                    places={curatedBogorPlaces}
+                    onOpenDetail={handleCardOpen}
+                    onStartNavigation={onStartNavigation ? handleQuickRoute : undefined}
+                  />
+                </Suspense>
               )}
 
               {/* Kurasi Rekomendasi Pilihan untuk Pengunjung */}
@@ -499,10 +505,11 @@ function ForYouPage({
                   </div>
                 ) : curatedBogorPlaces.length > 0 ? (
                   <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {curatedBogorPlaces.map((place) => (
+                    {curatedBogorPlaces.map((place, idx) => (
                       <DestinationCard
                         key={place.slug}
                         place={place}
+                        priority={idx < 2}
                         favoriteActive={checkFavorite(place.slug)}
                         onToggleFavorite={toggleFavorite}
                         onOpenDetail={handleCardOpen}
@@ -572,6 +579,8 @@ function ForYouPage({
                           fallback={getBogorFallbackPhoto(effectiveContinue)}
                           alt={effectiveContinue.name}
                           loading="eager"
+                          fetchPriority="high"
+                          decoding="async"
                           className="h-full w-full object-cover object-center"
                         />
                       </div>
@@ -652,10 +661,11 @@ function ForYouPage({
 
                 {displayedPersonalized.length > 0 ? (
                   <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {displayedPersonalized.map((item) => (
+                    {displayedPersonalized.map((item, idx) => (
                       <DestinationCard
                         key={item.id || item.slug}
                         place={item}
+                        priority={idx < 2}
                         favoriteActive={checkFavorite(item.slug)}
                         onToggleFavorite={toggleFavorite}
                         onOpenDetail={handleCardOpen}

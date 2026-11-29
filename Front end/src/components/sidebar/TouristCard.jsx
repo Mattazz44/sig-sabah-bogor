@@ -128,6 +128,7 @@ function TouristCard({
               width={640}
               height={400}
               loading={isPriorityImage ? 'eager' : 'lazy'}
+              fetchPriority={isPriorityImage ? 'high' : undefined}
               decoding="async"
               className={`h-full w-full object-cover object-center transition-transform duration-200 ease-out ${
                 isMapHovered ? 'scale-105' : 'group-hover:scale-105'

@@ -89,6 +89,7 @@ function SabahMascot({
   size = 'md',
   animate,
   format = 'svg',
+  priority = false,
   className = '',
   label,
   interactive = false,
@@ -202,7 +203,7 @@ function SabahMascot({
             alt={altText}
             width={1024}
             height={1024}
-            loading="eager"
+            loading={priority ? 'eager' : 'lazy'}
             decoding="async"
             draggable={false}
             className="h-full w-full object-contain"
@@ -223,7 +224,7 @@ function SabahMascot({
         alt={altText}
         width={1024}
         height={1024}
-        loading="eager"
+        loading={priority ? 'eager' : 'lazy'}
         decoding="async"
         draggable={false}
         className="h-full w-full object-contain"

@@ -1,6 +1,10 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AttributionControl, Map as MapLibreMap } from 'maplibre-gl'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AttributionControl, Map as MapLibreMap, setWorkerUrl } from 'maplibre-gl'
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
+import 'maplibre-gl/dist/maplibre-gl.css'
 import { MapLibreContext } from './mapContext'
+
+setWorkerUrl(maplibreWorkerUrl)
 import MapController from './MapController'
 import UserLocationMarker from './UserLocationMarker'
 import LocateControl from './LocateControl'
@@ -17,7 +21,7 @@ const DEFAULT_ZOOM = 15.5
 const DEFAULT_PITCH = 55
 const PLACE_ZOOM = 15.5
 
-export default function MapView({
+function MapView({
   places,
   selected,
   onSelect,
@@ -377,3 +381,5 @@ export default function MapView({
     </section>
   )
 }
+
+export default memo(MapView)

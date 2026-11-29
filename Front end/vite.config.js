@@ -44,6 +44,29 @@ export default defineConfig({
   build: {
     outDir: '../backend/public',
     emptyOutDir: false,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor-maplibre',
+              test: /node_modules[\\/]maplibre-gl/,
+              priority: 30,
+            },
+            {
+              name: 'vendor-motion',
+              test: /node_modules[\\/]framer-motion/,
+              priority: 25,
+            },
+            {
+              name: 'vendor-react',
+              test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)/,
+              priority: 20,
+            },
+          ],
+        },
+      },
+    },
   },
   server: {
     proxy: {

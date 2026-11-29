@@ -524,7 +524,7 @@ function PhotoLightboxModal({
                 fallback={fallbackPhoto}
                 alt={t('detail.photoAlt', { name: placeName, index: idx + 1, total: totalPhotos })}
                 fit="contain"
-                loading="eager"
+                loading={idx === activeIndex ? 'eager' : 'lazy'}
                 decoding="async"
                 className="max-h-[80vh] max-w-[90vw]"
                 imgClassName="max-h-[80vh] max-w-[90vw] object-contain rounded-2xl border border-white/20 shadow-2xl"
