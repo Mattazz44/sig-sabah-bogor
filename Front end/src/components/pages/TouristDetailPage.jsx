@@ -10,6 +10,8 @@ import {
   useTransform,
 } from 'framer-motion'
 import SafeImage from '../ui/SafeImage'
+import BackButton from '../ui/BackButton'
+import { useSafeBack } from '../../hooks/useSafeBack'
 import {
   DEFAULT_IMAGE_PLACEHOLDER,
   getBogorFallbackGallery,
@@ -641,6 +643,8 @@ function TouristDetailPage({
 }) {
   const { t, tCategory, tHours, tTicket, tDuration, distanceUnit } = usePreferences()
   const prefersReduced = useReducedMotion()
+  const safeBack = useSafeBack('/')
+  const handleBack = onBack || safeBack
   const scrollContainerRef = useRef(null)
   const pullStartRef = useRef(null)
   const refreshTimerRef = useRef(null)
@@ -788,16 +792,17 @@ function TouristDetailPage({
         <p className="mt-1.5 text-[13px] text-white/60">
           {t('detail.notFoundDesc')}
         </p>
-        {onBack && (
-          <button
-            type="button"
-            onClick={onBack}
-            className="apple-retro-cta mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 text-[13px] font-semibold active:scale-[0.98]"
-          >
-            <ChevronLeftIcon className="h-4 w-4" />
-            <span>{t('detail.backToMap')}</span>
-          </button>
-        )}
+        <motion.button
+          type="button"
+          onClick={handleBack}
+          whileTap={prefersReduced ? undefined : { scale: 0.92 }}
+          whileHover={prefersReduced ? undefined : { scale: 1.05 }}
+          transition={{ type: 'spring', stiffness: 460, damping: 24 }}
+          className="apple-retro-cta mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 text-[13px] font-semibold"
+        >
+          <ChevronLeftIcon className="h-4 w-4" />
+          <span>{t('detail.backToMap')}</span>
+        </motion.button>
       </div>
     )
   }
@@ -932,16 +937,13 @@ function TouristDetailPage({
         {/* Top Navigation Glass Bar: Mengambang di Hero (Mobile) / Bar Navigasi Ringkas di atas Hero (Desktop & iPad) */}
         <header className="pointer-events-none absolute inset-x-0 top-0 z-20 pt-[calc(env(safe-area-inset-top,0px)+14px)] md:pointer-events-auto md:static md:mb-4 md:pt-0">
           <div className="mx-auto flex w-full items-center justify-between px-4 md:px-0">
-            <button
-              type="button"
+            <BackButton
               id="detail-back-button"
-              aria-label={t('detail.backToMap')}
-              onClick={onBack}
-              className="apple-glass-pill pointer-events-auto inline-flex h-11 min-w-[44px] items-center justify-center gap-2 rounded-full text-[13px] font-semibold text-[#F5F2EB] shadow-md transition-all duration-150 hover:bg-white/[0.14] active:scale-[0.97] px-3 sm:px-4"
-            >
-              <ChevronLeftIcon className="h-5 w-5" />
-              <span className="hidden sm:inline">{t('detail.backToMap')}</span>
-            </button>
+              variant="glass"
+              onClick={handleBack}
+              ariaLabel={t('detail.backToMap')}
+              label={t('detail.backToMap')}
+            />
 
             <div className="pointer-events-auto relative flex items-center gap-2.5">
               <button

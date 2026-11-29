@@ -3,6 +3,8 @@ import SafeImage from '../ui/SafeImage'
 import SabahMascot from '../ui/SabahMascot'
 import GlassModal from '../ui/GlassModal'
 import ProfileSettingsSheet from '../ui/ProfileSettingsSheet'
+import BackButton from '../ui/BackButton'
+import { useSafeBack } from '../../hooks/useSafeBack'
 import {
   DEFAULT_AVATAR_PLACEHOLDER,
   DEFAULT_IMAGE_PLACEHOLDER,
@@ -15,7 +17,6 @@ import {
   AlertTriangleIcon,
   CameraIcon,
   CheckIcon,
-  ChevronLeftIcon,
   CompassIcon,
   EditIcon,
   MapPinIcon,
@@ -48,6 +49,8 @@ function ProfilePage({
   onRequireLogin,
 }) {
   const { t, tDynamic, formatDistanceUnit } = usePreferences()
+  const safeBack = useSafeBack('/')
+  const handleBack = onBack || safeBack
   const isSelf = user === 'self' || Boolean(user?.isSelf)
 
   const targetIdentifier = isSelf
@@ -473,20 +476,14 @@ function ProfilePage({
       )}
 
       <div className="mx-auto w-full max-w-5xl px-5 pt-6 sm:px-6 lg:px-8">
-        {/* 1. Header Atas Sejajar: Judul di Kiri, Ikon Gear Pengaturan di Kanan (Tanpa Pil < Kembali) */}
+        {/* 1. Header Atas Sejajar: Tombol Kembali (<-) + Judul di Kiri, Ikon Gear Pengaturan di Kanan */}
         <header className="flex items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-2.5">
-            {!isSelf && onBack && (
-              <button
-                type="button"
-                id="btn-back-profile"
-                onClick={onBack}
-                aria-label={t('profile.backAria')}
-                className="-ml-1.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#F5F2EB]/80 transition-colors hover:bg-white/[0.08] hover:text-[#F5F2EB] active:scale-[0.96]"
-              >
-                <ChevronLeftIcon className="h-5 w-5" />
-              </button>
-            )}
+          <div className="flex min-w-0 items-center gap-3">
+            <BackButton
+              id="btn-back-profile"
+              onClick={handleBack}
+              ariaLabel={t('profile.backAria')}
+            />
             <h1 className="truncate text-[24px] font-bold tracking-[-0.025em] text-[#F5F2EB] sm:text-[28px]">
               {isSelf ? t('profile.titleSelf') : t('profile.titleOther')}
             </h1>

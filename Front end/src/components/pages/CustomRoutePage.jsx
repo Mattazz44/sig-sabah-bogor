@@ -5,12 +5,13 @@ import { calculateDistanceKm } from '../../utils/distance'
 import { pushAppNotification } from '../../utils/notifications'
 import SafeImage from '../ui/SafeImage'
 import GlassModal from '../ui/GlassModal'
+import BackButton from '../ui/BackButton'
+import { useSafeBack } from '../../hooks/useSafeBack'
 import { getBogorFallbackPhoto } from '../../utils/imageHelper'
 import { usePreferences } from '../../utils/preferences'
 import {
   AlertTriangleIcon,
   CheckIcon,
-  ChevronLeftIcon,
   MapIcon,
 } from '../ui/VectorIcons'
 
@@ -42,6 +43,8 @@ function CustomRoutePage({
 }) {
   const { t, tCategory, tDynamic, tDuration, formatDistanceUnit } = usePreferences()
   const prefersReduced = useReducedMotion()
+  const safeBack = useSafeBack('/')
+  const handleBack = onBack || safeBack
   const [launchingRouteId, setLaunchingRouteId] = useState(null)
   const launchTimerRef = useRef(null)
 
@@ -302,15 +305,11 @@ function CustomRoutePage({
         {/* Top Header: Single Compact Row with Back, Title, and Compact + Action */}
         <header className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <button
-              type="button"
+            <BackButton
               id="btn-back-custom-route"
-              onClick={onBack}
-              aria-label={t('routes.backAria')}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#17201B] text-[#F5F2EB] transition-colors duration-150 hover:bg-[#212D26] active:scale-[0.96]"
-            >
-              <ChevronLeftIcon className="h-5 w-5" />
-            </button>
+              onClick={handleBack}
+              ariaLabel={t('routes.backAria')}
+            />
             <div className="min-w-0">
               <h1 className="truncate text-[24px] font-bold tracking-[-0.025em] text-[#F5F2EB] sm:text-[28px]">
                 {t('routes.title')}

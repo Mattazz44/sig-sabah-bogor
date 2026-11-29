@@ -3,6 +3,7 @@ import GlassModal from '../ui/GlassModal'
 import SafeImage from '../ui/SafeImage'
 import SabahMascot from '../ui/SabahMascot'
 import ScrollToTopButton from '../ui/ScrollToTopButton'
+import BackButton from '../ui/BackButton'
 
 const CustomRoutePage = lazy(() => import('./CustomRoutePage'))
 const NotificationDrawer = lazy(() => import('../ui/NotificationDrawer'))
@@ -14,7 +15,6 @@ import { usePreferences } from '../../utils/preferences'
 import {
   BellIcon,
   CheckIcon,
-  ChevronLeftIcon,
   ChevronRightIcon,
   CompassIcon,
   HeartIcon,
@@ -332,15 +332,11 @@ function SavedActivitiesPage({
         >
           <div className="mx-auto w-full max-w-4xl px-5 pt-6 sm:px-6 lg:px-8">
             <header className="flex items-center gap-3 pb-4">
-              <button
-                type="button"
+              <BackButton
                 id="btn-back-recent-list"
                 onClick={() => setActiveFolderView(null)}
-                aria-label={t('saved.backToFoldersAria')}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#17201B] text-[#F5F2EB] transition-colors duration-150 hover:bg-[#212D26] active:scale-[0.96]"
-              >
-                <ChevronLeftIcon className="h-5 w-5" />
-              </button>
+                ariaLabel={t('saved.backToFoldersAria')}
+              />
               <div className="min-w-0">
                 <h1 className="truncate text-[24px] font-bold tracking-[-0.025em] text-[#F5F2EB] sm:text-[28px]">
                   {t('saved.recentHeader')}
@@ -408,15 +404,11 @@ function SavedActivitiesPage({
         >
           <div className="mx-auto w-full max-w-4xl px-5 pt-6 sm:px-6 lg:px-8">
             <header className="flex items-center gap-3 pb-4">
-              <button
-                type="button"
+              <BackButton
                 id="btn-back-favorites-list"
                 onClick={() => setActiveFolderView(null)}
-                aria-label={t('saved.backToFoldersAria')}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#17201B] text-[#F5F2EB] transition-colors duration-150 hover:bg-[#212D26] active:scale-[0.96]"
-              >
-                <ChevronLeftIcon className="h-5 w-5" />
-              </button>
+                ariaLabel={t('saved.backToFoldersAria')}
+              />
               <div className="min-w-0">
                 <h1 className="truncate text-[24px] font-bold tracking-[-0.025em] text-[#F5F2EB] sm:text-[28px]">
                   {t('saved.favoritesHeader')}

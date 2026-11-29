@@ -5,6 +5,7 @@ import { useFavorites } from './hooks/useFavorites'
 import { useRecentlyViewed } from './hooks/useRecentlyViewed'
 import { useUserLocation } from './hooks/useUserLocation'
 import { usePwaInstall } from './hooks/usePwaInstall'
+import { useSafeBack } from './hooks/useSafeBack'
 import { ALL_CATEGORY } from './components/ui/categories'
 import SidebarContainer from './components/sidebar/SidebarContainer'
 import BottomNav from './components/ui/BottomNav'
@@ -198,7 +199,6 @@ export default function App() {
   })
   const [isLoggedIn, setIsLoggedIn] = useState(() => Boolean(currentUser && getAuthToken()))
   const [showLoginModal, setShowLoginModal] = useState(false)
-  const [profileUser, setProfileUser] = useState(null) // null | 'self' | { isSelf: false, name: 'Kirk hasibuan', ... }
 
   const [category, setCategory] = useState(ALL_CATEGORY)
   const [query, setQuery] = useState('')
@@ -246,6 +246,10 @@ export default function App() {
   const adminExactMatch = useMatch('/admin')
   const adminSubMatch = useMatch('/admin/*')
   const isAdminRoute = Boolean(adminExactMatch || adminSubMatch)
+  const profileExactMatch = useMatch('/profile')
+  const profileSubMatch = useMatch('/profile/*')
+  const isProfileRoute = Boolean(profileExactMatch || profileSubMatch)
+  const profileUser = isProfileRoute ? (location.state?.profileUser ?? 'self') : null
   const match = useMatch('/place/:slug')
   const selectedSlug = match?.params.slug ?? null
 
@@ -308,7 +312,6 @@ export default function App() {
 
       setClickedPlace(place)
       setPreviewPlace(place)
-      setProfileUser(null)
       setSheetExpanded(false)
       const targetSlug = place?.slug ?? incomingSlug
       if (targetSlug) {
@@ -339,7 +342,6 @@ export default function App() {
       // Buat referensi objek baru dengan timestamp agar trigger flyTo peta selalu aktif
       setPreviewPlace({ ...place, _selectedAt: Date.now() })
       setClickedPlace(place)
-      setProfileUser(null)
       setSheetExpanded(false)
       setActiveTab('Explore')
 
@@ -357,17 +359,25 @@ export default function App() {
   // Alias handleSelect ke handleSelectOnMap untuk fleksibilitas
   const handleSelect = handleSelectOnMap
 
-  // Tombol kembali (<-) mengosongkan state selectedPlace dan kembali ke peta utama
-  const handleBackToExplore = useCallback(() => {
-    setProfileUser(null)
-    navigate('/')
-  }, [navigate])
+  // Buka halaman profil melalui router (/profile) agar riwayat & tombol kembali sinkron di semua perangkat
+  const handleOpenProfile = useCallback(
+    (target) => {
+      if (!target) return
+      navigate('/profile', { state: { profileUser: target } })
+    },
+    [navigate],
+  )
+
+  // Navigasi kembali aman: pakai history router (-1) bila tersedia, atau fallback ke Explore (/)
+  const handleFallbackToExplore = useCallback(() => {
+    setActiveTab('Explore')
+  }, [])
+  const handleSafeBack = useSafeBack('/', handleFallbackToExplore)
 
   // 1. WORKFLOW INTERAKSI NAVIGASI INTERNAL:
   const handleStartNavigation = useCallback(
     (place) => {
       setClickedPlace(null)
-      setProfileUser(null)
       navigate('/')
       setActiveTab('Navigasi') // AUTO SWITCH TO NAVIGASI TAB
       setNavigationTarget(place)
@@ -381,7 +391,6 @@ export default function App() {
   const handleStartCustomRoute = useCallback(
     (places) => {
       setClickedPlace(null)
-      setProfileUser(null)
       navigate('/')
       setActiveTab('Navigasi') // AUTO SWITCH TO NAVIGASI TAB
       setNavigationTarget(places) // Array [museumZoologi, museumPeta]
@@ -397,7 +406,6 @@ export default function App() {
       setIsLoggedIn(false)
       setCurrentUser(null)
       setNavigationTarget(null)
-      setProfileUser(null)
       setActiveTab('Explore')
       setShowLoginModal(true)
       navigate('/')
@@ -523,7 +531,6 @@ export default function App() {
     setIsLoggedIn(false)
     setCurrentUser(null)
     setNavigationTarget(null)
-    setProfileUser(null)
     setActiveTab('Explore')
     navigate('/')
   }, [navigate])
@@ -538,7 +545,6 @@ export default function App() {
     (tabName) => {
       setClickedPlace(null)
       setPreviewPlace(null)
-      setProfileUser(null)
       setMapHoveredPlaceId(null)
       setActiveTab(tabName)
       if (location.pathname !== '/') {
@@ -656,7 +662,7 @@ export default function App() {
               favorites={favorites}
               recentSlugs={recentSlugs}
               onSelectPlace={handleSelect}
-              onBack={() => setProfileUser(null)}
+              onBack={handleSafeBack}
               onLogout={handleLogout}
               onStartCustomRoute={handleStartCustomRoute}
               onUpdateUser={(updatedUser) => {
@@ -676,7 +682,7 @@ export default function App() {
               place={selectedPlace}
               allPlaces={enrichedTourists}
               onSelectPlace={handleOpenDetail}
-              onBack={handleBackToExplore}
+              onBack={handleSafeBack}
               onStartNavigation={handleStartNavigation}
               isFavorite={isFavorite}
               toggleFavorite={toggleFavorite}
@@ -775,7 +781,7 @@ export default function App() {
                 isLoggedIn={isLoggedIn}
                 currentUser={currentUser}
                 onRequireLogin={() => setShowLoginModal(true)}
-                onOpenProfile={setProfileUser}
+                onOpenProfile={handleOpenProfile}
               />
             </Suspense>
           )}
@@ -793,7 +799,7 @@ export default function App() {
                 isLoggedIn={isLoggedIn}
                 currentUser={currentUser}
                 onRequireLogin={() => setShowLoginModal(true)}
-                onOpenProfile={setProfileUser}
+                onOpenProfile={handleOpenProfile}
               />
             </Suspense>
           )}
@@ -808,7 +814,7 @@ export default function App() {
                   isLoggedIn={isLoggedIn}
                   currentUser={currentUser}
                   onRequireLogin={() => setShowLoginModal(true)}
-                  onOpenProfile={setProfileUser}
+                  onOpenProfile={handleOpenProfile}
                 />
               </Suspense>
             )}

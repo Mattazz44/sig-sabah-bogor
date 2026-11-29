@@ -2,10 +2,10 @@ import { memo, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { apiFetch } from '../../utils/api'
 import { translateKey, usePreferences } from '../../utils/preferences'
+import BackButton from './BackButton'
 import {
   AlertTriangleIcon,
   BellIcon,
-  ChevronLeftIcon,
   ChevronRightIcon,
   EditIcon,
   EyeIcon,
@@ -208,7 +208,13 @@ function ProfileSettingsSheet({
         ? t('settings.changePasswordTitle')
         : t('settings.title')
 
-  const showSubBack = section !== 'menu' && initialSection === 'menu'
+  const handleSheetBack = () => {
+    if (section !== 'menu' && initialSection === 'menu') {
+      setSection('menu')
+      return
+    }
+    onClose?.()
+  }
 
   const inputClass =
     'min-h-[44px] w-full rounded-xl border border-[#F2ECE1]/12 bg-[#0E1410] px-3.5 py-2.5 text-[13.5px] text-[#F5F2EB] placeholder:text-[#F5F2EB]/35 transition-colors focus:border-[#8FB596]/60 focus:outline-none'
@@ -233,20 +239,16 @@ function ProfileSettingsSheet({
           <span className="h-1 w-10 rounded-full bg-[#F2ECE1]/20" />
         </div>
 
-        {/* Header Sheet */}
+        {/* Header Sheet: Tombol Kembali (<-) di kiri selalu tampil pada semua perangkat */}
         <div className="flex items-center justify-between gap-3 border-b border-[#F2ECE1]/[0.08] px-5 py-3.5 sm:px-6 sm:py-4">
-          <div className="flex min-w-0 items-center gap-2">
-            {showSubBack && (
-              <button
-                type="button"
-                id="btn-settings-sub-back"
-                onClick={() => setSection('menu')}
-                aria-label={t('common.back')}
-                className="-ml-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[#F5F2EB]/75 transition-colors hover:bg-white/[0.08] hover:text-[#F5F2EB]"
-              >
-                <ChevronLeftIcon className="h-5 w-5" />
-              </button>
-            )}
+          <div className="flex min-w-0 items-center gap-2.5">
+            <BackButton
+              id="btn-settings-back"
+              variant="compact"
+              onClick={handleSheetBack}
+              ariaLabel={t('common.back')}
+              iconClassName="h-4 w-4"
+            />
             <h2
               id="profile-settings-title"
               className="truncate text-[17px] font-bold tracking-[-0.015em] text-[#F5F2EB]"
