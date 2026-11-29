@@ -549,12 +549,14 @@ function ForYouPage({
           ) : (
             <div className="mt-6 space-y-8">
               {displayedPersonalized.length >= 2 && (
-                <InteractivePhotoStack
-                  idPrefix="foryou-stack"
-                  places={displayedPersonalized}
-                  onOpenDetail={handleCardOpen}
-                  onStartNavigation={onStartNavigation ? handleQuickRoute : undefined}
-                />
+                <Suspense fallback={<div className="shimmer-skeleton h-72 w-full rounded-2xl bg-white/[0.04]" />}>
+                  <InteractivePhotoStack
+                    idPrefix="foryou-stack"
+                    places={displayedPersonalized}
+                    onOpenDetail={handleCardOpen}
+                    onStartNavigation={onStartNavigation ? handleQuickRoute : undefined}
+                  />
+                </Suspense>
               )}
 
               {effectiveContinue && (
