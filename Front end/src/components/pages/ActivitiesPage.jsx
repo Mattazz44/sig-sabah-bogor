@@ -2,6 +2,7 @@ import { Suspense, lazy, memo, useEffect, useMemo, useRef, useState } from 'reac
 import GlassModal from '../ui/GlassModal'
 import SafeImage from '../ui/SafeImage'
 import SabahMascot from '../ui/SabahMascot'
+import MascotWritingAnimation from '../ui/MascotWritingAnimation'
 import ScrollToTopButton from '../ui/ScrollToTopButton'
 
 const NotificationDrawer = lazy(() => import('../ui/NotificationDrawer'))
@@ -28,6 +29,7 @@ function ActivitiesPage({
   tourists = [],
   favorites = [],
   onSelectPlace,
+  onExploreDestinations,
   isLoggedIn = false,
   currentUser = null,
   onRequireLogin,
@@ -606,16 +608,40 @@ function ActivitiesPage({
                   </button>
                 </div>
               ) : filteredEditorialPosts.length === 0 ? (
-                <div className="apple-glass-card rounded-3xl px-6 py-12 text-center">
-                  <div className="mx-auto mb-3.5 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/[0.14] bg-white/[0.06] text-[#E2D7B5]">
-                    <CompassIcon className="h-7 w-7" duotone />
-                  </div>
-                  <p className="text-[15px] font-bold text-[#EBF0EB]">
+                <div
+                  id="editorial-posts-empty"
+                  className="apple-glass-card flex flex-col items-center rounded-3xl px-6 py-10 text-center sm:px-8 sm:py-12"
+                >
+                  <MascotWritingAnimation size={164} className="mb-3" />
+                  <h3 className="text-[17px] font-bold tracking-tight text-[#F5F2EB] sm:text-[18px]">
                     {t('posts.emptyTitle')}
-                  </p>
-                  <p className="mx-auto mt-1 max-w-md text-[12.5px] leading-relaxed text-[#C8D3C8]">
+                  </h3>
+                  <p className="mx-auto mt-1.5 max-w-md text-[13px] leading-relaxed text-[#C8D3C8]">
                     {t('posts.emptyDesc')}
                   </p>
+                  <div className="mt-6 flex w-full max-w-md flex-wrap items-center justify-center gap-2.5">
+                    <button
+                      type="button"
+                      id="btn-empty-posts-write"
+                      onClick={handleCreatePostClick}
+                      className="apple-retro-cta inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-semibold active:scale-[0.98]"
+                    >
+                      <PlusIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>{t('posts.emptyWriteCta')}</span>
+                    </button>
+
+                    {onExploreDestinations && (
+                      <button
+                        type="button"
+                        id="btn-empty-posts-explore"
+                        onClick={onExploreDestinations}
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#86efac]/25 bg-[#1B271D]/85 px-5 py-2.5 text-[13px] font-semibold text-[#EBF0EB] transition-colors hover:border-[#86efac]/45 hover:bg-[#233326] active:scale-[0.98]"
+                      >
+                        <CompassIcon className="h-4 w-4 shrink-0 text-[#86efac]" aria-hidden="true" />
+                        <span>{t('posts.emptyExploreCta')}</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
               ) : (
                 <div

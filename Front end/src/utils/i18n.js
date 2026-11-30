@@ -482,6 +482,8 @@ export const TRANSLATIONS = {
     'posts.emptyTitle': 'Belum ada artikel yang tayang',
     'posts.emptyDesc':
       'Berita wisata, agenda event, ulasan kurasi, dan tips perjalanan Kota Bogor akan muncul di sini.',
+    'posts.emptyWriteCta': 'Tulis Cerita / Postingan',
+    'posts.emptyExploreCta': 'Jelajahi Destinasi',
     'posts.loadErrorTitle': 'Gagal memuat artikel & info',
     'posts.loadErrorDesc': 'Periksa koneksi server lalu coba muat ulang.',
     'posts.relatedSpotTitle': 'Berita, Event & Tips Terkait',
@@ -665,6 +667,7 @@ export const TRANSLATIONS = {
     'mascot.happy': 'Maskot Rusa Tutul Sabah Bogor bahagia memegang peta lipat',
     'mascot.goodbye': 'Maskot Rusa Tutul Sabah Bogor melambaikan tangan perpisahan',
     'mascot.admin': 'Maskot Rusa Tutul Admin Sabah Bogor memeriksa daftar wisata',
+    'mascot.writing': 'Maskot Rusa Tutul Sabah Bogor sedang menulis artikel wisata',
     'mascot.tapAria': 'Ketuk maskot Rusa Sabah Bogor untuk menyapa',
     'mascot.greet1': 'Halo! Siap jelajah Bogor hari ini?',
     'mascot.greet2': 'Udara curug Bogor lagi sejuk banget!',
@@ -1272,6 +1275,8 @@ export const TRANSLATIONS = {
     'posts.emptyTitle': 'No published articles yet',
     'posts.emptyDesc':
       'Bogor tourism news, upcoming events, curated reviews, and travel tips will appear here.',
+    'posts.emptyWriteCta': 'Write a Story / Post',
+    'posts.emptyExploreCta': 'Explore Destinations',
     'posts.loadErrorTitle': 'Failed to load articles',
     'posts.loadErrorDesc': 'Check your server connection and try reloading.',
     'posts.relatedSpotTitle': 'Related News, Events & Tips',
@@ -1455,6 +1460,7 @@ export const TRANSLATIONS = {
     'mascot.happy': 'Sabah Bogor Spotted Deer Mascot happily holding a folded map',
     'mascot.goodbye': 'Sabah Bogor Spotted Deer Mascot waving goodbye',
     'mascot.admin': 'Sabah Bogor Admin Spotted Deer Mascot reviewing destinations',
+    'mascot.writing': 'Sabah Bogor Spotted Deer Mascot writing a travel article',
     'mascot.tapAria': 'Tap the Sabah Bogor deer mascot to say hello',
     'mascot.greet1': 'Hi! Ready to explore Bogor today?',
     'mascot.greet2': 'Bogor waterfalls feel crisp and refreshing!',
