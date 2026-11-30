@@ -7,7 +7,6 @@ use App\Http\Controllers\Api\ForYouController;
 use App\Http\Controllers\Api\GoogleAuthController;
 use App\Http\Controllers\Api\SavedActivityController;
 use App\Http\Controllers\Api\TouristSpotController;
-use App\Http\Controllers\Api\TrafficTileController;
 use Illuminate\Support\Facades\Route;
 
 // 1. Auth & Users API
@@ -45,10 +44,8 @@ Route::get('/tourists', [TouristSpotController::class, 'index']);
 Route::get('/tourists/{slugOrId}', [TouristSpotController::class, 'show']);
 Route::get('/boundary', [TouristSpotController::class, 'boundary']);
 
-// Proxy publik TomTom Live Traffic Flow Tiles (API key tersembunyi di server)
-Route::get('/traffic-tiles/{z}/{x}/{y}', [TrafficTileController::class, 'tile'])
-    ->whereNumber(['z', 'x', 'y'])
-    ->middleware('throttle:300,1');
+// Catatan: Live Traffic TomTom kini dimuat langsung dari CDN TomTom Orbis di Frontend (Direct Frontend)
+// agar bebas bottleneck PHP lokal dan lebih hemat kuota dengan tileSize=512 + bounds Kota Bogor.
 
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/tourists', [TouristSpotController::class, 'store']);

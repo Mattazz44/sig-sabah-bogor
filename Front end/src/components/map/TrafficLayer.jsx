@@ -1,27 +1,63 @@
 import { memo, useEffect } from 'react'
-import { API_BASE_URL } from '../../utils/api'
 import { useMapLibre } from './mapContext'
 
 const SOURCE_ID = 'traffic-tiles'
-const LAYER_ID = 'traffic-tiles-layer'
+const LAYER_ID = 'traffic-layer'
 
-// Bounding box administratif penuh 6 kecamatan Kota Bogor [minLng, minLat, maxLng, maxLat]
-const BOGOR_TRAFFIC_BOUNDS = [106.7250, -6.6850, 106.8650, -6.5050]
+// Bounding box ketat wilayah 6 kecamatan administratif Kota Bogor [minLng, minLat, maxLng, maxLat]
+const BOGOR_TRAFFIC_BOUNDS = [106.7300, -6.6800, 106.8600, -6.5100]
 
-function resolveTrafficTileUrl() {
-  if (API_BASE_URL) {
-    return `${API_BASE_URL}/api/traffic-tiles/{z}/{x}/{y}`
+// Seluruh layer yang HARUS selalu berada di ATAS traffic-layer (termasuk inverted mask luar kota,
+// batas wilayah, garis rute navigasi biru, bangunan 3D, label teks jalan/tempat, dan pin wisata).
+const OVERLAY_LAYER_PREFIXES = [
+  'bogor-outside-mask',
+  'bogor-boundary',
+  'navigation-route',
+  'tourist-',
+]
+
+function resolveDirectTomTomTileUrl() {
+  const apiKey = (import.meta.env.VITE_TOMTOM_API_KEY || '').trim()
+  if (!apiKey) return null
+  // Orbis Traffic Flow Raster Tiles v1 (tileSize=256 agar potongan tile presisi mengikuti Kota Bogor;
+  // style=light adalah gaya resmi untuk peta terang karena style=relative ditolak Orbis v1 HTTP 400).
+  return `https://api.tomtom.com/maps/orbis/traffic/tile/flow/{z}/{x}/{y}.png?apiVersion=1&key=${encodeURIComponent(apiKey)}&style=light&tileSize=256`
+}
+
+function resolveTrafficBeforeId(map) {
+  const styleLayers = map.getStyle()?.layers || []
+  for (const layer of styleLayers) {
+    if (!layer?.id || layer.id === LAYER_ID) continue
+    const isProtectedOverlay = OVERLAY_LAYER_PREFIXES.some((prefix) =>
+      layer.id.startsWith(prefix),
+    )
+    const isTextSymbol = layer.type === 'symbol' && Boolean(layer.layout?.['text-field'])
+    if (isProtectedOverlay || isTextSymbol || layer.id === 'building-3d') {
+      return layer.id
+    }
   }
-  if (typeof window !== 'undefined' && window.location?.origin) {
-    return `${window.location.origin}/api/traffic-tiles/{z}/{x}/{y}`
+  return undefined
+}
+
+function ensureTrafficLayerOrder(map) {
+  if (!map || !map.getStyle() || !map.getLayer(LAYER_ID)) return
+  const beforeId = resolveTrafficBeforeId(map)
+  if (!beforeId) return
+  const styleLayers = map.getStyle()?.layers || []
+  const trafficIdx = styleLayers.findIndex((l) => l.id === LAYER_ID)
+  const beforeIdx = styleLayers.findIndex((l) => l.id === beforeId)
+  if (trafficIdx !== -1 && beforeIdx !== -1 && trafficIdx > beforeIdx) {
+    try {
+      map.moveLayer(LAYER_ID, beforeId)
+    } catch {
+      // Abaikan jika style sedang reload
+    }
   }
-  return '/api/traffic-tiles/{z}/{x}/{y}'
 }
 
 /**
- * Layer raster Live Traffic MapLibre GL yang mengambil ubin lalu lintas melalui proxy Laravel
- * (/api/traffic-tiles/{z}/{x}/{y}) khusus pada wilayah 6 kecamatan Kota Bogor (zoom 12-17)
- * sehingga hemat kuota API TomTom dan API key tetap aman di sisi server.
+ * Layer raster Live Traffic MapLibre GL Direct Frontend ke CDN TomTom Orbis (tileSize=256)
+ * khusus wilayah 6 kecamatan Kota Bogor (zoom 13-17), dipotong rapi di bawah Inverted Polygon Mask.
  */
 function TrafficLayer({ visible = false }) {
   const { map, isStyleLoaded } = useMapLibre()
@@ -37,53 +73,54 @@ function TrafficLayer({ visible = false }) {
       return undefined
     }
 
+    const tileUrl = resolveDirectTomTomTileUrl()
+    if (!tileUrl) {
+      return undefined
+    }
+
     if (!map.getSource(SOURCE_ID)) {
       map.addSource(SOURCE_ID, {
         type: 'raster',
-        tiles: [resolveTrafficTileUrl()],
+        tiles: [tileUrl],
         tileSize: 256,
         bounds: BOGOR_TRAFFIC_BOUNDS,
-        minzoom: 12,
+        minzoom: 13,
         maxzoom: 17,
         attribution: 'Live Traffic © TomTom',
       })
     }
 
     if (!existingLayer) {
-      // Letakkan layer traffic tepat di bawah layer label teks / bangunan 3D agar nama jalan tetap terbaca jelas
-      const styleLayers = map.getStyle()?.layers || []
-      const firstLabelLayer = styleLayers.find(
-        (l) => l.type === 'symbol' && l.layout?.['text-field'],
-      )?.id
-      const beforeId = map.getLayer('building-3d')
-        ? 'building-3d'
-        : map.getLayer('water-label')
-          ? 'water-label'
-          : map.getLayer('road-label')
-            ? 'road-label'
-            : firstLabelLayer || undefined
-
+      const beforeId = resolveTrafficBeforeId(map)
       map.addLayer(
         {
           id: LAYER_ID,
           type: 'raster',
           source: SOURCE_ID,
-          minzoom: 12,
+          minzoom: 13,
           layout: {
             visibility: 'visible',
           },
           paint: {
-            'raster-opacity': 0.84,
-            'raster-fade-duration': 200,
+            'raster-opacity': 0.88,
+            'raster-fade-duration': 180,
           },
         },
         beforeId,
       )
     } else {
       map.setLayoutProperty(LAYER_ID, 'visibility', 'visible')
+      ensureTrafficLayerOrder(map)
     }
 
-    return undefined
+    const handleStyleData = () => {
+      ensureTrafficLayerOrder(map)
+    }
+    map.on('styledata', handleStyleData)
+
+    return () => {
+      map.off('styledata', handleStyleData)
+    }
   }, [map, isStyleLoaded, visible])
 
   useEffect(() => {

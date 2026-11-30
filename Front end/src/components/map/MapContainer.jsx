@@ -20,9 +20,9 @@ import { usePreferences } from '../../utils/preferences'
 const BOGOR_CENTER = [106.805, -6.598] // [lng, lat]
 const BOGOR_FALLBACK_POS = [-6.598, 106.805] // [lat, lng] Pusat Kota Bogor jika GPS ditolak/timeout
 const BOGOR_MAX_BOUNDS = [
-  [106.7000, -6.7050],
-  [106.8850, -6.4850],
-] // Batas geser peta meliputi seluruh 6 kecamatan Kota Bogor dengan margin nyaman
+  [106.7150, -6.6950],
+  [106.8750, -6.4950],
+] // Kunci kamera peta agar fokus pada seluruh 6 kecamatan Kota Bogor tanpa melebar ke Depok/Parung
 const DEFAULT_ZOOM = 15.5
 const DEFAULT_PITCH = 55
 const PLACE_ZOOM = 15.5
@@ -82,7 +82,9 @@ function MapView({
   const [isPickingOrigin, setIsPickingOrigin] = useState(false)
   const isPickingOriginRef = useRef(false)
   const [showBoundary, setShowBoundary] = useState(true)
-  const [showTraffic, setShowTraffic] = useState(false)
+  // Live Traffic default OFF di Explore/For You, otomatis ON saat masuk mode Navigate, dan tetap bisa di-toggle manual
+  const [exploreTrafficEnabled, setExploreTrafficEnabled] = useState(false)
+  const [navTrafficOverride, setNavTrafficOverride] = useState({ key: null, enabled: true })
   const [clusteringEnabled, setClusteringEnabled] = useState(true)
   const [is3D, setIs3D] = useState(true)
 
@@ -106,10 +108,6 @@ function MapView({
 
   const handleToggleBoundary = useCallback(() => {
     setShowBoundary((prev) => !prev)
-  }, [])
-
-  const handleToggleTraffic = useCallback(() => {
-    setShowTraffic((prev) => !prev)
   }, [])
 
   const handleToggleClustering = useCallback(() => {
@@ -137,6 +135,24 @@ function MapView({
   const activeDestinationKey = isMultiDestination
     ? 'multi-' + activeDestination.map((p) => p.id || p.slug).join('-')
     : activeDestination?.id || 'none'
+
+  const navTrafficSessionKey = isNavigationMode ? `nav:${activeDestinationKey}` : null
+  const showTraffic = isNavigationMode
+    ? navTrafficOverride.key === navTrafficSessionKey
+      ? navTrafficOverride.enabled
+      : true
+    : exploreTrafficEnabled
+
+  const handleToggleTraffic = useCallback(() => {
+    if (isNavigationMode) {
+      setNavTrafficOverride((prev) => ({
+        key: navTrafficSessionKey,
+        enabled: prev.key === navTrafficSessionKey ? !prev.enabled : false,
+      }))
+    } else {
+      setExploreTrafficEnabled((prev) => !prev)
+    }
+  }, [isNavigationMode, navTrafficSessionKey])
 
   useEffect(() => {
     if (!isNavigationMode || !hasDestination || userPosition) {
@@ -485,13 +501,13 @@ function MapView({
       )}
 
       {/* Kontainer kanvas peta terisolasi di z-0 agar seluruh marker & cluster berada di bawah kontrol peta */}
-      <div ref={mapContainerRef} className="relative z-0 m-0 h-full w-full p-0" />
+      <div ref={mapContainerRef} className="relative isolate z-0 m-0 h-full w-full p-0" />
 
       <MapLibreContext.Provider value={contextValue}>
         {mapInstance && (
           <>
             <TrafficLayer visible={showTraffic} />
-            <BogorBoundaryLayer visible={showBoundary} />
+            <BogorBoundaryLayer visible={showBoundary} trafficActive={showTraffic} />
 
             {(effectiveRouteOrigin || userPosition) && (
               <UserLocationMarker position={effectiveRouteOrigin || userPosition} />

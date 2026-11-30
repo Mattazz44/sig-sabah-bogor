@@ -55,7 +55,7 @@ function LocateControl({
   return (
     <div
       id="map-controls-stack"
-      className="fixed right-4 bottom-[calc(env(safe-area-inset-bottom,0px)+180px)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+96px)] !pointer-events-auto z-[480] flex flex-col items-end gap-2.5"
+      className="fixed right-4 bottom-[calc(env(safe-area-inset-bottom,0px)+180px)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+96px)] !pointer-events-auto z-[850] flex flex-col items-end gap-2.5"
     >
       {/* Legenda Ringkas Live Traffic saat layer aktif */}
       {showTraffic && (
@@ -63,7 +63,7 @@ function LocateControl({
           id="live-traffic-legend"
           role="status"
           aria-live="polite"
-          className="apple-glass-pill mb-0.5 flex items-center gap-2.5 rounded-full px-3 py-1.5 text-[11px] font-medium text-[#F5F2EB] shadow-lg"
+          className="apple-glass-pill relative z-[850] mb-0.5 flex items-center gap-2.5 rounded-full px-3 py-1.5 text-[11px] font-medium text-[#F5F2EB] shadow-lg"
         >
           <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
@@ -80,7 +80,7 @@ function LocateControl({
         </div>
       )}
 
-      {/* Toggle Live Traffic (TomTom Flow Tiles Proxy) */}
+      {/* Toggle Live Traffic (Direct TomTom Orbis CDN 512px) */}
       {onToggleTraffic && (
         <button
           type="button"
