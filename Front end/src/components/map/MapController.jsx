@@ -1,9 +1,9 @@
-import { useEffect } from 'react'
+import { memo, useEffect } from 'react'
 import { useMapLibre } from './mapContext'
 import { useFlyToSelected } from '../../hooks/useMapControls'
 
 /** Renders nothing; syncs the selected place and resizes the MapLibre map when its container changes. */
-export default function MapController({
+function MapController({
   selected,
   markerRefs,
   getFocusOffset,
@@ -36,3 +36,5 @@ export default function MapController({
 
   return null
 }
+
+export default memo(MapController)

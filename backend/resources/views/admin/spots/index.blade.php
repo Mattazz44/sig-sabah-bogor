@@ -152,18 +152,34 @@
                 </button>
             </form>
 
-            <!-- Satu-satunya Tombol Aksi Primer Berwarna Aksen Cerah -->
-            <a
-                href="{{ route('admin.spots.create') }}"
-                id="btn-add-destination"
-                class="apple-retro-cta inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-[13.5px] font-bold tracking-[-0.01em] sm:w-auto"
-            >
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
-                <span>Tambah Destinasi</span>
-            </a>
+            <!-- Grup Tombol Aksi Toolbar: Sync OpenStreetMap (sekunder) & Tambah Destinasi (primer tunggal) -->
+            <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+                <button
+                    type="button"
+                    id="btn-open-osm-sync"
+                    class="inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#8FB596]/30 bg-[#161D19] px-4 text-[13px] font-semibold text-[#A3C4A8] transition-colors hover:border-[#8FB596]/55 hover:bg-[#1D2621] hover:text-[#F5F2EB] active:scale-[0.98] sm:w-auto"
+                >
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span>Sync OpenStreetMap</span>
+                </button>
+
+                <!-- Satu-satunya Tombol Aksi Primer Berwarna Aksen Cerah -->
+                <a
+                    href="{{ route('admin.spots.create') }}"
+                    id="btn-add-destination"
+                    class="apple-retro-cta inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-[13.5px] font-bold tracking-[-0.01em] sm:w-auto"
+                >
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>Tambah Destinasi</span>
+                </a>
+            </div>
         </div>
 
         <!-- Baris Tab Kategori Minimalis dengan Horizontal Scroll & Ikon -->
@@ -410,4 +426,368 @@
         @endif
     @endif
 </section>
+
+<!-- Modal Preview & Import OpenStreetMap (Overpass API) -->
+<div
+    id="modal-osm-sync"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-osm-sync-title"
+    class="fixed inset-0 z-[1200] hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+>
+    <div class="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[#F2ECE1]/12 bg-[#141B17] text-[#F5F2EB] shadow-2xl">
+        <!-- Modal Header -->
+        <div class="flex items-start justify-between gap-4 border-b border-[#F2ECE1]/[0.08] px-5 py-4 sm:px-6">
+            <div>
+                <h2 id="modal-osm-sync-title" class="text-[17px] font-bold tracking-[-0.015em] text-[#F5F2EB]">
+                    Sync Data dari OpenStreetMap
+                </h2>
+                <p class="mt-0.5 text-[12.5px] text-[#F5F2EB]/60">
+                    Tarik data gratis wisata dan kuliner Kota Bogor via Overpass API, lalu pilih lokasi baru untuk disimpan tanpa duplikasi.
+                </p>
+            </div>
+            <button
+                type="button"
+                id="btn-close-osm-modal"
+                aria-label="Tutup dialog sync OpenStreetMap"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F2ECE1]/10 bg-[#1B241F] text-[#F5F2EB]/75 transition-colors hover:bg-[#243029] hover:text-[#F5F2EB]"
+            >
+                <span aria-hidden="true">✕</span>
+            </button>
+        </div>
+
+        <!-- Controls Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#F2ECE1]/[0.07] bg-[#111613] px-5 py-3.5 sm:px-6">
+            <div class="flex flex-wrap items-center gap-2">
+                <label for="osm-scope-select" class="sr-only">Filter tag OpenStreetMap</label>
+                <select
+                    id="osm-scope-select"
+                    class="h-10 rounded-xl border border-[#F2ECE1]/12 bg-[#161D19] px-3 text-[12.5px] font-medium text-[#F5F2EB] focus:border-[#8FB596]/55 focus:outline-none"
+                >
+                    <option value="all">Semua (Wisata & Kuliner)</option>
+                    <option value="tourism">Khusus Wisata (tourism)</option>
+                    <option value="culinary">Khusus Kuliner (restaurant & cafe)</option>
+                </select>
+
+                <button
+                    type="button"
+                    id="btn-fetch-osm"
+                    class="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#8FB596]/40 bg-[#1C2821] px-4 text-[12.5px] font-semibold text-[#A3C4A8] transition-colors hover:bg-[#233329] hover:text-[#F5F2EB] disabled:opacity-50"
+                >
+                    <span>Tarik Data OSM</span>
+                </button>
+            </div>
+
+            <div class="flex min-w-[200px] flex-1 items-center gap-2 sm:max-w-xs">
+                <label for="osm-preview-search" class="sr-only">Saring hasil pratinjau</label>
+                <input
+                    id="osm-preview-search"
+                    type="search"
+                    placeholder="Saring nama hasil OSM..."
+                    class="h-10 w-full rounded-xl border border-[#F2ECE1]/10 bg-[#161D19] px-3 text-[12.5px] text-[#F5F2EB] placeholder:text-[#F5F2EB]/40 focus:border-[#8FB596]/55 focus:outline-none"
+                />
+            </div>
+        </div>
+
+        <!-- Status & Select All Strip -->
+        <div id="osm-summary-strip" class="hidden flex-wrap items-center justify-between gap-2 border-b border-[#F2ECE1]/[0.07] bg-[#151D18] px-5 py-2.5 text-[12px] sm:px-6">
+            <div id="osm-summary-counts" class="flex flex-wrap items-center gap-3 text-[#F5F2EB]/75"></div>
+            <label class="inline-flex min-h-[36px] cursor-pointer items-center gap-2 font-medium text-[#A3C4A8]">
+                <input id="osm-select-all" type="checkbox" class="h-4 w-4 rounded border-[#F2ECE1]/25 bg-[#111613] accent-[#8FB596]" />
+                <span>Pilih Semua Baru</span>
+            </label>
+        </div>
+
+        <!-- Body: Idle / Loading / Error / Preview List -->
+        <div class="min-h-[260px] flex-1 overflow-y-auto px-5 py-4 sm:px-6">
+            <div id="osm-idle-state" class="flex flex-col items-center justify-center py-10 text-center">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1B241F] text-[#8FB596]">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                </div>
+                <p class="mt-3 text-[14px] font-semibold text-[#F5F2EB]">Siap Menarik Data Wilayah Kota Bogor</p>
+                <p class="mt-1 max-w-md text-[12.5px] text-[#F5F2EB]/55">
+                    Klik tombol <strong class="text-[#A3C4A8]">Tarik Data OSM</strong> di atas untuk memuat daftar destinasi wisata dan kuliner dari OpenStreetMap.
+                </p>
+            </div>
+
+            <div id="osm-loading-state" class="hidden space-y-2.5 py-2" aria-busy="true">
+                <p class="text-[12.5px] font-medium text-[#A3C4A8]">Menghubungi Overpass API OpenStreetMap untuk wilayah Kota Bogor...</p>
+                @for($i = 0; $i < 4; $i++)
+                    <div class="h-16 animate-pulse rounded-xl bg-[#1B241F]/80"></div>
+                @endfor
+            </div>
+
+            <div id="osm-error-state" role="alert" class="hidden rounded-2xl border border-rose-400/25 bg-rose-500/10 p-4 text-[13px] text-rose-100"></div>
+
+            <div id="osm-results-list" class="hidden space-y-2"></div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#F2ECE1]/[0.08] bg-[#111613] px-5 py-3.5 sm:px-6">
+            <p id="osm-selected-status" class="text-[12.5px] text-[#F5F2EB]/65">
+                <span id="osm-selected-count" class="font-mono font-bold tabular-nums text-[#F5F2EB]">0</span> lokasi dipilih untuk diimpor
+            </p>
+            <div class="flex items-center gap-2.5">
+                <button
+                    type="button"
+                    id="btn-cancel-osm-modal"
+                    class="inline-flex min-h-[42px] items-center rounded-xl border border-[#F2ECE1]/12 bg-[#161D19] px-4 text-[13px] font-semibold text-[#F5F2EB]/85 transition-colors hover:bg-[#1D2621]"
+                >
+                    Batal
+                </button>
+                <button
+                    type="button"
+                    id="btn-import-osm-selected"
+                    disabled
+                    class="apple-retro-cta inline-flex min-h-[42px] items-center gap-2 rounded-xl px-5 text-[13px] font-bold disabled:opacity-45"
+                >
+                    <span>Simpan Terpilih</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const modal = document.getElementById('modal-osm-sync');
+    const openBtn = document.getElementById('btn-open-osm-sync');
+    const closeBtn = document.getElementById('btn-close-osm-modal');
+    const cancelBtn = document.getElementById('btn-cancel-osm-modal');
+    const fetchBtn = document.getElementById('btn-fetch-osm');
+    const scopeSelect = document.getElementById('osm-scope-select');
+    const searchInput = document.getElementById('osm-preview-search');
+    const selectAllCheckbox = document.getElementById('osm-select-all');
+    const importBtn = document.getElementById('btn-import-osm-selected');
+    const summaryStrip = document.getElementById('osm-summary-strip');
+    const summaryCounts = document.getElementById('osm-summary-counts');
+    const idleState = document.getElementById('osm-idle-state');
+    const loadingState = document.getElementById('osm-loading-state');
+    const errorState = document.getElementById('osm-error-state');
+    const resultsList = document.getElementById('osm-results-list');
+    const selectedCountEl = document.getElementById('osm-selected-count');
+
+    if (!modal || !openBtn) return;
+
+    const PREVIEW_URL = @json(route('admin.spots.osm.preview'));
+    const IMPORT_URL = @json(route('admin.spots.osm.import'));
+    const CSRF_TOKEN = @json(csrf_token());
+    const ALLOWED_CATS = @json($allowedList);
+
+    let osmItems = [];
+    const selectedOsmIds = new Set();
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function openModal() {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        if (osmItems.length === 0) {
+            fetchOsmPreview();
+        }
+    }
+
+    function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    function syncSelectedCounter() {
+        selectedCountEl.textContent = String(selectedOsmIds.size);
+        importBtn.disabled = selectedOsmIds.size === 0;
+        const eligible = getFilteredItems().filter((item) => !item.is_duplicate);
+        if (selectAllCheckbox) {
+            selectAllCheckbox.checked = eligible.length > 0 && eligible.every((item) => selectedOsmIds.has(item.osm_id));
+        }
+    }
+
+    function getFilteredItems() {
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        if (!q) return osmItems;
+        return osmItems.filter((item) =>
+            (item.name || '').toLowerCase().includes(q) ||
+            (item.address || '').toLowerCase().includes(q) ||
+            (item.category || '').toLowerCase().includes(q)
+        );
+    }
+
+    function renderItems() {
+        const visible = getFilteredItems();
+        if (visible.length === 0) {
+            resultsList.innerHTML = '<div class="rounded-xl bg-[#161D19] px-4 py-8 text-center text-[13px] text-[#F5F2EB]/60">Tidak ada data OpenStreetMap yang cocok dengan pencarian Anda.</div>';
+            syncSelectedCounter();
+            return;
+        }
+
+        resultsList.innerHTML = visible.map((item) => {
+            const isChecked = selectedOsmIds.has(item.osm_id);
+            const catOptions = ALLOWED_CATS.map((cat) =>
+                '<option value="' + escapeHtml(cat) + '"' + (item.category === cat ? ' selected' : '') + ' class="bg-[#161D19]">' + escapeHtml(cat) + '</option>'
+            ).join('');
+
+            return `
+                <div class="flex flex-col gap-3 rounded-2xl border px-4 py-3 sm:flex-row sm:items-center sm:justify-between ${item.is_duplicate ? 'border-[#F2ECE1]/[0.05] bg-[#131915]/60 opacity-65' : 'border-[#F2ECE1]/[0.09] bg-[#161D19]'}">
+                    <label class="flex min-w-0 flex-1 items-start gap-3 ${item.is_duplicate ? 'cursor-not-allowed' : 'cursor-pointer'}">
+                        <input
+                            type="checkbox"
+                            data-osm-check="${escapeHtml(item.osm_id)}"
+                            ${isChecked ? 'checked' : ''}
+                            ${item.is_duplicate ? 'disabled' : ''}
+                            class="mt-1 h-4 w-4 shrink-0 rounded border-[#F2ECE1]/25 bg-[#111613] accent-[#8FB596]"
+                        />
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="truncate text-[13.5px] font-semibold text-[#F5F2EB]">${escapeHtml(item.name)}</span>
+                                <span class="rounded-md bg-white/[0.06] px-2 py-0.5 font-mono text-[10.5px] text-[#F5F2EB]/60">${escapeHtml(item.osm_tag)}</span>
+                                ${item.is_duplicate ? '<span class="rounded-md bg-amber-500/15 px-2 py-0.5 text-[10.5px] font-semibold text-amber-200">Sudah di DB</span>' : '<span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10.5px] font-semibold text-emerald-200">Baru</span>'}
+                            </div>
+                            <p class="mt-0.5 truncate text-[12px] text-[#F5F2EB]/60">${escapeHtml(item.address)}</p>
+                            <p class="mt-0.5 font-mono text-[11px] tabular-nums text-[#F5F2EB]/40">${Number(item.latitude).toFixed(5)}, ${Number(item.longitude).toFixed(5)}</p>
+                        </div>
+                    </label>
+                    <div class="flex shrink-0 items-center gap-2 pl-7 sm:pl-0">
+                        <select
+                            data-osm-cat="${escapeHtml(item.osm_id)}"
+                            ${item.is_duplicate ? 'disabled' : ''}
+                            aria-label="Kategori untuk ${escapeHtml(item.name)}"
+                            class="h-9 rounded-lg border border-[#F2ECE1]/12 bg-[#111613] px-2.5 text-[12px] text-[#F5F2EB] focus:border-[#8FB596]/55 focus:outline-none disabled:opacity-50"
+                        >${catOptions}</select>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        resultsList.querySelectorAll('[data-osm-check]').forEach((cb) => {
+            cb.addEventListener('change', function () {
+                const id = this.getAttribute('data-osm-check');
+                if (this.checked) selectedOsmIds.add(id);
+                else selectedOsmIds.delete(id);
+                syncSelectedCounter();
+            });
+        });
+
+        resultsList.querySelectorAll('[data-osm-cat]').forEach((sel) => {
+            sel.addEventListener('change', function () {
+                const id = this.getAttribute('data-osm-cat');
+                const found = osmItems.find((x) => x.osm_id === id);
+                if (found) found.category = this.value;
+            });
+        });
+
+        syncSelectedCounter();
+    }
+
+    async function fetchOsmPreview() {
+        idleState.classList.add('hidden');
+        errorState.classList.add('hidden');
+        resultsList.classList.add('hidden');
+        summaryStrip.classList.add('hidden');
+        loadingState.classList.remove('hidden');
+        fetchBtn.disabled = true;
+        selectedOsmIds.clear();
+        syncSelectedCounter();
+
+        try {
+            const scope = encodeURIComponent(scopeSelect?.value || 'all');
+            const res = await fetch(`${PREVIEW_URL}?scope=${scope}`, {
+                headers: { Accept: 'application/json' },
+                credentials: 'same-origin',
+            });
+            const json = await res.json().catch(() => ({}));
+            if (!res.ok || json.status !== 'success') {
+                throw new Error(json.message || 'Gagal memuat data OpenStreetMap.');
+            }
+
+            osmItems = Array.isArray(json.data?.items) ? json.data.items : [];
+            loadingState.classList.add('hidden');
+            resultsList.classList.remove('hidden');
+            summaryStrip.classList.remove('hidden');
+            summaryStrip.classList.add('flex');
+
+            summaryCounts.innerHTML = `
+                <span>Ditemukan <strong class="font-mono text-[#F5F2EB]">${json.data.total_fetched}</strong> titik</span>
+                <span>•</span>
+                <span class="text-emerald-300"><strong class="font-mono">${json.data.new_count}</strong> baru siap impor</span>
+                <span>•</span>
+                <span class="text-amber-200/80"><strong class="font-mono">${json.data.duplicate_count}</strong> sudah ada</span>
+            `;
+
+            renderItems();
+        } catch (err) {
+            loadingState.classList.add('hidden');
+            errorState.textContent = err.message || 'Gagal menarik data dari Overpass API.';
+            errorState.classList.remove('hidden');
+        } finally {
+            fetchBtn.disabled = false;
+        }
+    }
+
+    async function submitImport() {
+        const chosen = osmItems.filter((item) => !item.is_duplicate && selectedOsmIds.has(item.osm_id));
+        if (chosen.length === 0) return;
+
+        importBtn.disabled = true;
+        importBtn.textContent = 'Menyimpan...';
+        errorState.classList.add('hidden');
+
+        try {
+            const res = await fetch(IMPORT_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                    'X-CSRF-TOKEN': CSRF_TOKEN,
+                },
+                credentials: 'same-origin',
+                body: JSON.stringify({ items: chosen }),
+            });
+            const json = await res.json().catch(() => ({}));
+            if (!res.ok || json.status !== 'success') {
+                throw new Error(json.message || 'Gagal menyimpan data impor ke database.');
+            }
+
+            window.location.reload();
+        } catch (err) {
+            errorState.textContent = err.message || 'Gagal menyimpan data terpilih.';
+            errorState.classList.remove('hidden');
+            importBtn.disabled = false;
+            importBtn.textContent = 'Simpan Terpilih';
+        }
+    }
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn?.addEventListener('click', closeModal);
+    cancelBtn?.addEventListener('click', closeModal);
+    fetchBtn?.addEventListener('click', fetchOsmPreview);
+    importBtn?.addEventListener('click', submitImport);
+    searchInput?.addEventListener('input', renderItems);
+    selectAllCheckbox?.addEventListener('change', function () {
+        const eligible = getFilteredItems().filter((item) => !item.is_duplicate);
+        eligible.forEach((item) => {
+            if (this.checked) selectedOsmIds.add(item.osm_id);
+            else selectedOsmIds.delete(item.osm_id);
+        });
+        renderItems();
+    });
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+    });
+    window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            closeModal();
+        }
+    });
+})();
+</script>
 @endsection

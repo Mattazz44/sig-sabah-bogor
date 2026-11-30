@@ -276,6 +276,11 @@ img {
   height: 100% !important;
 }
 
+.maplibregl-control-container {
+  position: relative;
+  z-index: 60;
+}
+
 .maplibregl-ctrl-top-right {
   padding-top: env(safe-area-inset-top, 0px);
   padding-right: env(safe-area-inset-right, 0px);
@@ -290,12 +295,13 @@ img {
 }
 
 /* Root marker dikelola langsung oleh MapLibre GL (position:absolute; top:0; left:0; transform).
-   Jangan beri position:relative, transform, atau transition:all pada root agar tidak menimpa posisi zoom peta. */
+   Jangan beri position:relative, transform, atau transition:all pada root agar tidak menimpa posisi zoom peta.
+   Hierarki z-index marker tetap di bawah kontrol peta (#map-controls-stack z-[480]) & sidebar (z-[500]). */
 .wisata-marker {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 860;
+  z-index: 20;
   display: block;
   margin: 0;
   padding: 0;
@@ -306,13 +312,13 @@ img {
 }
 
 .wisata-marker-active {
-  z-index: 930;
+  z-index: 30;
 }
 
 .wisata-marker:hover,
 .wisata-marker:focus-visible,
 .wisata-marker-hovered {
-  z-index: 960 !important;
+  z-index: 40 !important;
 }
 
 .wisata-marker-body {
@@ -501,6 +507,7 @@ img {
   position: absolute;
   top: 0;
   left: 0;
+  z-index: 20;
   display: block;
   margin: 0;
   padding: 0;
@@ -513,7 +520,7 @@ img {
 .wisata-cluster-marker:hover,
 .wisata-cluster-marker:focus-visible,
 .wisata-cluster-hovered {
-  z-index: 960 !important;
+  z-index: 40 !important;
 }
 
 .wisata-cluster-marker > div {
@@ -539,7 +546,7 @@ img {
 }
 
 .wisata-popup {
-  z-index: 980;
+  z-index: 50;
 }
 
 .wisata-popup .maplibregl-popup-content {
@@ -630,13 +637,13 @@ img {
 }
 
 .user-location-marker {
-  z-index: 900;
+  z-index: 25;
 }
 
 /* Active navigation moving route traveler beacon */
 .nav-route-traveler {
   pointer-events: none;
-  z-index: 880;
+  z-index: 22;
 }
 
 .nav-route-traveler-badge {

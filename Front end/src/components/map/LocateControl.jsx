@@ -1,13 +1,15 @@
-import { useState } from 'react'
+import { memo, useCallback, useState } from 'react'
 import { useMapLibre } from './mapContext'
 import { usePreferences } from '../../utils/preferences'
 
-export default function LocateControl({
+function LocateControl({
   userPosition,
   status,
   onRequestLocation,
   is3D = true,
   onToggle3D,
+  showTraffic = false,
+  onToggleTraffic,
   showBoundary = true,
   onToggleBoundary,
   clusteringEnabled = true,
@@ -17,7 +19,7 @@ export default function LocateControl({
   const { map } = useMapLibre()
   const [isLocating, setIsLocating] = useState(false)
 
-  const handleLocateClick = (e) => {
+  const handleLocateClick = useCallback((e) => {
     e.stopPropagation()
     e.preventDefault()
 
@@ -40,7 +42,7 @@ export default function LocateControl({
     setTimeout(() => {
       setIsLocating(false)
     }, 2500)
-  }
+  }, [map, onRequestLocation, userPosition])
 
   const isGranted = Boolean(userPosition)
   const isDenied = status === 'denied'
@@ -52,8 +54,77 @@ export default function LocateControl({
 
   return (
     <div
-      className="fixed right-4 bottom-[calc(env(safe-area-inset-bottom,0px)+180px)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+96px)] !pointer-events-auto z-[450] flex flex-col items-end gap-2.5"
+      id="map-controls-stack"
+      className="fixed right-4 bottom-[calc(env(safe-area-inset-bottom,0px)+180px)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+96px)] !pointer-events-auto z-[480] flex flex-col items-end gap-2.5"
     >
+      {/* Legenda Ringkas Live Traffic saat layer aktif */}
+      {showTraffic && (
+        <div
+          id="live-traffic-legend"
+          role="status"
+          aria-live="polite"
+          className="apple-glass-pill mb-0.5 flex items-center gap-2.5 rounded-full px-3 py-1.5 text-[11px] font-medium text-[#F5F2EB] shadow-lg"
+        >
+          <span className="inline-flex items-center gap-1">
+            <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+            <span>{t('map.trafficLegendSmooth')}</span>
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true" />
+            <span>{t('map.trafficLegendSlow')}</span>
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="h-2 w-2 rounded-full bg-rose-500" aria-hidden="true" />
+            <span>{t('map.trafficLegendJam')}</span>
+          </span>
+        </div>
+      )}
+
+      {/* Toggle Live Traffic (TomTom Flow Tiles Proxy) */}
+      {onToggleTraffic && (
+        <button
+          type="button"
+          id="btn-toggle-traffic"
+          aria-pressed={showTraffic}
+          aria-label={showTraffic ? t('map.hideTrafficAria') : t('map.showTrafficAria')}
+          title={showTraffic ? t('map.trafficOnTitle') : t('map.trafficOffTitle')}
+          onClick={(e) => {
+            e.stopPropagation()
+            e.preventDefault()
+            onToggleTraffic()
+          }}
+          className={`apple-glass-pill group relative flex h-11 w-11 items-center justify-center rounded-2xl transition-all duration-150 ease-out hover:bg-[#1C241C]/90 active:scale-[0.97] cursor-pointer ${
+            showTraffic
+              ? 'text-emerald-300 border-emerald-400/45 bg-[#16281C]/85'
+              : 'text-[#F5F2EB]/75 hover:text-[#F5F2EB]'
+          }`}
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="transition-transform duration-200 group-hover:scale-110"
+          >
+            <rect x="7" y="2" width="10" height="20" rx="4" />
+            <circle cx="12" cy="7.5" r="1.4" fill="currentColor" />
+            <circle cx="12" cy="12" r="1.4" fill="currentColor" />
+            <circle cx="12" cy="16.5" r="1.4" fill="currentColor" />
+          </svg>
+          {showTraffic && (
+            <span
+              className="absolute -top-1 -right-1 flex h-3 w-3 items-center justify-center rounded-full border border-[#141A14] bg-emerald-400"
+              aria-hidden="true"
+            />
+          )}
+        </button>
+      )}
+
       {/* Toggle Tampilan Peta 2D (pitch: 0) / 3D (pitch: 55) */}
       {onToggle3D && (
         <button
@@ -222,3 +293,5 @@ export default function LocateControl({
     </div>
   )
 }
+
+export default memo(LocateControl)

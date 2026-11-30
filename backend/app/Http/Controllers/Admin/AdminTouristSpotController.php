@@ -8,6 +8,7 @@ use App\Services\ImageCompressor;
 use App\Services\SpatialBoundaryService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -322,6 +323,351 @@ class AdminTouristSpotController extends Controller
         return redirect()->route('admin.spots.index', $redirectParams)
             ->with('success', $statusMsg)
             ->with('admin_feedback_type', 'save-success');
+    }
+
+    /**
+     * Tarik pratinjau data wisata & kuliner Kota Bogor secara gratis dari Overpass API OpenStreetMap.
+     * Route: GET /admin/spots/osm-preview
+     */
+    public function previewOsmImport(Request $request, SpatialBoundaryService $spatialBoundary)
+    {
+        $scope = (string) $request->query('scope', 'all');
+        if (!in_array($scope, ['all', 'tourism', 'culinary'], true)) {
+            $scope = 'all';
+        }
+
+        $bbox = '-6.6850,106.7300,-6.5050,106.8550';
+        $clauses = [];
+        if ($scope === 'all' || $scope === 'tourism') {
+            $clauses[] = "nwr[\"tourism\"][\"name\"]({$bbox});";
+        }
+        if ($scope === 'all' || $scope === 'culinary') {
+            $clauses[] = "nwr[\"amenity\"~\"^(restaurant|cafe)$\"][\"name\"]({$bbox});";
+        }
+
+        $overpassQuery = "[out:json][timeout:25];\n(\n  " . implode("\n  ", $clauses) . "\n);\nout center 140;";
+
+        $endpoints = [
+            'https://overpass-api.de/api/interpreter',
+            'https://overpass.kumi.systems/api/interpreter',
+        ];
+
+        $elements = null;
+        $usedEndpoint = null;
+        $lastError = null;
+
+        foreach ($endpoints as $endpoint) {
+            try {
+                $response = Http::timeout(25)
+                    ->asForm()
+                    ->withHeaders([
+                        'User-Agent' => 'SabahBogorAdmin/1.0 (Bogor Tourism GIS)',
+                        'Accept' => 'application/json',
+                    ])
+                    ->post($endpoint, ['data' => $overpassQuery]);
+
+                if ($response->successful()) {
+                    $decoded = $response->json();
+                    if (is_array($decoded) && isset($decoded['elements']) && is_array($decoded['elements'])) {
+                        $elements = $decoded['elements'];
+                        $usedEndpoint = $endpoint;
+                        break;
+                    }
+                }
+                $lastError = 'HTTP ' . $response->status();
+            } catch (\Throwable $e) {
+                $lastError = $e->getMessage();
+            }
+        }
+
+        if ($elements === null) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal menghubungi server Overpass API OpenStreetMap saat ini. Silakan coba lagi beberapa saat lagi.',
+                'detail' => app()->isLocal() ? $lastError : null,
+            ], 502);
+        }
+
+        $existingSpots = TouristSpot::query()
+            ->get(['id', 'name', 'slug', 'latitude', 'longitude'])
+            ->map(fn ($s) => [
+                'name_norm' => $this->normalizeSpotKey((string) $s->name),
+                'slug' => (string) $s->slug,
+                'lat' => (float) $s->latitude,
+                'lng' => (float) $s->longitude,
+            ])
+            ->all();
+
+        $excludedTourismTypes = ['hotel', 'motel', 'hostel', 'guest_house', 'apartment', 'chalet', 'information'];
+        $seenBatchKeys = [];
+        $items = [];
+
+        foreach ($elements as $el) {
+            if (!is_array($el)) {
+                continue;
+            }
+            $tags = is_array($el['tags'] ?? null) ? $el['tags'] : [];
+            $name = trim((string) ($tags['name'] ?? ''));
+            if ($name === '' || mb_strlen($name) < 2) {
+                continue;
+            }
+
+            $tourismTag = strtolower(trim((string) ($tags['tourism'] ?? '')));
+            $amenityTag = strtolower(trim((string) ($tags['amenity'] ?? '')));
+
+            if ($tourismTag !== '' && $amenityTag === '' && in_array($tourismTag, $excludedTourismTypes, true)) {
+                continue;
+            }
+
+            $lat = isset($el['lat']) ? (float) $el['lat'] : (isset($el['center']['lat']) ? (float) $el['center']['lat'] : null);
+            $lng = isset($el['lon']) ? (float) $el['lon'] : (isset($el['center']['lon']) ? (float) $el['center']['lon'] : null);
+            if ($lat === null || $lng === null || !$spatialBoundary->isWithinKotaBogor($lat, $lng)) {
+                continue;
+            }
+
+            $normKey = $this->normalizeSpotKey($name);
+            if ($normKey === '' || isset($seenBatchKeys[$normKey])) {
+                continue;
+            }
+            $seenBatchKeys[$normKey] = true;
+
+            $category = $this->mapOsmTagsToCategory($tags, $name);
+            $address = $this->formatOsmAddress($tags);
+            $description = $this->formatOsmDescription($tags, $name, $category);
+            $openingHours = trim((string) ($tags['opening_hours'] ?? ''));
+            $operationalHours = $openingHours !== '' ? Str::limit($openingHours, 95, '') : '08.00 - 17.00 WIB';
+            $feeTag = strtolower(trim((string) ($tags['fee'] ?? '')));
+            $ticketPrice = $feeTag === 'no' ? 'Gratis' : ($category === 'Kuliner' ? 'Sesuai menu' : 'Cek di lokasi');
+
+            $isDuplicate = $this->isDuplicateAgainstExisting($name, $lat, $lng, $existingSpots);
+
+            $osmTagLabel = $amenityTag !== ''
+                ? "amenity={$amenityTag}"
+                : ($tourismTag !== '' ? "tourism={$tourismTag}" : 'osm');
+
+            $items[] = [
+                'osm_id' => (($el['type'] ?? 'node') . '/' . ($el['id'] ?? uniqid())),
+                'name' => Str::limit($name, 250, ''),
+                'category' => $category,
+                'latitude' => round($lat, 6),
+                'longitude' => round($lng, 6),
+                'address' => $address,
+                'description' => $description,
+                'operational_hours' => $operationalHours,
+                'ticket_price' => $ticketPrice,
+                'osm_tag' => $osmTagLabel,
+                'is_duplicate' => $isDuplicate,
+            ];
+
+            if (count($items) >= 80) {
+                break;
+            }
+        }
+
+        // Urutkan lokasi baru (non-duplikat) di atas agar admin langsung mudah memilih
+        usort($items, function (array $a, array $b) {
+            if ($a['is_duplicate'] !== $b['is_duplicate']) {
+                return $a['is_duplicate'] ? 1 : -1;
+            }
+            return strcasecmp($a['name'], $b['name']);
+        });
+
+        $newCount = count(array_filter($items, fn (array $item) => !$item['is_duplicate']));
+        $duplicateCount = count($items) - $newCount;
+
+        return response()->json([
+            'status' => 'success',
+            'data' => [
+                'items' => $items,
+                'total_fetched' => count($items),
+                'new_count' => $newCount,
+                'duplicate_count' => $duplicateCount,
+                'source' => parse_url((string) $usedEndpoint, PHP_URL_HOST) ?: 'overpass-api.de',
+            ],
+        ]);
+    }
+
+    /**
+     * Impor item OpenStreetMap terpilih ke tabel tourist_spots secara atomik tanpa duplikasi.
+     * Route: POST /admin/spots/osm-import
+     */
+    public function importOsmSpots(Request $request, SpatialBoundaryService $spatialBoundary)
+    {
+        $validated = $request->validate([
+            'items' => 'required|array|min:1|max:80',
+            'items.*.name' => 'required|string|max:255',
+            'items.*.category' => 'required|string|in:' . implode(',', self::ALLOWED_CATEGORIES),
+            'items.*.latitude' => 'required|numeric|between:-90,90',
+            'items.*.longitude' => 'required|numeric|between:-180,180',
+            'items.*.address' => 'nullable|string|max:500',
+            'items.*.description' => 'nullable|string|max:1500',
+            'items.*.operational_hours' => 'nullable|string|max:100',
+            'items.*.ticket_price' => 'nullable|string|max:100',
+        ]);
+
+        $existingSpots = TouristSpot::query()
+            ->get(['id', 'name', 'slug', 'latitude', 'longitude'])
+            ->map(fn ($s) => [
+                'name_norm' => $this->normalizeSpotKey((string) $s->name),
+                'slug' => (string) $s->slug,
+                'lat' => (float) $s->latitude,
+                'lng' => (float) $s->longitude,
+            ])
+            ->all();
+
+        $importedCount = 0;
+        $skippedCount = 0;
+
+        DB::transaction(function () use ($validated, $spatialBoundary, &$existingSpots, &$importedCount, &$skippedCount) {
+            foreach ($validated['items'] as $item) {
+                $name = trim((string) $item['name']);
+                $lat = (float) $item['latitude'];
+                $lng = (float) $item['longitude'];
+
+                if ($name === '' || !$spatialBoundary->isWithinKotaBogor($lat, $lng)) {
+                    $skippedCount++;
+                    continue;
+                }
+
+                if ($this->isDuplicateAgainstExisting($name, $lat, $lng, $existingSpots)) {
+                    $skippedCount++;
+                    continue;
+                }
+
+                $baseSlug = Str::slug($name) ?: 'lokasi-bogor';
+                $slug = $baseSlug;
+                $counter = 1;
+                while (TouristSpot::where('slug', $slug)->exists()) {
+                    $slug = "{$baseSlug}-{$counter}";
+                    $counter++;
+                }
+
+                $defaultPhoto = '/images/spots/taman-peranginan.jpg';
+                $description = trim((string) ($item['description'] ?? ''));
+                $address = trim((string) ($item['address'] ?? '')) ?: 'Kota Bogor, Jawa Barat';
+
+                $created = TouristSpot::create([
+                    'slug' => $slug,
+                    'name' => $name,
+                    'category' => $item['category'],
+                    'latitude' => $lat,
+                    'longitude' => $lng,
+                    'address' => $address,
+                    'description' => $description !== '' ? $description : "{$name} merupakan salah satu destinasi {$item['category']} di Kota Bogor.",
+                    'detailed_description' => $description !== '' ? $description : "{$name} merupakan salah satu destinasi {$item['category']} di Kota Bogor yang terdata melalui OpenStreetMap.",
+                    'operational_hours' => trim((string) ($item['operational_hours'] ?? '')) ?: '08.00 - 17.00 WIB',
+                    'ticket_price' => trim((string) ($item['ticket_price'] ?? '')) ?: 'Cek di lokasi',
+                    'rating' => 4.4,
+                    'is_popular' => false,
+                    'image' => $defaultPhoto,
+                    'gallery' => [$defaultPhoto],
+                ]);
+
+                $this->updateSpatialPoint($created->id, $lng, $lat);
+
+                $existingSpots[] = [
+                    'name_norm' => $this->normalizeSpotKey($name),
+                    'slug' => $slug,
+                    'lat' => $lat,
+                    'lng' => $lng,
+                ];
+                $importedCount++;
+            }
+        });
+
+        $message = $importedCount > 0
+            ? "{$importedCount} destinasi baru dari OpenStreetMap berhasil diimpor" . ($skippedCount > 0 ? " ({$skippedCount} dilewati karena duplikat/di luar batas)." : '.')
+            : "Tidak ada destinasi baru yang disimpan ({$skippedCount} sudah ada di database atau di luar wilayah Kota Bogor).";
+
+        return response()->json([
+            'status' => 'success',
+            'imported_count' => $importedCount,
+            'skipped_count' => $skippedCount,
+            'message' => $message,
+        ]);
+    }
+
+    private function normalizeSpotKey(string $name): string
+    {
+        return Str::slug(mb_strtolower(trim($name)));
+    }
+
+    private function isDuplicateAgainstExisting(string $name, float $lat, float $lng, array $existingSpots): bool
+    {
+        $normName = $this->normalizeSpotKey($name);
+        foreach ($existingSpots as $existing) {
+            if ($normName !== '' && ($existing['name_norm'] === $normName || $existing['slug'] === $normName)) {
+                return true;
+            }
+            $dLat = abs($existing['lat'] - $lat);
+            $dLng = abs($existing['lng'] - $lng);
+            // ~35m proximity check prevents importing the same coordinate pin under a slightly different OSM alias
+            if ($dLat < 0.00032 && $dLng < 0.00032) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private function mapOsmTagsToCategory(array $tags, string $name): string
+    {
+        $amenity = strtolower(trim((string) ($tags['amenity'] ?? '')));
+        $tourism = strtolower(trim((string) ($tags['tourism'] ?? '')));
+        $lowerName = mb_strtolower($name);
+
+        if (in_array($amenity, ['restaurant', 'cafe', 'fast_food', 'food_court'], true)) {
+            return 'Kuliner';
+        }
+        if (in_array($tourism, ['museum', 'gallery', 'artwork'], true) || preg_match('/museum|prasasti|istana|monumen|tugu|galeri|budaya/i', $lowerName)) {
+            return 'Edukasi & Budaya';
+        }
+        if (in_array($tourism, ['theme_park', 'zoo', 'aquarium'], true) || preg_match('/waterpark|jungle|wahana|kolam renang|outbound/i', $lowerName)) {
+            return 'Rekreasi & Wahana';
+        }
+        if (preg_match('/curug|air terjun|hutan|gunung|situ|danau|bukit/i', $lowerName) || in_array($tourism, ['viewpoint', 'camp_site', 'wilderness_hut'], true)) {
+            return 'Alam & Curug';
+        }
+        if (preg_match('/taman|alun|lapangan|kebun|park/i', $lowerName) || $tourism === 'picnic_site') {
+            return 'Taman Kota';
+        }
+
+        return 'Edukasi & Budaya';
+    }
+
+    private function formatOsmAddress(array $tags): string
+    {
+        if (!empty($tags['addr:full'])) {
+            return Str::limit(trim((string) $tags['addr:full']), 240, '');
+        }
+
+        $parts = array_filter([
+            trim((string) ($tags['addr:street'] ?? '')),
+            trim((string) ($tags['addr:housenumber'] ?? '')),
+            trim((string) ($tags['addr:suburb'] ?? $tags['addr:village'] ?? '')),
+            trim((string) ($tags['addr:district'] ?? '')),
+            trim((string) ($tags['addr:city'] ?? 'Kota Bogor')),
+        ], fn ($p) => $p !== '');
+
+        return !empty($parts)
+            ? Str::limit(implode(', ', array_unique($parts)), 240, '')
+            : 'Kota Bogor, Jawa Barat';
+    }
+
+    private function formatOsmDescription(array $tags, string $name, string $category): string
+    {
+        $rawDesc = trim((string) ($tags['description'] ?? ''));
+        if ($rawDesc !== '') {
+            return Str::limit($rawDesc, 400, '');
+        }
+
+        $cuisine = trim((string) ($tags['cuisine'] ?? ''));
+        if ($category === 'Kuliner' && $cuisine !== '') {
+            $formattedCuisine = str_replace([';', '_'], [', ', ' '], $cuisine);
+            return "{$name} adalah tempat kuliner di Kota Bogor yang menyajikan pilihan hidangan {$formattedCuisine}.";
+        }
+
+        return "{$name} merupakan destinasi {$category} di Kota Bogor yang tercatat pada peta OpenStreetMap.";
     }
 
     /**

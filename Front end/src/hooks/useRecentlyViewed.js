@@ -29,6 +29,11 @@ export function useRecentlyViewed() {
     })
   }, [])
 
-  return { recentSlugs, addRecentlyViewed }
+  const removeRecentlyViewed = useCallback((slug) => {
+    if (!slug) return
+    setRecentSlugs((prev) => prev.filter((s) => s !== slug))
+  }, [])
+
+  return { recentSlugs, addRecentlyViewed, removeRecentlyViewed }
 }
 

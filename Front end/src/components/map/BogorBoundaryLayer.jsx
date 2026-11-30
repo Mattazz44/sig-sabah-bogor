@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { memo, useEffect, useState } from 'react'
 import { apiFetch } from '../../utils/api'
 import { useMapLibre } from './mapContext'
 
@@ -6,7 +6,7 @@ const SOURCE_ID = 'bogor-boundary'
 const FILL_LAYER_ID = 'bogor-boundary-fill'
 const LINE_LAYER_ID = 'bogor-boundary-line'
 
-export default function BogorBoundaryLayer({ visible = true }) {
+function BogorBoundaryLayer({ visible = true }) {
   const { map, isStyleLoaded } = useMapLibre()
   const [boundaryData, setBoundaryData] = useState(null)
 
@@ -118,3 +118,5 @@ export default function BogorBoundaryLayer({ visible = true }) {
 
   return null
 }
+
+export default memo(BogorBoundaryLayer)

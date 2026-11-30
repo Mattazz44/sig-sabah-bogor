@@ -423,21 +423,21 @@ export default function BottomNav({ activeTab = 'Explore', setActiveTab, onTabCh
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-[590] h-28"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-[590] h-24 md:h-20"
         style={{
           background:
-            'linear-gradient(to top, rgba(14, 20, 14, 0.52) 0%, rgba(14, 20, 14, 0.18) 55%, transparent 100%)',
+            'linear-gradient(to top, rgba(14, 20, 14, 0.52) 0%, rgba(14, 20, 14, 0.16) 55%, transparent 100%)',
         }}
       />
 
       <div
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-[600] flex justify-center px-3 sm:px-4"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-[600] flex justify-center px-3 sm:px-4 md:bottom-4 lg:bottom-5"
         style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}
       >
         <nav
           id="bottom-navigation"
           aria-label={t('nav.mainAria')}
-          className="liquid-glass-dock pointer-events-auto relative w-full max-w-[424px] overflow-hidden rounded-full p-1.5 select-none transform-gpu"
+          className="liquid-glass-dock pointer-events-auto relative w-full max-w-[424px] overflow-hidden rounded-full p-1.5 select-none transform-gpu md:max-w-[464px]"
         >
           <div
             ref={trackRef}

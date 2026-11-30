@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { memo, useEffect, useMemo, useRef } from 'react'
 import { LngLatBounds, Marker } from 'maplibre-gl'
 import { useMapLibre } from './mapContext'
 import { calculateDistanceKm } from '../../utils/distance'
@@ -172,7 +172,7 @@ function ensureRouteLayers(map) {
   }
 }
 
-export default function RoutingMachine({
+function RoutingMachine({
   userPosition,
   destination,
   isFallbackOrigin = false,
@@ -536,3 +536,5 @@ export default function RoutingMachine({
 
   return null
 }
+
+export default memo(RoutingMachine)

@@ -70,6 +70,7 @@ function RouteMetrics({
   routeInfo,
   isNavigationMode = false,
   onOpenDetail = null,
+  embedded = false,
 }) {
   const { language, distanceUnit, t, tDuration, formatDistanceUnit } = usePreferences()
   const prefersReduced = useReducedMotion()
@@ -140,7 +141,11 @@ function RouteMetrics({
     <aside
       id="route-metrics-panel"
       aria-label={t('map.metricsAria')}
-      className="pointer-events-none fixed top-4 inset-x-4 z-[900] mx-auto max-w-sm animate-tab-enter"
+      className={
+        embedded
+          ? 'pointer-events-none w-full animate-tab-enter'
+          : 'pointer-events-none fixed top-4 inset-x-4 z-[900] mx-auto max-w-sm animate-tab-enter'
+      }
     >
       <div className="pointer-events-auto apple-glass-card flex flex-col gap-1.5 rounded-2xl px-4 py-3">
         {canInspectPlace ? (

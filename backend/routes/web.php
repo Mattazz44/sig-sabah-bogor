@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AdminPostWebController;
 use App\Http\Controllers\Admin\AdminTouristSpotController;
 use App\Http\Controllers\Admin\AdminUserController;
 
@@ -14,6 +15,8 @@ Route::post('/logout', [AdminAuthController::class, 'logout'])->name('admin.logo
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminTouristSpotController::class, 'index'])->name('index');
     Route::get('/spots', [AdminTouristSpotController::class, 'index'])->name('spots.index');
+    Route::get('/spots/osm-preview', [AdminTouristSpotController::class, 'previewOsmImport'])->middleware('throttle:15,1')->name('spots.osm.preview');
+    Route::post('/spots/osm-import', [AdminTouristSpotController::class, 'importOsmSpots'])->middleware('throttle:15,1')->name('spots.osm.import');
     Route::get('/spots/create', [AdminTouristSpotController::class, 'create'])->name('spots.create');
     Route::post('/spots', [AdminTouristSpotController::class, 'store'])->name('spots.store');
     Route::get('/spots/{id}/edit', [AdminTouristSpotController::class, 'edit'])->name('spots.edit');
@@ -25,6 +28,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
     Route::patch('/users/{id}/role', [AdminUserController::class, 'updateRole'])->name('users.update-role');
     Route::delete('/users/{id}', [AdminUserController::class, 'destroy'])->name('users.destroy');
+
+    // Kelola Postingan & Moderasi Admin
+    Route::get('/posts', [AdminPostWebController::class, 'index'])->name('posts.index');
+    Route::post('/posts', [AdminPostWebController::class, 'store'])->name('posts.store');
+    Route::put('/posts/{id}', [AdminPostWebController::class, 'update'])->name('posts.update');
+    Route::patch('/posts/{id}/toggle-status', [AdminPostWebController::class, 'toggleStatus'])->name('posts.toggle-status');
+    Route::delete('/posts/{id}', [AdminPostWebController::class, 'destroy'])->name('posts.destroy');
 });
 
 // 3. Halaman Pengguna Umum (React PWA SPA)

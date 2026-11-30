@@ -1,4 +1,4 @@
-import { Suspense, lazy, memo, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, memo, useEffect, useMemo, useRef, useState } from 'react'
 import GlassModal from '../ui/GlassModal'
 import SafeImage from '../ui/SafeImage'
 import SabahMascot from '../ui/SabahMascot'
@@ -42,6 +42,15 @@ function ActivitiesPage({
   const [communityActivities, setCommunityActivities] = useState([])
   const [loadedKey, setLoadedKey] = useState('')
   const [hasError, setHasError] = useState(false)
+
+  // Editorial posts managed by Admin (strictly status = 'published')
+  const [editorialState, setEditorialState] = useState({
+    loadedTick: -1,
+    items: [],
+    hasError: false,
+  })
+  const [editorialCategory, setEditorialCategory] = useState('all')
+  const [selectedEditorialPost, setSelectedEditorialPost] = useState(null)
 
   const [showPostModal, setShowPostModal] = useState(false)
   const [postCaption, setPostCaption] = useState('')
@@ -122,6 +131,75 @@ function ActivitiesPage({
       isMounted = false
     }
   }, [requestKey, isLoggedIn, currentUser])
+
+  // Fetch daftar postingan editorial berstatus published dari Admin
+  useEffect(() => {
+    let isMounted = true
+
+    apiFetch('/api/posts?per_page=30')
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        return res.json()
+      })
+      .then((json) => {
+        if (!isMounted) return
+        const items = Array.isArray(json?.data) ? json.data : []
+        setEditorialState({
+          loadedTick: reloadTick,
+          items,
+          hasError: false,
+        })
+      })
+      .catch((err) => {
+        console.warn('Gagal memuat postingan artikel:', err)
+        if (!isMounted) return
+        setEditorialState({
+          loadedTick: reloadTick,
+          items: [],
+          hasError: true,
+        })
+      })
+
+    return () => {
+      isMounted = false
+    }
+  }, [reloadTick])
+
+  const isEditorialLoading = editorialState.loadedTick !== reloadTick
+  const filteredEditorialPosts = useMemo(() => {
+    if (editorialCategory === 'all') return editorialState.items
+    return editorialState.items.filter((item) => item.category === editorialCategory)
+  }, [editorialState.items, editorialCategory])
+
+  const editorialCategories = useMemo(
+    () => [
+      { key: 'all', label: t('posts.catAll') },
+      { key: 'berita', label: t('posts.catBerita') },
+      { key: 'event', label: t('posts.catEvent') },
+      { key: 'ulasan', label: t('posts.catUlasan') },
+      { key: 'tips', label: t('posts.catTips') },
+    ],
+    [t],
+  )
+
+  const getPostCategoryLabel = (cat) => {
+    if (cat === 'berita') return t('posts.catBerita')
+    if (cat === 'event') return t('posts.catEvent')
+    if (cat === 'ulasan') return t('posts.catUlasan')
+    if (cat === 'tips') return t('posts.catTips')
+    return cat || ''
+  }
+
+  const handleOpenLinkedSpot = (spotRef) => {
+    if (!spotRef || !onSelectPlace) return
+    const matched = tourists.find(
+      (item) =>
+        (spotRef.id && Number(item.id) === Number(spotRef.id)) ||
+        (spotRef.slug && item.slug === spotRef.slug),
+    )
+    setSelectedEditorialPost(null)
+    onSelectPlace(matched || spotRef)
+  }
 
   const handleClosePostModal = () => {
     setUploadedImagePreview(null)
@@ -296,15 +374,20 @@ function ActivitiesPage({
   }
 
   const handleTabKeyDown = (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    const order = ['Kamu', 'Komunitas', 'Artikel']
+    const idx = order.indexOf(subTab)
+    if (e.key === 'ArrowRight') {
       e.preventDefault()
-      setSubTab((prev) => (prev === 'Kamu' ? 'Komunitas' : 'Kamu'))
+      setSubTab(order[(idx + 1) % order.length])
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      setSubTab(order[(idx - 1 + order.length) % order.length])
     } else if (e.key === 'Home') {
       e.preventDefault()
       setSubTab('Kamu')
     } else if (e.key === 'End') {
       e.preventDefault()
-      setSubTab('Komunitas')
+      setSubTab('Artikel')
     }
   }
 
@@ -371,21 +454,23 @@ function ActivitiesPage({
         </header>
 
         {/* Baris Kontrol: Compact Tab Switcher sejajar dengan Tombol Post */}
-        <div className="mt-4 flex items-center justify-between gap-2.5 sm:gap-3">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
           <div
             role="tablist"
             aria-label={t('activities.filterAria')}
             onKeyDown={handleTabKeyDown}
-            className="apple-glass-pill relative inline-grid h-10 w-fit max-w-[240px] grid-cols-2 items-center rounded-full p-1"
+            className="apple-glass-pill relative inline-grid h-10 w-full max-w-[356px] grid-cols-3 items-center rounded-full p-1 sm:w-fit"
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-white/[0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+              className="pointer-events-none absolute inset-y-1 left-1 w-[calc(33.333%-0.17rem)] rounded-full bg-white/[0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
               style={{
                 transform:
                   subTab === 'Komunitas'
                     ? 'translate3d(100%, 0, 0)'
-                    : 'translate3d(0, 0, 0)',
+                    : subTab === 'Artikel'
+                      ? 'translate3d(200%, 0, 0)'
+                      : 'translate3d(0, 0, 0)',
               }}
             />
 
@@ -396,7 +481,7 @@ function ActivitiesPage({
               onClick={() => setSubTab('Kamu')}
               aria-selected={subTab === 'Kamu'}
               aria-controls="feed-list-container"
-              className={`relative z-10 flex h-8 items-center justify-center whitespace-nowrap rounded-full px-3.5 text-xs font-medium transition-colors duration-150 before:absolute before:-inset-y-1.5 before:inset-x-0 ${
+              className={`relative z-10 flex h-8 items-center justify-center whitespace-nowrap rounded-full px-3 text-xs font-medium transition-colors duration-150 before:absolute before:-inset-y-1.5 before:inset-x-0 ${
                 subTab === 'Kamu'
                   ? 'text-[#EBF0EB]'
                   : 'text-white/65 hover:text-[#EBF0EB]'
@@ -412,13 +497,29 @@ function ActivitiesPage({
               onClick={() => setSubTab('Komunitas')}
               aria-selected={subTab === 'Komunitas'}
               aria-controls="feed-list-container"
-              className={`relative z-10 flex h-7 items-center justify-center whitespace-nowrap rounded-full px-3.5 text-xs font-medium transition-colors duration-150 before:absolute before:-inset-y-2 before:inset-x-0 ${
+              className={`relative z-10 flex h-8 items-center justify-center whitespace-nowrap rounded-full px-3 text-xs font-medium transition-colors duration-150 before:absolute before:-inset-y-1.5 before:inset-x-0 ${
                 subTab === 'Komunitas'
                   ? 'text-[#EBF0EB]'
                   : 'text-[#C8D3C8] hover:text-[#EBF0EB]'
               }`}
             >
               {t('activities.tabCommunity')}
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="subtab-artikel"
+              onClick={() => setSubTab('Artikel')}
+              aria-selected={subTab === 'Artikel'}
+              aria-controls="feed-list-container"
+              className={`relative z-10 flex h-8 items-center justify-center whitespace-nowrap rounded-full px-3 text-xs font-medium transition-colors duration-150 before:absolute before:-inset-y-1.5 before:inset-x-0 ${
+                subTab === 'Artikel'
+                  ? 'text-[#EBF0EB]'
+                  : 'text-[#C8D3C8] hover:text-[#EBF0EB]'
+              }`}
+            >
+              {t('activities.tabPosts')}
             </button>
           </div>
 
@@ -441,7 +542,156 @@ function ActivitiesPage({
           aria-label={t('activities.title')}
           className="mt-5"
         >
-          {subTab === 'Kamu' && !isLoggedIn ? (
+          {subTab === 'Artikel' ? (
+            <div key="tab-artikel" className="animate-tab-enter space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <h2 className="text-[14px] font-semibold tracking-tight text-[#F5F2EB]/65">
+                  <span className="font-mono tabular-nums tracking-wide text-[#F5F2EB]">
+                    {filteredEditorialPosts.length}
+                  </span>{' '}
+                  {t('posts.countSuffix')}
+                </h2>
+
+                <div
+                  role="group"
+                  aria-label={t('posts.sectionTitle')}
+                  className="no-scrollbar flex max-w-full items-center gap-1.5 overflow-x-auto pb-0.5"
+                >
+                  {editorialCategories.map((cat) => {
+                    const active = editorialCategory === cat.key
+                    return (
+                      <button
+                        key={cat.key}
+                        type="button"
+                        onClick={() => setEditorialCategory(cat.key)}
+                        aria-pressed={active}
+                        className={`min-h-[38px] shrink-0 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-colors ${
+                          active
+                            ? 'border-[#8FB596]/50 bg-[#8FB596]/20 text-[#F5F2EB]'
+                            : 'border-white/[0.1] bg-white/[0.04] text-[#C8D3C8] hover:bg-white/[0.09] hover:text-[#F5F2EB]'
+                        }`}
+                      >
+                        {cat.label}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+
+              {isEditorialLoading && editorialState.items.length === 0 ? (
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+                  {[1, 2, 3].map((sk) => (
+                    <div key={sk} className="apple-glass-card overflow-hidden rounded-2xl p-4">
+                      <div className="aspect-[16/9] w-full rounded-xl bg-white/[0.06]" />
+                      <div className="mt-3 h-4 w-3/4 rounded bg-white/[0.08]" />
+                      <div className="mt-2 h-3 w-full rounded bg-white/[0.05]" />
+                    </div>
+                  ))}
+                </div>
+              ) : editorialState.hasError && editorialState.items.length === 0 ? (
+                <div className="rounded-2xl border border-rose-400/25 bg-[#2a1216]/90 p-6 text-center">
+                  <p className="text-[15px] font-semibold text-[#EBF0EB]">
+                    {t('posts.loadErrorTitle')}
+                  </p>
+                  <p className="mt-1 text-[12.5px] text-rose-100/85">
+                    {t('posts.loadErrorDesc')}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setReloadTick((prev) => prev + 1)}
+                    className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/[0.2] bg-white/[0.1] px-4 text-[12.5px] font-semibold text-[#EBF0EB] transition-colors hover:bg-white/[0.18]"
+                  >
+                    <RefreshIcon className="h-3.5 w-3.5" />
+                    <span>{t('common.reload')}</span>
+                  </button>
+                </div>
+              ) : filteredEditorialPosts.length === 0 ? (
+                <div className="apple-glass-card rounded-3xl px-6 py-12 text-center">
+                  <div className="mx-auto mb-3.5 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/[0.14] bg-white/[0.06] text-[#E2D7B5]">
+                    <CompassIcon className="h-7 w-7" duotone />
+                  </div>
+                  <p className="text-[15px] font-bold text-[#EBF0EB]">
+                    {t('posts.emptyTitle')}
+                  </p>
+                  <p className="mx-auto mt-1 max-w-md text-[12.5px] leading-relaxed text-[#C8D3C8]">
+                    {t('posts.emptyDesc')}
+                  </p>
+                </div>
+              ) : (
+                <div
+                  id="editorial-posts-grid"
+                  className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+                >
+                  {filteredEditorialPosts.map((article) => (
+                    <article
+                      key={article.id}
+                      data-editorial-post-id={article.id}
+                      className="apple-glass-card apple-glass-card-hover group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl text-left"
+                    >
+                      {article.image_path && (
+                        <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/[0.08] bg-[#1B261B]">
+                          <SafeImage
+                            src={article.image_path}
+                            fallback={DEFAULT_IMAGE_PLACEHOLDER}
+                            alt={article.title}
+                            className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                      )}
+
+                      <div className="flex flex-1 flex-col p-4">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                          <span className="rounded-full border border-[#8FB596]/35 bg-[#8FB596]/15 px-2.5 py-0.5 font-semibold text-[#A3C4A8]">
+                            {getPostCategoryLabel(article.category)}
+                          </span>
+                          {article.date_label && (
+                            <span className="font-mono tabular-nums text-[#F5F2EB]/55">
+                              {article.date_label}
+                            </span>
+                          )}
+                        </div>
+
+                        <h3 className="mt-2.5 line-clamp-2 text-[15px] font-bold leading-snug text-[#F5F2EB] transition-colors group-hover:text-[#E2D7B5]">
+                          {article.title}
+                        </h3>
+
+                        <p className="mt-1.5 line-clamp-3 text-[12.5px] leading-relaxed text-[#C8D3C8]">
+                          {article.excerpt || article.content}
+                        </p>
+
+                        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
+                          {article.tourist_spot ? (
+                            <button
+                              type="button"
+                              onClick={() => handleOpenLinkedSpot(article.tourist_spot)}
+                              className="inline-flex max-w-[68%] items-center gap-1.5 rounded-lg border border-[#E2D7B5]/20 bg-white/[0.05] px-2.5 py-1.5 text-[11.5px] font-medium text-[#E2D7B5] transition-colors hover:bg-white/[0.12]"
+                            >
+                              <MapPinIcon className="h-3.5 w-3.5 shrink-0" />
+                              <span className="truncate">{article.tourist_spot.name}</span>
+                            </button>
+                          ) : (
+                            <span className="text-[11.5px] text-[#F5F2EB]/50">
+                              {article.author?.name || 'Sabah Bogor'}
+                            </span>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() => setSelectedEditorialPost(article)}
+                            className="inline-flex min-h-[36px] items-center rounded-lg px-2.5 py-1 text-[12px] font-semibold text-[#8FB596] transition-colors hover:bg-[#8FB596]/12 hover:text-[#F5F2EB]"
+                          >
+                            {t('posts.readMore')} →
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : subTab === 'Kamu' && !isLoggedIn ? (
             <div
               key="empty-kamu"
               className="apple-glass-card animate-tab-enter rounded-3xl px-6 py-12 text-center"
@@ -830,6 +1080,76 @@ function ActivitiesPage({
             </button>
           </div>
         </div>
+      </GlassModal>
+
+      {/* Modal Pembaca Artikel Editorial */}
+      <GlassModal
+        isOpen={Boolean(selectedEditorialPost)}
+        onClose={() => setSelectedEditorialPost(null)}
+        overlayId="modal-editorial-post-overlay"
+        modalId="modal-editorial-post-reader"
+        closeButtonId="btn-close-editorial-reader"
+        titleId="modal-editorial-reader-title"
+        closeAriaLabel={t('posts.closeReaderAria')}
+        maxWidthClass="max-w-xl"
+      >
+        {selectedEditorialPost && (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
+              <span className="rounded-full border border-[#8FB596]/40 bg-[#8FB596]/15 px-2.5 py-0.5 font-semibold text-[#A3C4A8]">
+                {getPostCategoryLabel(selectedEditorialPost.category)}
+              </span>
+              {selectedEditorialPost.date_label && (
+                <span className="font-mono tabular-nums text-[#F5F2EB]/60">
+                  {selectedEditorialPost.date_label}
+                </span>
+              )}
+              {selectedEditorialPost.author?.name && (
+                <span className="text-[#F5F2EB]/65">
+                  · {t('posts.byAuthor', { name: selectedEditorialPost.author.name })}
+                </span>
+              )}
+            </div>
+
+            <h3
+              id="modal-editorial-reader-title"
+              className="text-[19px] font-bold leading-snug text-[#F5F2EB]"
+            >
+              {selectedEditorialPost.title}
+            </h3>
+
+            {selectedEditorialPost.image_path && (
+              <div className="overflow-hidden rounded-2xl border border-white/[0.1] bg-[#161D19]">
+                <SafeImage
+                  src={selectedEditorialPost.image_path}
+                  fallback={DEFAULT_IMAGE_PLACEHOLDER}
+                  alt={selectedEditorialPost.title}
+                  className="max-h-72 w-full object-cover object-center"
+                />
+              </div>
+            )}
+
+            <div className="whitespace-pre-line text-[13.5px] leading-relaxed text-[#EBF0EB]/88">
+              {selectedEditorialPost.content}
+            </div>
+
+            {selectedEditorialPost.tourist_spot && (
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.12] bg-white/[0.05] p-3">
+                <div className="flex min-w-0 items-center gap-2 text-[12.5px] font-semibold text-[#E2D7B5]">
+                  <MapPinIcon className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{selectedEditorialPost.tourist_spot.name}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleOpenLinkedSpot(selectedEditorialPost.tourist_spot)}
+                  className="apple-retro-cta inline-flex min-h-[40px] shrink-0 items-center rounded-xl px-3.5 py-1.5 text-[12px] font-bold"
+                >
+                  {t('posts.openSpotBtn')}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </GlassModal>
 
       {/* Drawer Notifikasi */}

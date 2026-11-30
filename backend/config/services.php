@@ -41,4 +41,8 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI', 'http://127.0.0.1:8001/api/auth/google/callback'),
     ],
 
+    'tomtom' => [
+        'key' => env('TOMTOM_API_KEY'),
+    ],
+
 ];

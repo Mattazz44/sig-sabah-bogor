@@ -11,7 +11,9 @@ import {
 } from 'framer-motion'
 import SafeImage from '../ui/SafeImage'
 import BackButton from '../ui/BackButton'
+import GlassModal from '../ui/GlassModal'
 import { useSafeBack } from '../../hooks/useSafeBack'
+import { apiFetch } from '../../utils/api'
 import {
   DEFAULT_IMAGE_PLACEHOLDER,
   getBogorFallbackGallery,
@@ -653,6 +655,41 @@ function TouristDetailPage({
   const [prevSlug, setPrevSlug] = useState(place?.slug ?? null)
   const [isLightboxOpen, setIsLightboxOpen] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState(0)
+  const [relatedPostsState, setRelatedPostsState] = useState({ spotId: null, items: [] })
+  const [activeRelatedPost, setActiveRelatedPost] = useState(null)
+
+  const spotId = place?.id ?? null
+  useEffect(() => {
+    if (!spotId) return undefined
+    let isMounted = true
+
+    apiFetch(`/api/posts?tourist_spot_id=${encodeURIComponent(spotId)}&per_page=6`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (!isMounted) return
+        setRelatedPostsState({
+          spotId,
+          items: Array.isArray(json?.data) ? json.data : [],
+        })
+      })
+      .catch(() => {
+        if (!isMounted) return
+        setRelatedPostsState({ spotId, items: [] })
+      })
+
+    return () => {
+      isMounted = false
+    }
+  }, [spotId])
+
+  const relatedPosts = relatedPostsState.spotId === spotId ? relatedPostsState.items : []
+  const getPostCategoryLabel = (cat) => {
+    if (cat === 'berita') return t('posts.catBerita')
+    if (cat === 'event') return t('posts.catEvent')
+    if (cat === 'ulasan') return t('posts.catUlasan')
+    if (cat === 'tips') return t('posts.catTips')
+    return cat || ''
+  }
 
   // Scroll-linked parallax + elastic pull-to-zoom MotionValues (60fps GPU)
   const { scrollY } = useScroll({ container: scrollContainerRef })
@@ -1198,6 +1235,70 @@ function TouristDetailPage({
                   ))}
                 </div>
               </section>
+
+              {/* Postingan / Berita / Event / Tips Terkait (hanya status published) */}
+              {relatedPosts.length > 0 && (
+                <section
+                  id="detail-related-posts"
+                  aria-labelledby="detail-related-posts-heading"
+                  className="mt-6 border-t border-[rgba(244,239,230,0.12)] pt-5"
+                >
+                  <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                    <h2
+                      id="detail-related-posts-heading"
+                      className="text-[16px] font-semibold tracking-tight text-[#F5F2EB] sm:text-[17px]"
+                    >
+                      {t('posts.relatedSpotTitle')}
+                    </h2>
+                    <span className="text-[11.5px] text-[#F5F2EB]/55">
+                      {t('posts.relatedSpotSubtitle')}
+                    </span>
+                  </div>
+
+                  <div className="space-y-3">
+                    {relatedPosts.map((postItem) => (
+                      <button
+                        key={postItem.id}
+                        type="button"
+                        data-detail-related-post-id={postItem.id}
+                        onClick={() => setActiveRelatedPost(postItem)}
+                        className="group flex w-full items-start gap-3 rounded-2xl border border-[rgba(244,239,230,0.12)] bg-white/[0.04] p-3 text-left transition-colors hover:border-[#8FB596]/40 hover:bg-white/[0.08]"
+                      >
+                        {postItem.image_path && (
+                          <div className="aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-xl border border-white/[0.1] bg-[#161D19]">
+                            <SafeImage
+                              src={postItem.image_path}
+                              fallback={DEFAULT_IMAGE_PLACEHOLDER}
+                              alt={postItem.title}
+                              loading="lazy"
+                              decoding="async"
+                              className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                            />
+                          </div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                            <span className="rounded-full border border-[#8FB596]/35 bg-[#8FB596]/15 px-2 py-0.5 font-semibold text-[#A3C4A8]">
+                              {getPostCategoryLabel(postItem.category)}
+                            </span>
+                            {postItem.date_label && (
+                              <span className="font-mono tabular-nums text-[#F5F2EB]/55">
+                                {postItem.date_label}
+                              </span>
+                            )}
+                          </div>
+                          <h3 className="mt-1.5 line-clamp-2 text-[14px] font-semibold leading-snug text-[#F5F2EB] transition-colors group-hover:text-[#DFAA63]">
+                            {postItem.title}
+                          </h3>
+                          <p className="mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-[#F5F2EB]/65">
+                            {postItem.excerpt || postItem.content}
+                          </p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
             </div>
           </div>
 
@@ -1300,6 +1401,60 @@ function TouristDetailPage({
           </aside>
         </div>
       </div>
+
+      {/* Modal Pembaca Artikel Terkait Destinasi */}
+      <GlassModal
+        isOpen={Boolean(activeRelatedPost)}
+        onClose={() => setActiveRelatedPost(null)}
+        overlayId="modal-detail-post-overlay"
+        modalId="modal-detail-post-reader"
+        closeButtonId="btn-close-detail-post-reader"
+        titleId="modal-detail-post-reader-title"
+        closeAriaLabel={t('posts.closeReaderAria')}
+        maxWidthClass="max-w-xl"
+      >
+        {activeRelatedPost && (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
+              <span className="rounded-full border border-[#8FB596]/40 bg-[#8FB596]/15 px-2.5 py-0.5 font-semibold text-[#A3C4A8]">
+                {getPostCategoryLabel(activeRelatedPost.category)}
+              </span>
+              {activeRelatedPost.date_label && (
+                <span className="font-mono tabular-nums text-[#F5F2EB]/60">
+                  {activeRelatedPost.date_label}
+                </span>
+              )}
+              {activeRelatedPost.author?.name && (
+                <span className="text-[#F5F2EB]/65">
+                  · {t('posts.byAuthor', { name: activeRelatedPost.author.name })}
+                </span>
+              )}
+            </div>
+
+            <h3
+              id="modal-detail-post-reader-title"
+              className="text-[19px] font-bold leading-snug text-[#F5F2EB]"
+            >
+              {activeRelatedPost.title}
+            </h3>
+
+            {activeRelatedPost.image_path && (
+              <div className="overflow-hidden rounded-2xl border border-white/[0.1] bg-[#161D19]">
+                <SafeImage
+                  src={activeRelatedPost.image_path}
+                  fallback={DEFAULT_IMAGE_PLACEHOLDER}
+                  alt={activeRelatedPost.title}
+                  className="max-h-72 w-full object-cover object-center"
+                />
+              </div>
+            )}
+
+            <div className="whitespace-pre-line text-[13.5px] leading-relaxed text-[#EBF0EB]/88">
+              {activeRelatedPost.content}
+            </div>
+          </div>
+        )}
+      </GlassModal>
 
       {/* Modal Fullscreen Lightbox Gallery */}
       <PhotoLightboxModal
