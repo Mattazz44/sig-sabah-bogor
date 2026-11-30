@@ -6,6 +6,54 @@ Format changelog mengikuti standar [Keep a Changelog](https://keepachangelog.com
 
 ---
 
+## [1.5.0] - 2026-11-30
+
+### Added
+- **TomTom Orbis Live Traffic Khusus 6 Kecamatan Kota Bogor (`TrafficLayer.jsx`, `BogorBoundaryLayer.jsx`, `LocateControl.jsx`, `MapContainer.jsx`, `Front end/.env.example`)**:
+  - Menambahkan lapisan lalu lintas langsung (*Direct Frontend*) ke CDN TomTom Orbis Traffic Flow Raster Tiles (`apiVersion=1`, `style=light`, `tileSize=256`, `minzoom: 13`, `maxzoom: 17`, `bounds: [106.7300, -6.6800, 106.8600, -6.5100]`) lengkap dengan tombol toggle dan legenda status (*Lancar*, *Padat*, *Macet*).
+  - Menetapkan status default Live Traffic **nonaktif** pada halaman *Explore*/*For You* (hemat kuota API) dan **otomatis aktif** saat memasuki mode *Navigate*, dengan kontrol toggle manual di kedua mode.
+  - Menambahkan **Inverted Polygon Mask** (`bogor-outside-mask`) berbasis GeoJSON batas administratif Kota Bogor tepat di atas layer traffic sehingga garis lalu lintas dan fokus visual terpotong presisi hanya pada wilayah 6 kecamatan Kota Bogor (Bogor Tengah, Bogor Utara, Bogor Selatan, Bogor Timur, Bogor Barat, dan Tanah Sareal) tanpa meluber ke Dramaga, Parung, Depok, Sentul, maupun Sukaraja.
+- **Sinkronisasi Wisata OpenStreetMap Overpass API (`AdminTouristSpotController.php`, `admin/spots/index.blade.php`, `routes/web.php`)**:
+  - Menambahkan endpoint pratinjau dan impor wisata Kota Bogor dari Overpass API (`GET /admin/spots/osm-preview`, `POST /admin/spots/osm-import`) beserta modal pratinjau **Sync OpenStreetMap** di dashboard Admin, lengkap dengan mirror fallback, filter poligon batas Kota Bogor, deteksi duplikat otomatis, dan transaksi database atomik.
+- **Modul CRUD & Moderasi Kelola Postingan Admin (`2026_11_30_000001_create_posts_table.php`, `Post.php`, `AdminPostController.php`, `AdminPostWebController.php`, `layouts/admin.blade.php`, `admin/posts/index.blade.php`, `ActivitiesPage.jsx`, `TouristDetailPage.jsx`)**:
+  - Menambahkan tabel `posts`, endpoint publik (`GET /api/posts`, `GET /api/posts/{slugOrId}` khusus status `published`), serta API dan antarmuka dashboard Admin **Kelola Postingan** (`/admin/posts`, `/api/admin/posts*`) dengan 4 strip metrik (*Total*, *Tayang*, *Draf*, *Disembunyikan*), filter status/kategori, modal tambah/edit dengan pratinjau gambar sampul, pratinjau baca, toggle cepat Tayang/Sembunyikan, dan konfirmasi hapus.
+  - Menampilkan artikel berstatus `published` pada tab **Artikel & Info** di halaman Aktivitas serta bagian **Berita, Event & Tips Terkait** pada halaman Detail Destinasi lengkap dengan modal pembaca artikel.
+- **Pilih Titik Awal di Peta & Pencarian Lokasi Asal Navigasi (`NavigationOriginBar.jsx`, `MapContainer.jsx`, `RouteMetrics.jsx`)**:
+  - Menambahkan mode **Pilih Titik Awal di Peta** (*crosshair click*) serta input pencarian lokasi keberangkatan (mencakup titik transit utama Kota Bogor dan seluruh daftar destinasi) pada halaman `/navigate` agar pengguna PC/laptop tanpa GPS tetap mendapatkan rute OSRM akurat mengikuti jalan raya.
+- **Banner Prompt "Install Aplikasi" Maskot & Navigasi Kembali Profil (`MascotInstallBanner.jsx`, `BackButton.jsx`, `useSafeBack.js`, `ProfilePage.jsx`)**:
+  - Menambahkan banner pemasangan PWA interaktif dengan maskot Rusa Tutul lintas perangkat (ID/EN) serta tombol panah kembali dengan *fallback history* yang aman pada halaman Profil dan sub-halaman.
+- **Pengujian Otomatis Fitur Terbaru (`LiveTrafficAndOsmImportTest.php`, `AdminPostManagementTest.php`, `AdminAndSavedActivityUpgradeTest.php`)**:
+  - Menambahkan tes PHPUnit untuk sinkronisasi OSM Overpass, RBAC/XSS/validasi gambar/isolasi publik modul Kelola Postingan, serta konfirmasi penonaktifan proxy traffic backend (total 35 tes PHPUnit lulus).
+
+### Changed
+- **Optimasi Persistent Map & WebGL Clustering (`App.jsx`, `MapContainer.jsx`, `TouristMarkersLayer.jsx`, `vite.config.js`)**:
+  - Menjadikan kanvas MapLibre GL **persisten (*Keep-Alive*)** lintas tab agar tidak memuat ulang style saat berpindah halaman.
+  - Mengonversi 70+ marker destinasi dari elemen HTML DOM menjadi **MapLibre GeoJSON Source + Symbol/Circle Layer** WebGL dengan clustering GPU native dan sprite pin kategori 2x.
+  - Menonaktifkan otomatis ekstrusi bangunan 3D (`building-3d`) saat mode navigasi, menambahkan debounce `250ms` pada event viewport, serta menerapkan `React.lazy()`/`Suspense` dan `loading="lazy"` untuk aset non-kritis.
+- **Perbaikan Layout `/saved` Layar Lebar & Tablet Landscape (`SavedActivitiesPage.jsx`, `BottomNav.jsx`)**:
+  - Merombak tampilan `/saved` pada Laptop (`>= 1024px`) dan Tablet Landscape (`768px-1023px`) menjadi tata letak 2 kolom proporsional `4:8` (`max-w-7xl`) dengan strip 3 metrik, tab filter kategori cepat + pencarian lokal, kartu destinasi dinamis dengan aksi cepat (*Lihat di Peta*, *Detail*, *Hapus*), *Empty State* interaktif dua CTA, tooltip aksi kanan atas, dan proporsi floating dock bawah yang selaras.
+- **Pembaruan Kategori Wisata & Split Hero "Jelajah Cepat Destinasi" (`ForYouPage.jsx`, `InteractivePhotoStack.jsx`, `categories.js`, `i18n.js`)**:
+  - Memperbarui pill filter kategori di Explore dan Admin agar mencakup **Taman Kota** dan **Rekreasi & Wahana** (ID/EN), serta mengubah tampilan *Jelajah Cepat Destinasi* pada layar landscape dan desktop menjadi *Split Hero Card* 2 kolom sambil mempertahankan tampilan mobile portrait.
+- **Penguncian Kamera Peta Kota Bogor (`MapContainer.jsx`)**:
+  - Mengunci `maxBounds` peta pada `[[106.7150, -6.6950], [106.8750, -6.4950]]` dengan `minZoom: 11` agar kamera tidak bergeser terlalu jauh keluar wilayah Kota Bogor.
+
+### Fixed
+- **Urutan Layer MapLibre (`beforeId`) & Z-Index Kontrol Peta (`TrafficLayer.jsx`, `BogorBoundaryLayer.jsx`, `MapContainer.jsx`, `LocateControl.jsx`, `index.css`)**:
+  - Mengunci urutan layer `traffic-layer` agar selalu menempel tepat di atas badan jalan dan berada di bawah `bogor-outside-mask`, batas wilayah, garis rute navigasi biru (`navigation-route-*`), bangunan 3D, label nama jalan/tempat, dan pin wisata.
+  - Mengisolasi kanvas peta pada `relative isolate z-0` serta menaikkan tumpukan tombol kontrol peta dan legenda traffic ke `z-[850]` (di bawah HUD navigasi `z-[900]` dan tombol Akhiri Perjalanan `z-[1000]`) sehingga tidak pernah tertumpuk marker atau kanvas peta.
+- **Stabilisasi State Pemuatan `/saved` (`SavedActivitiesPage.jsx`)**:
+  - Memperbaiki pembaruan `savedLoadState` agar *Empty State* tampil langsung tanpa tertahan pada tampilan skeleton ketika data rencana perjalanan masih kosong.
+
+### Security
+- **Hardening Modul Kelola Postingan (`AdminPostController.php`, `AdminPostWebController.php`)**:
+  - Menegakkan RBAC khusus admin, sanitasi teks anti-XSS (menghapus blok `<script>`/`<style>` dan tag HTML), validasi unggahan gambar ketat (`mimes:jpg,jpeg,png,webp`, maks `2 MB`), isolasi endpoint publik hanya untuk postingan `published`, serta penghapusan aman file gambar fisik berbasis validasi `realpath()`.
+
+### Removed
+- **Penonaktifan Proxy Backend Traffic Tiles (`backend/routes/api.php`, `TrafficTileController.php`)**:
+  - Menghapus route proxy `GET /api/traffic-tiles/{z}/{x}/{y}` setelah pemuatan Live Traffic beralih ke *Direct Frontend* CDN TomTom Orbis agar tidak membebani server PHP lokal.
+
+---
+
 ## [1.4.0] - 2026-11-28
 
 ### Added
