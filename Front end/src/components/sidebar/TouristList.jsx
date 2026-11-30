@@ -2,11 +2,12 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion'
 import SearchBar from '../ui/SearchBar'
 import CategoryFilter from '../ui/CategoryFilter'
+import { ALL_CATEGORY } from '../ui/categories'
 import TouristCard from './TouristCard'
 import SafeImage from '../ui/SafeImage'
 import { getBogorFallbackPhoto } from '../../utils/imageHelper'
 import { useBottomSheet } from '../ui/bottomSheetContext'
-import { CheckIcon, ChevronRightIcon, RefreshIcon, StarIcon } from '../ui/VectorIcons'
+import { CheckIcon, ChevronRightIcon, RefreshIcon, StarIcon, XIcon } from '../ui/VectorIcons'
 import { usePreferences } from '../../utils/preferences'
 
 const SORT_OPTIONS = [
@@ -46,6 +47,8 @@ function TouristList({
   onQueryChange,
   radiusKm = 0,
   onRadiusChange,
+  exploreFilters,
+  onExploreFiltersChange,
   hasUserLocation = false,
   onRequestLocation,
   onSelect,
@@ -57,7 +60,7 @@ function TouristList({
   isFavorite,
   toggleFavorite,
 }) {
-  const { t, tCategory } = usePreferences()
+  const { t, tCategory, distanceUnit } = usePreferences()
   const prefersReduced = useReducedMotion()
   const sheetCtx = useBottomSheet()
   const scrollContainerRef = sheetCtx?.scrollContainerRef
@@ -65,14 +68,32 @@ function TouristList({
   const scrollYMotion = useMotionValue(0)
   const carouselParallaxY = useTransform(scrollYMotion, [0, 180], [0, -10])
   const carouselParallaxOpacity = useTransform(scrollYMotion, [0, 180], [1, 0.84])
-  const [sortOption, setSortOption] = useState('Paling relevan')
+  const [localFilters, setLocalFilters] = useState({
+    sortOption: 'Paling relevan',
+    minRating: 0,
+    onlyPopular: false,
+    onlyFavorites: false,
+  })
+  const sortOption = exploreFilters?.sortOption ?? localFilters.sortOption
+  const minRating = exploreFilters?.minRating ?? localFilters.minRating
+  const onlyPopular = exploreFilters?.onlyPopular ?? localFilters.onlyPopular
+  const onlyFavorites = exploreFilters?.onlyFavorites ?? localFilters.onlyFavorites
+
+  const updateExploreFilters = useCallback(
+    (patch) => {
+      if (onExploreFiltersChange) {
+        onExploreFiltersChange(patch)
+      } else {
+        setLocalFilters((prev) => ({ ...prev, ...patch }))
+      }
+    },
+    [onExploreFiltersChange],
+  )
+
   const currentSortLabel =
     t(SORT_OPTIONS.find((opt) => opt.key === sortOption)?.labelKey || 'explore.sortRelevant')
   const [sortMenuOpen, setSortMenuOpen] = useState(false)
   const [filterOpen, setFilterOpen] = useState(false)
-  const [minRating, setMinRating] = useState(0)
-  const [onlyPopular, setOnlyPopular] = useState(false)
-  const [onlyFavorites, setOnlyFavorites] = useState(false)
   const [activeCarouselId, setActiveCarouselId] = useState(null)
 
   const sortMenuRef = useRef(null)
@@ -154,20 +175,88 @@ function TouristList({
     }
   }, [sortMenuOpen])
 
-  const handleFilterChange = useCallback((patch) => {
-    if ('minRating' in patch) setMinRating(patch.minRating)
-    if ('onlyPopular' in patch) setOnlyPopular(patch.onlyPopular)
-    if ('onlyFavorites' in patch) setOnlyFavorites(patch.onlyFavorites)
-  }, [])
+  const handleFilterChange = useCallback(
+    (patch) => {
+      updateExploreFilters(patch)
+    },
+    [updateExploreFilters],
+  )
 
   const handleResetAllFilters = useCallback(() => {
-    onCategoryChange('Semua')
+    onCategoryChange(ALL_CATEGORY)
     onQueryChange('')
     onRadiusChange?.(0)
-    setMinRating(0)
-    setOnlyPopular(false)
-    setOnlyFavorites(false)
-  }, [onCategoryChange, onQueryChange, onRadiusChange])
+    updateExploreFilters({
+      minRating: 0,
+      onlyPopular: false,
+      onlyFavorites: false,
+    })
+  }, [onCategoryChange, onQueryChange, onRadiusChange, updateExploreFilters])
+
+  const activeFilterChips = useMemo(() => {
+    const chips = []
+    if (query.trim()) {
+      chips.push({
+        id: 'query',
+        label: `"${query.trim()}"`,
+        onRemove: () => onQueryChange(''),
+      })
+    }
+    if (category && category !== ALL_CATEGORY) {
+      chips.push({
+        id: 'category',
+        label: tCategory(category),
+        onRemove: () => onCategoryChange(ALL_CATEGORY),
+      })
+    }
+    if (minRating > 0) {
+      chips.push({
+        id: 'rating',
+        label: `★ ${minRating.toFixed(1)}+`,
+        onRemove: () => updateExploreFilters({ minRating: 0 }),
+      })
+    }
+    if (radiusKm > 0) {
+      const radiusLabel =
+        distanceUnit === 'mi'
+          ? `≤ ${(radiusKm * 0.621371).toFixed(1)} mi`
+          : `≤ ${radiusKm} km`
+      chips.push({
+        id: 'radius',
+        label: radiusLabel,
+        onRemove: () => onRadiusChange?.(0),
+      })
+    }
+    if (onlyPopular) {
+      chips.push({
+        id: 'popular',
+        label: t('explore.filterOnlyPopular'),
+        onRemove: () => updateExploreFilters({ onlyPopular: false }),
+      })
+    }
+    if (onlyFavorites) {
+      chips.push({
+        id: 'favorites',
+        label: t('explore.filterMyFavorites'),
+        onRemove: () => updateExploreFilters({ onlyFavorites: false }),
+      })
+    }
+    return chips
+  }, [
+    query,
+    category,
+    minRating,
+    radiusKm,
+    onlyPopular,
+    onlyFavorites,
+    distanceUnit,
+    onQueryChange,
+    onCategoryChange,
+    onRadiusChange,
+    updateExploreFilters,
+    tCategory,
+    t,
+  ])
 
   const carouselSpots = useMemo(() => {
     const popularFirst = [...places].sort(
@@ -300,6 +389,40 @@ function TouristList({
           onClose={() => setFilterOpen(false)}
         />
       </div>
+
+      {/* Ringkasan Filter Aktif dengan hapus per-chip & tombol Reset 1 ketukan */}
+      {activeFilterChips.length > 0 && (
+        <div
+          id="explore-active-filters"
+          role="region"
+          aria-label={t('explore.activeFiltersAria')}
+          data-no-sheet-drag
+          onPointerDown={(e) => e.stopPropagation()}
+          className="mt-1 mb-2 flex flex-wrap items-center gap-1.5"
+        >
+          {activeFilterChips.map((chip) => (
+            <button
+              key={chip.id}
+              type="button"
+              id={`active-filter-chip-${chip.id}`}
+              onClick={chip.onRemove}
+              aria-label={t('explore.removeFilterAria', { label: chip.label })}
+              className="relative inline-flex min-h-[28px] max-w-full items-center gap-1.5 rounded-full border border-[#DFAA63]/35 bg-[#DFAA63]/14 px-2.5 py-1 text-[11.5px] font-medium text-[#F5F2EB] transition-colors duration-150 hover:bg-[#DFAA63]/24 active:scale-[0.96] before:absolute before:-inset-y-2 before:-inset-x-0.5"
+            >
+              <span className="truncate">{chip.label}</span>
+              <XIcon className="h-3 w-3 shrink-0 text-[#DFAA63]" />
+            </button>
+          ))}
+          <button
+            type="button"
+            id="btn-reset-active-filters"
+            onClick={handleResetAllFilters}
+            className="relative inline-flex min-h-[28px] items-center rounded-full px-2.5 py-1 text-[11.5px] font-semibold text-[#DFAA63] underline-offset-2 transition-colors duration-150 hover:bg-white/[0.08] hover:underline active:scale-[0.96] before:absolute before:-inset-y-2 before:-inset-x-1"
+          >
+            {t('explore.resetAllFilters')}
+          </button>
+        </div>
+      )}
 
       {/* 3. Sorotan Populer Interaktif (Header lega, kartu tanpa border kaku, parallax lembut saat scroll) */}
       {carouselSpots.length > 0 && !query && !isLoading && (
@@ -491,7 +614,7 @@ function TouristList({
                     type="button"
                     tabIndex={sortMenuOpen ? 0 : -1}
                     onClick={() => {
-                      setSortOption(option.key)
+                      updateExploreFilters({ sortOption: option.key })
                       setSortMenuOpen(false)
                     }}
                     className={`flex min-h-[38px] w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[12.5px] transition-colors duration-150 active:scale-[0.97] ${

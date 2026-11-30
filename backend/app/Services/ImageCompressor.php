@@ -68,6 +68,11 @@ class ImageCompressor
             throw new InvalidArgumentException("Ekstensi file gambar tujuan (.{$ext}) tidak diizinkan.");
         }
 
+        // Pindai payload skrip berbahaya (polyglot PHP/HTML/SVG) sebelum diproses
+        if (self::containsDangerousScriptPayload($sourcePath)) {
+            throw new InvalidArgumentException('File gambar ditolak karena mengandung konten skrip tidak aman.');
+        }
+
         // Deteksi tipe MIME nyata file (bukan sekadar ekstensi nama file)
         $detectedMime = self::detectRealMime($sourcePath);
         if ($detectedMime === null || !in_array($detectedMime, self::ALLOWED_MIMES, true)) {
@@ -81,7 +86,7 @@ class ImageCompressor
 
         $destination = rtrim($targetDir, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . $safeFileName;
 
-        // Jika ekstensi GD tidak aktif, langsung fallback salin file asli
+        // Jika ekstensi GD tidak aktif, izinkan fallback salin hanya setelah lolos validasi MIME & pemindaian polyglot
         if (!extension_loaded('gd')) {
             return self::copyOriginalFallback($file, $sourcePath, $destination);
         }
@@ -93,8 +98,8 @@ class ImageCompressor
             @ini_set('gd.jpeg_ignore_warning', '1');
             $srcImage = self::createGdImage($sourcePath, $detectedMime);
 
-            // Jika fungsi GD (imagecreatefromjpeg/png/webp/avif/gif) gagal atau mengembalikan false,
-            // jangan gagalkan upload — langsung fallback menyalin file upload asli ke folder tujuan.
+            // Jika GD gagal mendekode format khusus (misal AVIF/HEIC atau JPEG kamera non-standar),
+            // fallback salin aman hanya dijalankan karena file sudah lolos verifikasi magic bytes & anti-polyglot.
             if (!$srcImage) {
                 return self::copyOriginalFallback($file, $sourcePath, $destination);
             }
@@ -219,12 +224,50 @@ class ImageCompressor
             }
 
             return $destination;
-        } catch (\Throwable) {
+        } catch (InvalidArgumentException $e) {
+            $targetImage = null;
+            $srcImage = null;
+            throw $e;
+        } catch (\Throwable $e) {
             $targetImage = null;
             $srcImage = null;
 
             return self::copyOriginalFallback($file, $sourcePath, $destination);
         }
+    }
+
+    /**
+     * Memindai kepala (64 KB awal) dan ekor (64 KB akhir) file untuk mendeteksi payload polyglot PHP/HTML/SVG.
+     */
+    public static function containsDangerousScriptPayload(string $sourcePath): bool
+    {
+        $size = @filesize($sourcePath);
+        if ($size === false || $size <= 0) {
+            return true;
+        }
+
+        $handle = @fopen($sourcePath, 'rb');
+        if (!$handle) {
+            return true;
+        }
+
+        $chunkSize = 65536;
+        $head = (string) fread($handle, $chunkSize);
+        $tail = '';
+        if ($size > $chunkSize) {
+            @fseek($handle, max(0, $size - $chunkSize));
+            $tail = (string) fread($handle, $chunkSize);
+        }
+        fclose($handle);
+
+        $sample = strtolower($head . "\n" . $tail);
+        foreach (['<?php', '<?=', '<script', '<!doctype html', '<html', '<svg'] as $needle) {
+            if (str_contains($sample, $needle)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

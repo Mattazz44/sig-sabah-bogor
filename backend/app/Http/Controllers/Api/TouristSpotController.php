@@ -12,6 +12,13 @@ use Illuminate\Support\Str;
 
 class TouristSpotController extends Controller
 {
+    private const ALLOWED_CATEGORIES = [
+        'Alam & Curug',
+        'Taman Kota',
+        'Rekreasi & Wahana',
+        'Kuliner',
+        'Edukasi & Budaya',
+    ];
     /**
      * Display a listing of tourist spots with optional search, category, and spatial sorting.
      */
@@ -349,7 +356,7 @@ class TouristSpotController extends Controller
     {
         return $request->validate([
             'name' => 'required|string|max:255',
-            'category' => 'required|string|max:100',
+            'category' => 'required|string|in:' . implode(',', self::ALLOWED_CATEGORIES),
             'latitude' => 'required|numeric|between:-90,90',
             'longitude' => 'required|numeric|between:-180,180',
             'address' => 'nullable|string|max:500',
@@ -359,7 +366,7 @@ class TouristSpotController extends Controller
             'ticket_price' => 'nullable|string|max:255',
             'rating' => 'nullable|numeric|between:0,5',
             'is_popular' => 'nullable',
-            'photos' => 'nullable|array',
+            'photos' => 'nullable|array|max:10',
             'photos.*' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:10240',
             'photo_order' => 'nullable|string',
         ]);
@@ -409,9 +416,9 @@ class TouristSpotController extends Controller
                 if ($fileId && isset($uploadedMap[$fileId])) {
                     $orderedGallery[] = $uploadedMap[$fileId];
                 } elseif ($src !== '' && !str_starts_with($src, 'blob:') && !str_starts_with($src, 'data:')) {
-                    // Normalize absolute same-site localhost URL back into clean relative /images/... path
+                    // Normalize same-origin URL back into clean relative /images/... path & tolak URL eksternal sembarang
                     $normalized = preg_replace('#^https?://[^/]+(/images/.*)$#i', '$1', $src);
-                    if (str_starts_with($normalized, '/images/') || str_starts_with($normalized, 'http://') || str_starts_with($normalized, 'https://')) {
+                    if (is_string($normalized) && str_starts_with($normalized, '/images/') && !str_contains($normalized, '..')) {
                         $orderedGallery[] = $normalized;
                     }
                 }

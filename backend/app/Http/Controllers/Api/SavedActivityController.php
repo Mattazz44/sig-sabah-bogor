@@ -67,6 +67,49 @@ class SavedActivityController extends Controller
     }
 
     /**
+     * Memperbarui aktivitas tersimpan milik user terautentikasi (proteksi anti-IDOR).
+     */
+    public function updateActivity(Request $request, int $id)
+    {
+        $activity = SavedActivity::find($id);
+        if (!$activity) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Aktivitas tersimpan tidak ditemukan.',
+            ], 404);
+        }
+
+        if ((int) $activity->user_id !== (int) $request->user()->id) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Anda tidak memiliki izin mengubah aktivitas ini.',
+            ], 403);
+        }
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'location' => 'required|string|max:255',
+            'tourist_spot_id' => 'nullable|integer|exists:tourist_spots,id',
+            'spot_slug' => 'nullable|string|max:255',
+        ]);
+
+        $activity->update([
+            'name' => trim($validated['name']),
+            'location' => trim($validated['location']),
+            'tourist_spot_id' => array_key_exists('tourist_spot_id', $validated) ? $validated['tourist_spot_id'] : $activity->tourist_spot_id,
+            'spot_slug' => array_key_exists('spot_slug', $validated) ? $validated['spot_slug'] : $activity->spot_slug,
+        ]);
+
+        $activity->load('touristSpot');
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Aktivitas berhasil diperbarui.',
+            'data' => $activity,
+        ]);
+    }
+
+    /**
      * Menghitung jarak geodesic (rumus Haversine) dalam kilometer.
      */
     private function calculateDistanceKm(float $lat1, float $lon1, float $lat2, float $lon2): float

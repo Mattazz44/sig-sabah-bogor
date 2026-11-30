@@ -1,4 +1,4 @@
-import { Suspense, lazy, memo, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import GlassModal from '../ui/GlassModal'
 import SafeImage from '../ui/SafeImage'
 import SabahMascot from '../ui/SabahMascot'
@@ -17,9 +17,11 @@ import {
   CheckIcon,
   ChevronRightIcon,
   CompassIcon,
+  EditIcon,
   HeartIcon,
   MapIcon,
   MapPinIcon,
+  RefreshIcon,
   StarIcon,
   UserIcon,
 } from '../ui/VectorIcons'
@@ -124,17 +126,35 @@ function SavedActivitiesPage({
   const favoritesScrollRef = useRef(null)
 
   const [showActivityModal, setShowActivityModal] = useState(false)
+  const [editingActivity, setEditingActivity] = useState(null)
   const [newActivityName, setNewActivityName] = useState('')
   const [newActivityLocation, setNewActivityLocation] = useState('')
+  const [activitySpotId, setActivitySpotId] = useState('')
+  const [activityError, setActivityError] = useState('')
+  const [isSubmittingActivity, setIsSubmittingActivity] = useState(false)
+
+  const [activityToDelete, setActivityToDelete] = useState(null)
+  const [isDeletingActivity, setIsDeletingActivity] = useState(false)
 
   const [userActivities, setUserActivities] = useState([])
   const [customRoutesCount, setCustomRoutesCount] = useState(0)
+  const [savedRetryNonce, setSavedRetryNonce] = useState(0)
+  const [savedLoadState, setSavedLoadState] = useState({ key: null, error: false })
 
   const [showSortMenu, setShowSortMenu] = useState(false)
   const [sortOption, setSortOption] = useState('Terbaru')
 
+  const expectedSavedKey =
+    isLoggedIn && getAuthToken() && activeFolderView === null
+      ? `${currentUser?.id || 'auth'}:${savedRetryNonce}`
+      : null
+  const isLoadingSaved = Boolean(expectedSavedKey && savedLoadState.key !== expectedSavedKey)
+  const savedFetchError = Boolean(
+    expectedSavedKey && savedLoadState.key === expectedSavedKey && savedLoadState.error,
+  )
+
   useEffect(() => {
-    if (!isLoggedIn || !getAuthToken() || activeFolderView !== null) {
+    if (!expectedSavedKey) {
       return undefined
     }
 
@@ -142,7 +162,7 @@ function SavedActivitiesPage({
 
     apiFetch('/api/saved-activities')
       .then((res) => {
-        if (!res.ok) throw new Error('Network error')
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
         return res.json()
       })
       .then((json) => {
@@ -166,20 +186,41 @@ function SavedActivitiesPage({
           } else {
             setCustomRoutesCount(0)
           }
+          setSavedLoadState({ key: expectedSavedKey, error: false })
         }
       })
       .catch((err) => {
         console.warn('Gagal memuat aktivitas tersimpan dari API:', err)
         if (isMounted) {
-          setUserActivities([])
-          setCustomRoutesCount(0)
+          setSavedLoadState({ key: expectedSavedKey, error: true })
         }
       })
 
     return () => {
       isMounted = false
     }
-  }, [isLoggedIn, currentUser?.id, activeFolderView])
+  }, [expectedSavedKey])
+
+  const sortedSpotOptions = useMemo(
+    () => [...tourists].sort((a, b) => (a.name || '').localeCompare(b.name || '')),
+    [tourists],
+  )
+
+  const resolveLinkedSpot = useCallback(
+    (act) => {
+      if (!act || !Array.isArray(tourists) || tourists.length === 0) return null
+      if (act.tourist_spot_id) {
+        const byId = tourists.find((s) => Number(s.id) === Number(act.tourist_spot_id))
+        if (byId) return byId
+      }
+      if (act.spot_slug) {
+        const bySlug = tourists.find((s) => s.slug === act.spot_slug)
+        if (bySlug) return bySlug
+      }
+      return null
+    },
+    [tourists],
+  )
 
   const effectiveUserActivities = useMemo(() => {
     if (!isLoggedIn) return []
@@ -194,17 +235,28 @@ function SavedActivitiesPage({
 
   const effectiveCustomRoutesCount = isLoggedIn ? customRoutesCount : 0
 
-  const handleDeleteSavedActivity = async (activityId) => {
+  const handleConfirmDeleteActivity = async () => {
+    if (!activityToDelete || isDeletingActivity) return
+    const target = activityToDelete
+    setIsDeletingActivity(true)
     const prevActivities = userActivities
-    setUserActivities((prev) => prev.filter((a) => a.id !== activityId))
+    setUserActivities((prev) => prev.filter((a) => a.id !== target.id))
     try {
-      const res = await apiFetch(`/api/saved-activities/${activityId}`, {
+      const res = await apiFetch(`/api/saved-activities/${target.id}`, {
         method: 'DELETE',
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      setActivityToDelete(null)
+      pushAppNotification({
+        type: 'info',
+        title: t('saved.notifDeletedTitle'),
+        desc: t('saved.notifDeletedDesc', { name: target.name }),
+      })
     } catch (err) {
       console.warn('Gagal menghapus aktivitas tersimpan:', err)
       setUserActivities(prevActivities)
+    } finally {
+      setIsDeletingActivity(false)
     }
   }
 
@@ -212,71 +264,139 @@ function SavedActivitiesPage({
     if (!isLoggedIn) {
       if (onRequireLogin) onRequireLogin()
     } else {
+      setEditingActivity(null)
+      setNewActivityName('')
+      setNewActivityLocation('')
+      setActivitySpotId('')
+      setActivityError('')
       setShowActivityModal(true)
+    }
+  }
+
+  const handleOpenEditActivity = (act) => {
+    const linked = resolveLinkedSpot(act)
+    setEditingActivity(act)
+    setNewActivityName(act.name || '')
+    setNewActivityLocation(act.location || '')
+    setActivitySpotId(linked ? String(linked.id) : '')
+    setActivityError('')
+    setShowActivityModal(true)
+  }
+
+  const handleCloseActivityModal = () => {
+    if (isSubmittingActivity) return
+    setShowActivityModal(false)
+    setEditingActivity(null)
+    setActivityError('')
+  }
+
+  const handleSpotSelectChange = (spotIdValue) => {
+    setActivitySpotId(spotIdValue)
+    if (!spotIdValue) return
+    const chosen = tourists.find((s) => String(s.id) === String(spotIdValue))
+    if (chosen) {
+      setNewActivityLocation(chosen.name)
     }
   }
 
   const handleActivitySubmit = async (e) => {
     e.preventDefault()
-    if (!newActivityName.trim() || !newActivityLocation.trim()) return
+    if (!newActivityName.trim() || !newActivityLocation.trim() || isSubmittingActivity) return
 
     const nameText = newActivityName.trim()
     const locText = newActivityLocation.trim()
-    const tempId = `act-${Date.now()}`
+    const linkedSpot = activitySpotId
+      ? tourists.find((s) => String(s.id) === String(activitySpotId)) ?? null
+      : null
 
-    const newAct = {
-      id: tempId,
+    const payload = {
       name: nameText,
       location: locText,
-      date: 'Baru saja',
+      tourist_spot_id: linkedSpot ? linkedSpot.id : null,
+      spot_slug: linkedSpot ? linkedSpot.slug : null,
     }
 
-    const prevActivities = userActivities
-    setUserActivities((prev) => [newAct, ...prev])
-    setNewActivityName('')
-    setNewActivityLocation('')
-    setShowActivityModal(false)
+    setIsSubmittingActivity(true)
+    setActivityError('')
 
     try {
-      const res = await apiFetch('/api/saved-activities', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: nameText,
-          location: locText,
-        }),
-      })
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`)
-      }
-      const json = await res.json().catch(() => null)
-      if (json?.data?.id) {
+      if (editingActivity) {
+        const res = await apiFetch(`/api/saved-activities/${editingActivity.id}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        })
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`)
+        }
+        const json = await res.json().catch(() => null)
+        const updated = json?.data
         setUserActivities((prev) =>
           prev.map((item) =>
-            item.id === tempId
+            item.id === editingActivity.id
               ? {
-                id: json.data.id,
-                tourist_spot_id: json.data.tourist_spot_id,
-                spot_slug: json.data.spot_slug,
-                name: json.data.name,
-                location: json.data.location,
-                date: json.data.date_label || 'Baru saja',
+                id: updated?.id ?? editingActivity.id,
+                tourist_spot_id: updated?.tourist_spot_id ?? payload.tourist_spot_id,
+                spot_slug: updated?.spot_slug ?? payload.spot_slug,
+                name: updated?.name ?? nameText,
+                location: updated?.location ?? locText,
+                date: updated?.date_label || item.date || 'Baru saja',
               }
               : item,
           ),
         )
+        setShowActivityModal(false)
+        setEditingActivity(null)
+        setNewActivityName('')
+        setNewActivityLocation('')
+        setActivitySpotId('')
+        pushAppNotification({
+          type: 'success',
+          title: t('saved.notifUpdatedTitle'),
+          desc: t('saved.notifUpdatedDesc', { name: nameText, location: locText }),
+        })
+      } else {
+        const res = await apiFetch('/api/saved-activities', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        })
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`)
+        }
+        const json = await res.json().catch(() => null)
+        if (json?.data?.id) {
+          const created = {
+            id: json.data.id,
+            tourist_spot_id: json.data.tourist_spot_id,
+            spot_slug: json.data.spot_slug,
+            name: json.data.name,
+            location: json.data.location,
+            date: json.data.date_label || 'Baru saja',
+          }
+          setUserActivities((prev) => [created, ...prev])
+        }
+        setShowActivityModal(false)
+        setNewActivityName('')
+        setNewActivityLocation('')
+        setActivitySpotId('')
+        pushAppNotification({
+          type: 'success',
+          title: t('saved.notifSavedTitle'),
+          desc: t('saved.notifSavedDesc', { name: nameText, location: locText }),
+        })
       }
-      pushAppNotification({
-        type: 'success',
-        title: t('saved.notifSavedTitle'),
-        desc: t('saved.notifSavedDesc', { name: nameText, location: locText }),
-      })
     } catch (err) {
       console.warn('Gagal menyimpan aktivitas ke server:', err)
-      setUserActivities(prevActivities)
+      setActivityError(t('saved.saveError'))
+    } finally {
+      setIsSubmittingActivity(false)
     }
   }
 
@@ -772,54 +892,128 @@ function SavedActivitiesPage({
                   </div>
                 </div>
 
-                {effectiveUserActivities.length > 0 ? (
-                  <ul className="divide-y divide-[#F2ECE1]/[0.07] overflow-hidden rounded-2xl bg-[#151C18]">
-                    {effectiveUserActivities.map((act) => (
-                      <li
-                        key={act.id}
-                        className="flex items-center justify-between gap-3 px-4 py-3.5 transition-colors duration-150 hover:bg-[#19221D]"
-                      >
-                        <div className="min-w-0 flex-1">
-                          <h3 className="truncate text-[14.5px] font-semibold tracking-[-0.012em] text-[#F5F2EB]">
-                            {act.name}
-                          </h3>
-                          <p className="mt-0.5 flex items-center gap-1.5 text-[12.5px] text-[#A7B2AA]">
-                            <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#8FB596]" />
-                            <span className="truncate">{act.location}</span>
-                          </p>
+                {isLoadingSaved && effectiveUserActivities.length === 0 ? (
+                  <div
+                    aria-busy="true"
+                    className="divide-y divide-[#F2ECE1]/[0.07] overflow-hidden rounded-2xl bg-[#151C18]"
+                  >
+                    {[1, 2, 3].map((row) => (
+                      <div key={row} className="flex items-center justify-between gap-3 px-4 py-4">
+                        <div className="flex-1 space-y-2">
+                          <div className="shimmer-skeleton h-4 w-48 rounded-md bg-white/[0.06]" />
+                          <div className="shimmer-skeleton h-3 w-32 rounded-md bg-white/[0.04]" />
                         </div>
-
-                        <div className="flex shrink-0 items-center gap-2">
-                          <span className="text-[12px] tabular-nums text-[#94A198]">
-                            {tDynamic(act.date)}
-                          </span>
-                          {typeof act.id === 'number' && (
-                            <button
-                              type="button"
-                              onClick={() => handleDeleteSavedActivity(act.id)}
-                              aria-label={t('saved.deleteActivityAria', { name: act.name })}
-                              title={t('saved.deleteActivityTitle')}
-                              className="relative flex h-8 w-8 items-center justify-center rounded-lg text-[#94A198] transition-colors duration-150 hover:bg-[#2D181C] hover:text-[#FCA5A5] active:scale-[0.94] before:absolute before:-inset-1.5"
-                            >
-                              <svg
-                                width="14"
-                                height="14"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.9"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true"
-                              >
-                                <polyline points="3 6 5 6 21 6" />
-                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                              </svg>
-                            </button>
-                          )}
-                        </div>
-                      </li>
+                        <div className="shimmer-skeleton h-8 w-16 rounded-lg bg-white/[0.04]" />
+                      </div>
                     ))}
+                  </div>
+                ) : savedFetchError ? (
+                  <div
+                    role="alert"
+                    className="rounded-2xl border border-rose-400/25 bg-[#2a1216] px-5 py-6 text-center"
+                  >
+                    <p className="text-[14px] font-semibold text-[#F5F2EB]">
+                      {t('saved.loadErrorTitle')}
+                    </p>
+                    <p className="mt-1 text-[12.5px] text-rose-100/80">
+                      {t('saved.loadErrorDesc')}
+                    </p>
+                    <button
+                      type="button"
+                      id="btn-retry-saved-activities"
+                      onClick={() => setSavedRetryNonce((n) => n + 1)}
+                      className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#F5F2EB]/20 bg-[#F5F2EB]/12 px-4 text-[12.5px] font-semibold text-[#F5F2EB] transition-colors hover:bg-[#F5F2EB]/20 active:scale-[0.97]"
+                    >
+                      <RefreshIcon className="h-3.5 w-3.5" />
+                      <span>{t('common.reload')}</span>
+                    </button>
+                  </div>
+                ) : effectiveUserActivities.length > 0 ? (
+                  <ul className="divide-y divide-[#F2ECE1]/[0.07] overflow-hidden rounded-2xl bg-[#151C18]">
+                    {effectiveUserActivities.map((act) => {
+                      const linkedSpot = resolveLinkedSpot(act)
+                      return (
+                        <li
+                          key={act.id}
+                          className="flex items-center justify-between gap-3 px-4 py-3.5 transition-colors duration-150 hover:bg-[#19221D]"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <h3 className="truncate text-[14.5px] font-semibold tracking-[-0.012em] text-[#F5F2EB]">
+                              {act.name}
+                            </h3>
+                            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px] text-[#A7B2AA]">
+                              {linkedSpot ? (
+                                <button
+                                  type="button"
+                                  id={`btn-open-linked-spot-${act.id}`}
+                                  onClick={() => onSelectPlace?.(linkedSpot)}
+                                  aria-label={t('saved.openLinkedSpotAria', { name: linkedSpot.name })}
+                                  className="group/spot inline-flex min-w-0 max-w-full items-center gap-1 text-left font-medium text-[#C5A868] transition-colors hover:text-[#DFAA63]"
+                                >
+                                  <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#8FB596]" />
+                                  <span className="truncate underline-offset-2 group-hover/spot:underline">
+                                    {act.location}
+                                  </span>
+                                  <ChevronRightIcon className="h-3 w-3 shrink-0 opacity-75 transition-transform group-hover/spot:translate-x-0.5" />
+                                </button>
+                              ) : (
+                                <p className="flex min-w-0 items-center gap-1.5">
+                                  <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#8FB596]" />
+                                  <span className="truncate">{act.location}</span>
+                                </p>
+                              )}
+                              <span aria-hidden="true" className="text-[#94A198]/50 sm:hidden">·</span>
+                              <span className="text-[11.5px] tabular-nums text-[#94A198] sm:hidden">
+                                {tDynamic(act.date)}
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            <span className="hidden text-[12px] tabular-nums text-[#94A198] sm:inline">
+                              {tDynamic(act.date)}
+                            </span>
+                            {typeof act.id === 'number' && (
+                              <>
+                                <button
+                                  type="button"
+                                  id={`btn-edit-activity-${act.id}`}
+                                  onClick={() => handleOpenEditActivity(act)}
+                                  aria-label={t('saved.editActivityAria', { name: act.name })}
+                                  title={t('saved.editActivityTitle')}
+                                  className="relative flex h-9 w-9 items-center justify-center rounded-lg text-[#A7B2AA] transition-colors duration-150 hover:bg-[#222E27] hover:text-[#DFAA63] active:scale-[0.94] before:absolute before:-inset-1"
+                                >
+                                  <EditIcon className="h-3.5 w-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  id={`btn-delete-activity-${act.id}`}
+                                  onClick={() => setActivityToDelete(act)}
+                                  aria-label={t('saved.deleteActivityAria', { name: act.name })}
+                                  title={t('saved.deleteActivityTitle')}
+                                  className="relative flex h-9 w-9 items-center justify-center rounded-lg text-[#94A198] transition-colors duration-150 hover:bg-[#2D181C] hover:text-[#FCA5A5] active:scale-[0.94] before:absolute before:-inset-1"
+                                >
+                                  <svg
+                                    width="14"
+                                    height="14"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.9"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                  >
+                                    <polyline points="3 6 5 6 21 6" />
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                  </svg>
+                                </button>
+                              </>
+                            )}
+                          </div>
+                        </li>
+                      )
+                    })}
                   </ul>
                 ) : (
                   <div className="rounded-2xl bg-[#151C18] px-5 py-7 text-center">
@@ -833,10 +1027,10 @@ function SavedActivitiesPage({
           )}
         </div>
 
-        {/* Modal Form: "Tambah Aktivitas Perjalanan Baru" */}
+        {/* Modal Form: Tambah / Edit Aktivitas Perjalanan */}
         <GlassModal
           isOpen={showActivityModal}
-          onClose={() => setShowActivityModal(false)}
+          onClose={handleCloseActivityModal}
           overlayId="modal-tambah-aktivitas-overlay"
           modalId="modal-tambah-aktivitas"
           closeButtonId="btn-close-activity-modal"
@@ -849,13 +1043,22 @@ function SavedActivitiesPage({
           </div>
 
           <h3 id="modal-activity-title" className="text-center text-[19px] font-bold tracking-[-0.02em] text-[#F5F2EB]">
-            {t('saved.modalTitle')}
+            {editingActivity ? t('saved.editModalTitle') : t('saved.modalTitle')}
           </h3>
           <p className="mt-1 text-center text-[13px] text-[#A7B2AA]">
-            {t('saved.modalDesc')}
+            {editingActivity ? t('saved.editModalDesc') : t('saved.modalDesc')}
           </p>
 
           <form onSubmit={handleActivitySubmit} className="mt-5 flex flex-col gap-3.5">
+            {activityError && (
+              <div
+                role="alert"
+                className="rounded-xl border border-rose-400/30 bg-rose-500/15 px-3.5 py-2.5 text-[12.5px] text-rose-100"
+              >
+                {activityError}
+              </div>
+            )}
+
             <div>
               <label htmlFor="input-activity-name" className="mb-1.5 block text-[12.5px] font-medium text-[#F5F2EB]">
                 {t('saved.activityNameLabel')}
@@ -870,6 +1073,27 @@ function SavedActivitiesPage({
                 required
               />
             </div>
+
+            {sortedSpotOptions.length > 0 && (
+              <div>
+                <label htmlFor="select-activity-spot" className="mb-1.5 block text-[12.5px] font-medium text-[#F5F2EB]">
+                  {t('saved.linkSpotLabel')}
+                </label>
+                <select
+                  id="select-activity-spot"
+                  value={activitySpotId}
+                  onChange={(e) => handleSpotSelectChange(e.target.value)}
+                  className="min-h-[44px] w-full rounded-xl bg-[#1B241F] px-3.5 py-2.5 text-[13.5px] text-[#F5F2EB] transition-colors duration-150 focus:bg-[#212C26] focus:outline-2 focus:outline-[#C5A868]"
+                >
+                  <option value="">{t('saved.linkSpotNone')}</option>
+                  {sortedSpotOptions.map((spot) => (
+                    <option key={spot.id} value={String(spot.id)}>
+                      {spot.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             <div>
               <label htmlFor="input-activity-location" className="mb-1.5 block text-[12.5px] font-medium text-[#F5F2EB]">
@@ -889,20 +1113,72 @@ function SavedActivitiesPage({
             <div className="mt-2 flex items-center gap-2.5">
               <button
                 type="button"
-                onClick={() => setShowActivityModal(false)}
-                className="min-h-[44px] flex-1 rounded-xl bg-[#1D2721] py-2.5 text-[13.5px] font-semibold text-[#F5F2EB] transition-colors duration-150 hover:bg-[#26332C] active:scale-[0.98]"
+                onClick={handleCloseActivityModal}
+                disabled={isSubmittingActivity}
+                className="min-h-[44px] flex-1 rounded-xl bg-[#1D2721] py-2.5 text-[13.5px] font-semibold text-[#F5F2EB] transition-colors duration-150 hover:bg-[#26332C] active:scale-[0.98] disabled:opacity-50"
               >
                 {t('common.cancel')}
               </button>
               <button
                 type="submit"
                 id="btn-save-activity"
-                className="min-h-[44px] flex-1 rounded-xl bg-[#F2ECE1] py-2.5 text-[13.5px] font-semibold text-[#141A14] transition-colors duration-150 hover:bg-[#E7DFD1] active:scale-[0.98]"
+                disabled={isSubmittingActivity}
+                className="min-h-[44px] flex-1 rounded-xl bg-[#F2ECE1] py-2.5 text-[13.5px] font-semibold text-[#141A14] transition-colors duration-150 hover:bg-[#E7DFD1] active:scale-[0.98] disabled:opacity-50"
               >
-                {t('common.save')}
+                {isSubmittingActivity
+                  ? t('common.saving')
+                  : editingActivity
+                    ? t('common.saveChanges')
+                    : t('common.save')}
               </button>
             </div>
           </form>
+        </GlassModal>
+
+        {/* Modal Konfirmasi Hapus Catatan Aktivitas */}
+        <GlassModal
+          isOpen={Boolean(activityToDelete)}
+          onClose={() => {
+            if (!isDeletingActivity) setActivityToDelete(null)
+          }}
+          overlayId="modal-hapus-aktivitas-overlay"
+          modalId="modal-hapus-aktivitas"
+          closeButtonId="btn-close-delete-activity-modal"
+          titleId="modal-delete-activity-title"
+          closeAriaLabel={t('saved.deleteModalCloseAria')}
+          maxWidthClass="max-w-sm"
+        >
+          <div className="-mt-3 mb-3 flex justify-center">
+            <SabahMascot variant="confused" size="modal" interactive />
+          </div>
+
+          <h3 id="modal-delete-activity-title" className="text-center text-[18px] font-bold tracking-[-0.02em] text-[#F5F2EB]">
+            {t('saved.deleteModalTitle')}
+          </h3>
+          <p className="mt-1.5 text-center text-[13px] leading-relaxed text-[#A7B2AA]">
+            {t('saved.deleteModalDesc', { name: activityToDelete?.name || '' })}
+          </p>
+
+          <div className="mt-5 flex items-center gap-2.5">
+            <button
+              type="button"
+              id="btn-cancel-delete-activity"
+              onClick={() => setActivityToDelete(null)}
+              disabled={isDeletingActivity}
+              className="min-h-[44px] flex-1 rounded-xl bg-[#1D2721] py-2.5 text-[13.5px] font-semibold text-[#F5F2EB] transition-colors duration-150 hover:bg-[#26332C] active:scale-[0.98] disabled:opacity-50"
+            >
+              {t('common.cancel')}
+            </button>
+            <button
+              type="button"
+              id="btn-confirm-delete-activity"
+              onClick={handleConfirmDeleteActivity}
+              disabled={isDeletingActivity}
+              className="min-h-[44px] flex-1 rounded-xl bg-rose-500/85 py-2.5 text-[13.5px] font-semibold text-white transition-colors duration-150 hover:bg-rose-500 active:scale-[0.98] disabled:opacity-50"
+            >
+              {isDeletingActivity ? t('common.deleting') : t('common.deleteConfirm')}
+            </button>
+          </div>
         </GlassModal>
 
         {showNotificationDrawer && (

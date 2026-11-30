@@ -23,6 +23,8 @@ class AdminTouristSpotController extends Controller
         'Edukasi & Budaya',
     ];
 
+    private const ALLOWED_SORTS = ['latest', 'rating', 'name', 'popular'];
+
     /**
      * Tampilkan halaman dashboard admin daftar dan form input tempat wisata
      */
@@ -30,10 +32,18 @@ class AdminTouristSpotController extends Controller
     {
         $category = $request->query('category', 'Semua');
         $search = $request->query('q', '');
+        $sort = $request->query('sort', 'latest');
+        if (!in_array($sort, self::ALLOWED_SORTS, true)) {
+            $sort = 'latest';
+        }
 
-        $query = $this->buildFilteredSpotsQuery($category, $search)
-            ->orderBy('created_at', 'desc')
-            ->orderBy('id', 'desc');
+        $query = $this->buildFilteredSpotsQuery($category, $search, $sort);
+        match ($sort) {
+            'rating' => $query->orderByDesc('rating')->orderBy('name', 'asc'),
+            'name' => $query->orderBy('name', 'asc'),
+            'popular' => $query->orderByDesc('rating')->orderBy('created_at', 'desc'),
+            default => $query->orderBy('created_at', 'desc')->orderBy('id', 'desc'),
+        };
 
         $spots = $query->paginate(self::PER_PAGE)->withQueryString();
         $totalSpots = TouristSpot::count();
@@ -59,7 +69,7 @@ class AdminTouristSpotController extends Controller
             $categoriesCount[$catName] = TouristSpot::where('category', $catName)->count();
         }
 
-        return view('admin.spots.index', compact('spots', 'category', 'search', 'totalSpots', 'categoriesCount', 'allowedCategories', 'stats'));
+        return view('admin.spots.index', compact('spots', 'category', 'search', 'sort', 'totalSpots', 'categoriesCount', 'allowedCategories', 'stats'));
     }
 
     /**
@@ -89,7 +99,8 @@ class AdminTouristSpotController extends Controller
             'ticket_price' => 'nullable|string|max:100',
             'rating' => 'nullable|numeric|between:0,5',
             'is_popular' => 'nullable|boolean',
-            'photos.*' => 'nullable|file|max:15360',
+            'photos' => 'nullable|array|max:10',
+            'photos.*' => 'nullable|file|mimes:jpg,jpeg,png,webp,gif,avif,heic,heif|max:10240',
             'photo_order' => 'nullable|string', // JSON array of identifiers
         ]);
 
@@ -210,7 +221,8 @@ class AdminTouristSpotController extends Controller
             'ticket_price' => 'nullable|string|max:100',
             'rating' => 'nullable|numeric|between:0,5',
             'is_popular' => 'nullable|boolean',
-            'photos.*' => 'nullable|file|max:15360',
+            'photos' => 'nullable|array|max:10',
+            'photos.*' => 'nullable|file|mimes:jpg,jpeg,png,webp,gif,avif,heic,heif|max:10240',
             'photo_order' => 'nullable|string',
         ]);
 
@@ -293,6 +305,26 @@ class AdminTouristSpotController extends Controller
     }
 
     /**
+     * Toggle cepat status unggulan (is_popular) langsung dari daftar destinasi admin.
+     */
+    public function togglePopular(Request $request, $id)
+    {
+        $spot = TouristSpot::findOrFail($id);
+        $listContext = $this->extractListContext($request);
+        $nextPopular = !$spot->is_popular;
+        $spot->update(['is_popular' => $nextPopular]);
+
+        $redirectParams = $this->buildListRedirectParams($listContext);
+        $statusMsg = $nextPopular
+            ? "'{$spot->name}' ditandai sebagai destinasi populer."
+            : "'{$spot->name}' dihapus dari daftar populer.";
+
+        return redirect()->route('admin.spots.index', $redirectParams)
+            ->with('success', $statusMsg)
+            ->with('admin_feedback_type', 'save-success');
+    }
+
+    /**
      * Hapus tempat wisata
      */
     public function destroy(Request $request, $id)
@@ -310,14 +342,18 @@ class AdminTouristSpotController extends Controller
     }
 
     /**
-     * Bangun query daftar destinasi berdasarkan filter kategori & kata kunci pencarian.
+     * Bangun query daftar destinasi berdasarkan filter kategori, kata kunci pencarian, & mode urut.
      */
-    private function buildFilteredSpotsQuery(?string $category, ?string $search)
+    private function buildFilteredSpotsQuery(?string $category, ?string $search, ?string $sort = 'latest')
     {
         $query = TouristSpot::query();
 
         if ($category && $category !== 'Semua' && in_array($category, self::ALLOWED_CATEGORIES, true)) {
             $query->where('category', $category);
+        }
+
+        if ($sort === 'popular') {
+            $query->where('is_popular', true);
         }
 
         $trimmedSearch = trim((string) ($search ?? ''));
@@ -334,19 +370,20 @@ class AdminTouristSpotController extends Controller
     }
 
     /**
-     * Ekstrak konteks halaman daftar wisata (kategori, pencarian, nomor halaman) secara aman
+     * Ekstrak konteks halaman daftar wisata (kategori, pencarian, urut, nomor halaman) secara aman
      * dari input form, query string, atau Referer internal /admin/spots (anti open-redirect).
      *
-     * @return array{category: ?string, q: string, page: int}
+     * @return array{category: ?string, q: string, sort: string, page: int}
      */
     private function extractListContext(Request $request): array
     {
         $rawCategory = $request->input('return_category', $request->query('category'));
         $rawSearch = $request->input('return_q', $request->query('q'));
+        $rawSort = $request->input('return_sort', $request->query('sort'));
         $rawPage = $request->input('return_page', $request->query('page'));
 
         // Fallback aman: baca hanya query string dari Referer internal /admin/spots jika input tidak dikirim
-        if ($rawCategory === null && $rawSearch === null && $rawPage === null) {
+        if ($rawCategory === null && $rawSearch === null && $rawSort === null && $rawPage === null) {
             $referer = (string) $request->headers->get('referer', '');
             if ($referer !== '') {
                 $parsed = parse_url($referer);
@@ -355,6 +392,7 @@ class AdminTouristSpotController extends Controller
                     parse_str($parsed['query'], $refParams);
                     $rawCategory = $refParams['category'] ?? null;
                     $rawSearch = $refParams['q'] ?? null;
+                    $rawSort = $refParams['sort'] ?? null;
                     $rawPage = $refParams['page'] ?? null;
                 }
             }
@@ -364,11 +402,13 @@ class AdminTouristSpotController extends Controller
             ? $rawCategory
             : null;
         $search = is_string($rawSearch) ? trim($rawSearch) : '';
+        $sort = is_string($rawSort) && in_array($rawSort, self::ALLOWED_SORTS, true) ? $rawSort : 'latest';
         $page = is_numeric($rawPage) ? max(1, (int) $rawPage) : 1;
 
         return [
             'category' => $category,
             'q' => $search,
+            'sort' => $sort,
             'page' => $page,
         ];
     }
@@ -376,7 +416,7 @@ class AdminTouristSpotController extends Controller
     /**
      * Konversi konteks daftar mentah menjadi array query parameter yang ringkas.
      *
-     * @param  array{category: ?string, q: string, page: int}  $context
+     * @param  array{category: ?string, q: string, sort?: string, page: int}  $context
      * @return array<string, int|string>
      */
     private function formatRawListParams(array $context): array
@@ -387,6 +427,9 @@ class AdminTouristSpotController extends Controller
         }
         if ($context['q'] !== '') {
             $params['q'] = $context['q'];
+        }
+        if (!empty($context['sort']) && $context['sort'] !== 'latest') {
+            $params['sort'] = $context['sort'];
         }
         if ($context['page'] > 1) {
             $params['page'] = $context['page'];
@@ -399,18 +442,20 @@ class AdminTouristSpotController extends Controller
      * Bangun parameter redirect ke daftar wisata dengan clamp halaman otomatis
      * agar tidak pernah mendarat pada halaman kosong pasca hapus/ubah kategori.
      *
-     * @param  array{category: ?string, q: string, page: int}  $context
+     * @param  array{category: ?string, q: string, sort?: string, page: int}  $context
      * @return array<string, int|string>
      */
     private function buildListRedirectParams(array $context): array
     {
-        $matchingCount = $this->buildFilteredSpotsQuery($context['category'], $context['q'])->count();
+        $sort = $context['sort'] ?? 'latest';
+        $matchingCount = $this->buildFilteredSpotsQuery($context['category'], $context['q'], $sort)->count();
         $lastPage = max(1, (int) ceil($matchingCount / self::PER_PAGE));
         $clampedPage = min(max(1, $context['page']), $lastPage);
 
         return $this->formatRawListParams([
             'category' => $context['category'],
             'q' => $context['q'],
+            'sort' => $sort,
             'page' => $clampedPage,
         ]);
     }

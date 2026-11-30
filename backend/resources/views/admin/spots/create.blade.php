@@ -374,9 +374,15 @@
                         Klik atau seret beberapa foto ke sini
                     </span>
                     <span class="text-[11.5px] text-[#F5F2EB]/65">
-                        JPG, PNG, WebP, AVIF (maks. 15 MB) · Kompresi resolusi otomatis di browser
+                        JPG, PNG, WebP, AVIF (maks. 10 MB/file, maks. 10 foto) · Kompresi resolusi otomatis di browser
                     </span>
                 </label>
+
+                <div
+                    id="photo-upload-error"
+                    role="alert"
+                    class="mt-2.5 hidden rounded-xl border border-rose-400/25 bg-[#231417] px-3.5 py-2.5 text-[12px] leading-relaxed text-rose-200"
+                ></div>
 
                 <!-- Sortable Thumbnail Preview Grid -->
                 <div id="photo-sortable-list" class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3"></div>
@@ -699,12 +705,57 @@ document.addEventListener('DOMContentLoaded', function () {
     const submitBtnDefaultText = submitBtn ? submitBtn.textContent.trim() : 'Simpan Lokasi';
     let pendingUploadBatches = 0;
 
+    const uploadErrorBox = document.getElementById('photo-upload-error');
+    const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
+    const MAX_TOTAL_PHOTOS = 10;
+    const ALLOWED_IMAGE_EXT = /\.(jpe?g|jfif|png|webp|avif|gif|heic|heif)$/i;
+
+    function showPhotoUploadError(messages) {
+        if (!uploadErrorBox) return;
+        if (!messages || messages.length === 0) {
+            uploadErrorBox.textContent = '';
+            uploadErrorBox.classList.add('hidden');
+            return;
+        }
+        uploadErrorBox.textContent = messages.join(' ');
+        uploadErrorBox.classList.remove('hidden');
+    }
+
     async function handleNewFiles(files) {
-        const pickedFiles = Array.from(files).filter((file) => {
-            if (!file) return false;
-            return (file.type && file.type.startsWith('image/')) || /\.(jpe?g|jfif|png|webp|avif|gif|heic|heif|bmp)$/i.test(file.name || '');
-        });
-        if (pickedFiles.length === 0) return;
+        const errors = [];
+        const pickedFiles = [];
+        let remainingSlots = Math.max(0, MAX_TOTAL_PHOTOS - photoItems.length);
+
+        for (const file of Array.from(files)) {
+            if (!file) continue;
+            const fileName = file.name || 'file';
+            const mime = (file.type || '').toLowerCase();
+            const isSvg = mime === 'image/svg+xml' || /\.svg$/i.test(fileName);
+            const isSupportedImage =
+                !isSvg &&
+                ((mime.startsWith('image/') && mime !== 'image/svg+xml') || ALLOWED_IMAGE_EXT.test(fileName));
+
+            if (!isSupportedImage) {
+                errors.push(`"${fileName}" ditolak (hanya mendukung JPG, PNG, WebP, GIF, AVIF/HEIC).`);
+                continue;
+            }
+            if (file.size > MAX_PHOTO_BYTES) {
+                errors.push(`"${fileName}" melebihi batas 10 MB.`);
+                continue;
+            }
+            if (remainingSlots <= 0) {
+                errors.push(`Maksimal ${MAX_TOTAL_PHOTOS} foto per destinasi.`);
+                break;
+            }
+            pickedFiles.push(file);
+            remainingSlots--;
+        }
+
+        showPhotoUploadError(errors);
+        if (pickedFiles.length === 0) {
+            if (fileInput) fileInput.value = '';
+            return;
+        }
 
         pendingUploadBatches++;
         if (submitBtn) {

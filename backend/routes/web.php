@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminTouristSpotController;
+use App\Http\Controllers\Admin\AdminUserController;
 
 // 1. Rute Autentikasi Admin (Login & Logout)
 Route::get('/login', [AdminAuthController::class, 'showLoginForm'])->name('login');
@@ -17,7 +18,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/spots', [AdminTouristSpotController::class, 'store'])->name('spots.store');
     Route::get('/spots/{id}/edit', [AdminTouristSpotController::class, 'edit'])->name('spots.edit');
     Route::put('/spots/{id}', [AdminTouristSpotController::class, 'update'])->name('spots.update');
+    Route::patch('/spots/{id}/toggle-popular', [AdminTouristSpotController::class, 'togglePopular'])->name('spots.toggle-popular');
     Route::delete('/spots/{id}', [AdminTouristSpotController::class, 'destroy'])->name('spots.destroy');
+
+    // Manajemen Pengguna (RBAC + Anti-Self-Lockout)
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::patch('/users/{id}/role', [AdminUserController::class, 'updateRole'])->name('users.update-role');
+    Route::delete('/users/{id}', [AdminUserController::class, 'destroy'])->name('users.destroy');
 });
 
 // 3. Halaman Pengguna Umum (React PWA SPA)

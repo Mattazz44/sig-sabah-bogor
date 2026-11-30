@@ -231,8 +231,10 @@
 <body class="apple-canopy-bg min-h-screen w-full text-[#F5F2EB] antialiased">
     @php
         $navTotalSpots = $totalSpots ?? \App\Models\TouristSpot::count();
+        $navTotalUsers = \App\Models\User::count();
         $isCreateOrEdit = request()->routeIs('admin.spots.create') || request()->routeIs('admin.spots.edit');
-        $isIndex = request()->routeIs('admin.spots.index') || request()->routeIs('admin.index') || request()->routeIs('admin.home');
+        $isUsersSection = request()->routeIs('admin.users.*');
+        $isSpotsSection = !$isUsersSection;
     @endphp
 
     <div class="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 pt-5 pb-16 sm:px-6 sm:pt-7 lg:px-8">
@@ -380,6 +382,41 @@
                 @endauth
             </div>
         </header>
+
+        @auth
+            <!-- Navigasi Modul Admin: Destinasi Wisata & Manajemen Pengguna -->
+            <nav aria-label="Menu utama panel admin" class="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                <a
+                    href="{{ route('admin.spots.index') }}"
+                    id="nav-admin-spots"
+                    aria-current="{{ $isSpotsSection ? 'page' : 'false' }}"
+                    class="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-xl border px-4 py-2 text-[13px] font-semibold transition-colors {{ $isSpotsSection ? 'border-[#8FB596]/45 bg-[#19241D] text-[#F5F2EB]' : 'border-[#F2ECE1]/10 bg-[#141B17] text-[#F5F2EB]/65 hover:border-[#F2ECE1]/20 hover:text-[#F5F2EB]' }}"
+                >
+                    <svg class="h-4 w-4 {{ $isSpotsSection ? 'text-[#8FB596]' : 'text-[#F5F2EB]/50' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Destinasi Wisata</span>
+                    <span class="rounded-md bg-white/[0.07] px-1.5 py-0.5 font-mono text-[11px] tabular-nums {{ $isSpotsSection ? 'text-[#8FB596]' : 'text-[#F5F2EB]/50' }}">{{ $navTotalSpots }}</span>
+                </a>
+
+                <a
+                    href="{{ route('admin.users.index') }}"
+                    id="nav-admin-users"
+                    aria-current="{{ $isUsersSection ? 'page' : 'false' }}"
+                    class="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-xl border px-4 py-2 text-[13px] font-semibold transition-colors {{ $isUsersSection ? 'border-[#8FB596]/45 bg-[#19241D] text-[#F5F2EB]' : 'border-[#F2ECE1]/10 bg-[#141B17] text-[#F5F2EB]/65 hover:border-[#F2ECE1]/20 hover:text-[#F5F2EB]' }}"
+                >
+                    <svg class="h-4 w-4 {{ $isUsersSection ? 'text-[#8FB596]' : 'text-[#F5F2EB]/50' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span>Pengguna</span>
+                    <span class="rounded-md bg-white/[0.07] px-1.5 py-0.5 font-mono text-[11px] tabular-nums {{ $isUsersSection ? 'text-[#8FB596]' : 'text-[#F5F2EB]/50' }}">{{ $navTotalUsers }}</span>
+                </a>
+            </nav>
+        @endauth
 
         @if($isCreateOrEdit)
             <!-- Breadcrumb ringkas hanya saat membuka form Tambah / Edit -->

@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
 import { usePreferences } from '../../utils/preferences'
 
 const stroke = {
@@ -99,8 +98,6 @@ function prefersReducedMotion() {
 
 export default function BottomNav({ activeTab = 'Explore', setActiveTab, onTabChange }) {
   const { t } = usePreferences()
-  const location = useLocation()
-  const navigate = useNavigate()
   const activeIndex = useMemo(() => resolveActiveIndex(activeTab), [activeTab])
 
   const trackRef = useRef(null)
@@ -128,14 +125,8 @@ export default function BottomNav({ activeTab = 'Explore', setActiveTab, onTabCh
     (label) => {
       if (setActiveTab) setActiveTab(label)
       if (onTabChange && onTabChange !== setActiveTab) onTabChange(label)
-      if (
-        location.pathname !== '/' &&
-        (typeof window === 'undefined' || window.location.pathname !== '/')
-      ) {
-        navigate('/')
-      }
     },
-    [setActiveTab, onTabChange, location.pathname, navigate],
+    [setActiveTab, onTabChange],
   )
 
   const applyVisuals = useCallback((floatIdx, stretch, sheenShift, isDraggingNow, moveDir = 0) => {

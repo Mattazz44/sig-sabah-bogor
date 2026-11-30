@@ -29,9 +29,11 @@
         'Kuliner' => 'text-[#FB923C]',
         'Edukasi & Budaya' => 'text-[#F472B6]',
     ];
+    $activeSort = $sort ?? 'latest';
     $currentListParams = array_filter([
         'category' => ($category && $category !== 'Semua') ? $category : null,
         'q' => trim((string) $search) !== '' ? trim((string) $search) : null,
+        'sort' => $activeSort !== 'latest' ? $activeSort : null,
         'page' => $spots->currentPage() > 1 ? $spots->currentPage() : null,
     ], fn ($value) => $value !== null && $value !== '');
 @endphp
@@ -80,17 +82,17 @@
     <!-- 2. Toolbar Terpadu: Filter Kategori Minimalis + Pencarian + Aksi Primer Tunggal -->
     <div id="admin-control-bar" class="space-y-4">
         <div class="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
-            <!-- Form Pencarian Ringkas -->
+            <!-- Form Pencarian & Pengurutan Ringkas -->
             <form
                 id="admin-filter-form"
                 data-applied-category="{{ $category }}"
                 action="{{ route('admin.spots.index') }}"
                 method="GET"
-                class="flex w-full items-center gap-2 lg:max-w-md"
+                class="flex w-full flex-wrap items-center gap-2 lg:max-w-2xl"
             >
                 <input type="hidden" id="admin-filter-category-input" name="category" value="{{ $category }}">
 
-                <div class="relative min-w-0 flex-1">
+                <div class="relative min-w-[200px] flex-1">
                     <label for="admin-search-q" class="sr-only">Cari destinasi wisata</label>
                     <input
                         id="admin-search-q"
@@ -119,7 +121,7 @@
 
                     @if($search)
                         <a
-                            href="{{ route('admin.spots.index', ['category' => $category]) }}"
+                            href="{{ route('admin.spots.index', array_filter(['category' => $category, 'sort' => $activeSort !== 'latest' ? $activeSort : null])) }}"
                             aria-label="Hapus kata kunci pencarian"
                             class="absolute top-1/2 right-1 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#F5F2EB]/55 transition-colors hover:bg-white/[0.06] hover:text-[#F5F2EB]"
                         >
@@ -127,6 +129,19 @@
                         </a>
                     @endif
                 </div>
+
+                <label for="admin-sort-select" class="sr-only">Urutkan destinasi</label>
+                <select
+                    id="admin-sort-select"
+                    name="sort"
+                    onchange="this.form.submit()"
+                    class="h-11 shrink-0 rounded-xl border border-[#F2ECE1]/10 bg-[#161D19] px-3 text-[13px] font-medium text-[#F5F2EB]/90 transition-colors focus:border-[#8FB596]/55 focus:outline-none"
+                >
+                    <option value="latest" {{ $activeSort === 'latest' ? 'selected' : '' }} class="bg-[#161D19]">Terbaru</option>
+                    <option value="rating" {{ $activeSort === 'rating' ? 'selected' : '' }} class="bg-[#161D19]">Rating Tertinggi</option>
+                    <option value="name" {{ $activeSort === 'name' ? 'selected' : '' }} class="bg-[#161D19]">Nama A-Z</option>
+                    <option value="popular" {{ $activeSort === 'popular' ? 'selected' : '' }} class="bg-[#161D19]">Hanya Populer</option>
+                </select>
 
                 <button
                     type="submit"
@@ -161,7 +176,7 @@
                         $iconColor = $categoryIconColors[$catValue] ?? 'text-[#F5F2EB]/70';
                     @endphp
                     <a
-                        href="{{ route('admin.spots.index', ['category' => $catValue, 'q' => request('q')]) }}"
+                        href="{{ route('admin.spots.index', array_filter(['category' => $catValue, 'q' => request('q'), 'sort' => $activeSort !== 'latest' ? $activeSort : null])) }}"
                         data-admin-category-pill
                         data-category-value="{{ $catValue }}"
                         aria-current="{{ $isActive ? 'page' : 'false' }}"
@@ -241,11 +256,39 @@
                                 {{ $spot->category }}
                             </span>
 
-                            @if($spot->is_popular)
-                                <span class="absolute top-2.5 right-2.5 rounded-lg bg-[#0D110F]/85 px-2.5 py-1 text-[10.5px] font-semibold text-[#C5A868] backdrop-blur-sm">
-                                    Populer
-                                </span>
-                            @endif
+                            <!-- Toggle Cepat Status Populer -->
+                            <form
+                                action="{{ route('admin.spots.toggle-popular', $spot->id) }}"
+                                method="POST"
+                                class="absolute top-2 right-2"
+                            >
+                                @csrf
+                                @method('PATCH')
+                                @if(!empty($currentListParams['category']))
+                                    <input type="hidden" name="return_category" value="{{ $currentListParams['category'] }}">
+                                @endif
+                                @if(!empty($currentListParams['q']))
+                                    <input type="hidden" name="return_q" value="{{ $currentListParams['q'] }}">
+                                @endif
+                                @if(!empty($currentListParams['sort']))
+                                    <input type="hidden" name="return_sort" value="{{ $currentListParams['sort'] }}">
+                                @endif
+                                @if(!empty($currentListParams['page']))
+                                    <input type="hidden" name="return_page" value="{{ $currentListParams['page'] }}">
+                                @endif
+                                <button
+                                    type="submit"
+                                    data-toggle-popular="{{ $spot->id }}"
+                                    aria-pressed="{{ $spot->is_popular ? 'true' : 'false' }}"
+                                    title="{{ $spot->is_popular ? 'Hapus dari destinasi populer' : 'Tandai sebagai destinasi populer' }}"
+                                    class="inline-flex min-h-[32px] items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold backdrop-blur-sm transition-colors active:scale-95 {{ $spot->is_popular ? 'bg-[#0D110F]/88 text-[#DFAA63] ring-1 ring-[#DFAA63]/35 hover:bg-[#1B2118]' : 'bg-[#0D110F]/68 text-[#F5F2EB]/70 hover:bg-[#0D110F]/90 hover:text-[#F5F2EB]' }}"
+                                >
+                                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="{{ $spot->is_popular ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                                    </svg>
+                                    <span>{{ $spot->is_popular ? 'Populer' : 'Tandai' }}</span>
+                                </button>
+                            </form>
                         </div>
 
                         <!-- Info Body -->
@@ -276,11 +319,21 @@
                         </div>
                     </div>
 
-                    <!-- Satu Pasang Tombol Aksi Edit & Hapus di Footer Kartu -->
-                    <div class="grid grid-cols-2 gap-2.5 border-t border-[#F2ECE1]/[0.06] px-4 py-3 sm:px-5">
+                    <!-- Tombol Aksi Ringkas: Pratinjau Peta, Edit, & Hapus -->
+                    <div class="grid grid-cols-3 gap-2 border-t border-[#F2ECE1]/[0.06] px-4 py-3 sm:px-5">
+                        <a
+                            href="{{ url('/place/' . $spot->slug) }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Buka halaman publik {{ $spot->name }}"
+                            class="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-xl border border-[#F2ECE1]/10 bg-[#141B17] px-2.5 text-[12px] font-semibold text-[#F5F2EB]/80 transition-colors hover:border-[#F2ECE1]/20 hover:bg-[#1D2621] hover:text-[#F5F2EB] active:scale-[0.98]"
+                        >
+                            <span>Lihat</span>
+                        </a>
+
                         <a
                             href="{{ route('admin.spots.edit', array_merge(['id' => $spot->id], $currentListParams)) }}"
-                            class="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-[#1D2621] px-3 text-[12.5px] font-semibold text-[#F5F2EB]/90 transition-colors hover:bg-[#25312A] hover:text-[#F5F2EB] active:scale-[0.98]"
+                            class="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-[#1D2621] px-2.5 text-[12px] font-semibold text-[#F5F2EB]/90 transition-colors hover:bg-[#25312A] hover:text-[#F5F2EB] active:scale-[0.98]"
                         >
                             <svg class="h-3.5 w-3.5 text-[#8FB596]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M12 20h9"></path>
@@ -303,12 +356,15 @@
                             @if(!empty($currentListParams['q']))
                                 <input type="hidden" name="return_q" value="{{ $currentListParams['q'] }}">
                             @endif
+                            @if(!empty($currentListParams['sort']))
+                                <input type="hidden" name="return_sort" value="{{ $currentListParams['sort'] }}">
+                            @endif
                             @if(!empty($currentListParams['page']))
                                 <input type="hidden" name="return_page" value="{{ $currentListParams['page'] }}">
                             @endif
                             <button
                                 type="submit"
-                                class="inline-flex w-full min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-rose-500/10 px-3 text-[12.5px] font-semibold text-rose-200 transition-colors hover:bg-rose-500/20 hover:text-rose-100 active:scale-[0.98]"
+                                class="inline-flex w-full min-h-[40px] items-center justify-center gap-1 rounded-xl bg-rose-500/10 px-2.5 text-[12px] font-semibold text-rose-200 transition-colors hover:bg-rose-500/20 hover:text-rose-100 active:scale-[0.98]"
                             >
                                 <svg class="h-3.5 w-3.5 text-rose-300/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="3 6 5 6 21 6"></polyline>

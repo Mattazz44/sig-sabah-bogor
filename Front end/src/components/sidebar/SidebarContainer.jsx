@@ -16,6 +16,8 @@ function SidebarContainer({
   onQueryChange,
   radiusKm = 0,
   onRadiusChange,
+  exploreFilters,
+  onExploreFiltersChange,
   hasUserLocation = false,
   onRequestLocation,
   onSelect,
@@ -55,6 +57,8 @@ function SidebarContainer({
               onQueryChange={onQueryChange}
               radiusKm={radiusKm}
               onRadiusChange={onRadiusChange}
+              exploreFilters={exploreFilters}
+              onExploreFiltersChange={onExploreFiltersChange}
               hasUserLocation={hasUserLocation}
               onRequestLocation={onRequestLocation}
               onSelect={onSelect}

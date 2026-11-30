@@ -18,21 +18,22 @@ Route::post('/auth/google/exchange', [GoogleAuthController::class, 'exchange'])-
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/auth/current-user', [AuthController::class, 'currentUser']);
     Route::post('/auth/logout', [AuthController::class, 'logout']);
-    Route::post('/auth/update-avatar', [AuthController::class, 'updateAvatar']);
-    Route::match(['put', 'patch'], '/auth/profile', [AuthController::class, 'updateProfile']);
-    Route::match(['put', 'patch'], '/auth/password', [AuthController::class, 'changePassword']);
-    Route::post('/users/{usernameOrId}/follow', [AuthController::class, 'toggleFollow']);
+    Route::post('/auth/update-avatar', [AuthController::class, 'updateAvatar'])->middleware('throttle:30,1');
+    Route::match(['put', 'patch'], '/auth/profile', [AuthController::class, 'updateProfile'])->middleware('throttle:30,1');
+    Route::match(['put', 'patch'], '/auth/password', [AuthController::class, 'changePassword'])->middleware('throttle:10,1');
+    Route::post('/users/{usernameOrId}/follow', [AuthController::class, 'toggleFollow'])->middleware('throttle:30,1');
 
     // Halaman 'Tersimpan' & Rute Custom (khusus akun terautentikasi)
     Route::get('/saved-activities', [SavedActivityController::class, 'index']);
-    Route::post('/saved-activities', [SavedActivityController::class, 'storeActivity']);
-    Route::delete('/saved-activities/{id}', [SavedActivityController::class, 'destroyActivity']);
-    Route::post('/custom-routes', [SavedActivityController::class, 'storeCustomRoute']);
-    Route::delete('/custom-routes/{slugOrId}', [SavedActivityController::class, 'destroyCustomRoute']);
+    Route::post('/saved-activities', [SavedActivityController::class, 'storeActivity'])->middleware('throttle:30,1');
+    Route::match(['put', 'patch'], '/saved-activities/{id}', [SavedActivityController::class, 'updateActivity'])->middleware('throttle:30,1');
+    Route::delete('/saved-activities/{id}', [SavedActivityController::class, 'destroyActivity'])->middleware('throttle:30,1');
+    Route::post('/custom-routes', [SavedActivityController::class, 'storeCustomRoute'])->middleware('throttle:30,1');
+    Route::delete('/custom-routes/{slugOrId}', [SavedActivityController::class, 'destroyCustomRoute'])->middleware('throttle:30,1');
 
     // Mutasi Aktivitas
-    Route::post('/activities', [ActivityPostController::class, 'store']);
-    Route::delete('/activities/{id}', [ActivityPostController::class, 'destroy']);
+    Route::post('/activities', [ActivityPostController::class, 'store'])->middleware('throttle:30,1');
+    Route::delete('/activities/{id}', [ActivityPostController::class, 'destroy'])->middleware('throttle:30,1');
 });
 
 Route::get('/users/{usernameOrId}', [AuthController::class, 'userProfile']);

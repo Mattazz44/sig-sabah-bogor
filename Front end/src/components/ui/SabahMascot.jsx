@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { usePreferences } from '../../utils/preferences'
 
 /**
- * Maskot Rusa Tutul Sabah Bogor (Axis axis) — diakses terpusat dari aset statis
+ * Maskot Rusa Tutul Sabah Bogor (Axis axis), diakses terpusat dari aset statis
  * Front end/public/assets/mascot/ (/assets/mascot/mascot-*.svg & .png).
  *
  * Varian tersedia:

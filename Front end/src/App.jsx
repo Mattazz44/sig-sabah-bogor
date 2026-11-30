@@ -60,6 +60,25 @@ function PageSuspenseFallback() {
 let handledOAuthCode = null
 let inFlightOAuthExchange = null
 
+const TAB_TO_PATH = {
+  Explore: '/',
+  'Untuk Anda': '/for-you',
+  Navigasi: '/navigate',
+  Tersimpan: '/saved',
+  'Aktivitas Tersimpan': '/saved',
+  Aktivitas: '/activities',
+}
+
+function resolveTabFromPathname(pathname) {
+  const normalized = (pathname || '/').replace(/\/+$/, '').toLowerCase() || '/'
+  if (normalized === '/for-you' || normalized === '/untuk-anda') return 'Untuk Anda'
+  if (normalized === '/navigate' || normalized === '/navigasi') return 'Navigasi'
+  if (normalized === '/saved' || normalized === '/tersimpan') return 'Tersimpan'
+  if (normalized === '/activities' || normalized === '/aktivitas') return 'Aktivitas'
+  if (normalized === '/' || normalized === '/explore') return 'Explore'
+  return null
+}
+
 export default function App() {
   const { language, distanceUnit, t, tCategory } = usePreferences()
   const locationFormatOpts = useMemo(
@@ -169,8 +188,13 @@ export default function App() {
       })
   }, [fetchTouristsData])
 
-  // 1. State aktif untuk tab navigasi (Explore, Untuk Anda, Navigasi, Tersimpan, Aktivitas)
-  const [activeTab, setActiveTab] = useState('Explore')
+  const location = useLocation()
+  const navigate = useNavigate()
+
+  // 1. State aktif tab navigasi yang tersinkron dua arah dengan URL deep-link (/, /for-you, /navigate, /saved, /activities)
+  const [fallbackTab, setFallbackTab] = useState('Explore')
+  const routeTab = resolveTabFromPathname(location.pathname)
+  const activeTab = routeTab ?? fallbackTab
 
   // HTML5 User GPS Location
   const {
@@ -203,7 +227,17 @@ export default function App() {
   const [category, setCategory] = useState(ALL_CATEGORY)
   const [query, setQuery] = useState('')
   const [radiusKm, setRadiusKm] = useState(0)
+  const [exploreFilters, setExploreFilters] = useState({
+    sortOption: 'Paling relevan',
+    minRating: 0,
+    onlyPopular: false,
+    onlyFavorites: false,
+  })
   const [sheetExpanded, setSheetExpanded] = useState(false)
+
+  const handleExploreFiltersChange = useCallback((patch) => {
+    setExploreFilters((prev) => ({ ...prev, ...patch }))
+  }, [])
 
   // Turunkan bottom sheet ke mode minimized saat pengguna berinteraksi dengan peta/marker di mobile
   const minimizeSheet = useCallback(() => {
@@ -241,8 +275,6 @@ export default function App() {
     [favorites, toggleFavoriteState, enrichedTourists, t, tCategory],
   )
 
-  const location = useLocation()
-  const navigate = useNavigate()
   const adminExactMatch = useMatch('/admin')
   const adminSubMatch = useMatch('/admin/*')
   const isAdminRoute = Boolean(adminExactMatch || adminSubMatch)
@@ -310,6 +342,7 @@ export default function App() {
         canonicalPlace ??
         (typeof slugOrPlace === 'object' && slugOrPlace !== null ? slugOrPlace : null)
 
+      setFallbackTab(activeTab)
       setClickedPlace(place)
       setPreviewPlace(place)
       setSheetExpanded(false)
@@ -319,7 +352,7 @@ export default function App() {
         navigate(`/place/${targetSlug}`)
       }
     },
-    [navigate, enrichedTourists, addRecentlyViewed],
+    [activeTab, navigate, enrichedTourists, addRecentlyViewed],
   )
 
   // Klik hasil pencarian, list destinasi, atau marker di peta:
@@ -343,7 +376,7 @@ export default function App() {
       setPreviewPlace({ ...place, _selectedAt: Date.now() })
       setClickedPlace(place)
       setSheetExpanded(false)
-      setActiveTab('Explore')
+      setFallbackTab('Explore')
 
       if (place.slug) {
         addRecentlyViewed(place.slug)
@@ -363,25 +396,33 @@ export default function App() {
   const handleOpenProfile = useCallback(
     (target) => {
       if (!target) return
+      setFallbackTab(activeTab)
       navigate('/profile', { state: { profileUser: target } })
     },
-    [navigate],
+    [activeTab, navigate],
   )
 
   // Navigasi kembali aman: pakai history router (-1) bila tersedia, atau fallback ke Explore (/)
   const handleFallbackToExplore = useCallback(() => {
-    setActiveTab('Explore')
+    setFallbackTab('Explore')
   }, [])
   const handleSafeBack = useSafeBack('/', handleFallbackToExplore)
+
+  const handleDetailBack = useCallback(() => {
+    if (selectedPlace) {
+      setPreviewPlace((prev) => prev ?? selectedPlace)
+    }
+    handleSafeBack()
+  }, [selectedPlace, handleSafeBack])
 
   // 1. WORKFLOW INTERAKSI NAVIGASI INTERNAL:
   const handleStartNavigation = useCallback(
     (place) => {
       setClickedPlace(null)
-      navigate('/')
-      setActiveTab('Navigasi') // AUTO SWITCH TO NAVIGASI TAB
+      setFallbackTab('Navigasi') // AUTO SWITCH TO NAVIGASI TAB
       setNavigationTarget(place)
       setSheetExpanded(false)
+      navigate('/navigate')
     },
     [navigate],
   )
@@ -391,10 +432,10 @@ export default function App() {
   const handleStartCustomRoute = useCallback(
     (places) => {
       setClickedPlace(null)
-      navigate('/')
-      setActiveTab('Navigasi') // AUTO SWITCH TO NAVIGASI TAB
+      setFallbackTab('Navigasi') // AUTO SWITCH TO NAVIGASI TAB
       setNavigationTarget(places) // Array [museumZoologi, museumPeta]
       setSheetExpanded(false)
+      navigate('/navigate')
     },
     [navigate],
   )
@@ -406,7 +447,7 @@ export default function App() {
       setIsLoggedIn(false)
       setCurrentUser(null)
       setNavigationTarget(null)
-      setActiveTab('Explore')
+      setFallbackTab('Explore')
       setShowLoginModal(true)
       navigate('/')
     }
@@ -531,24 +572,28 @@ export default function App() {
     setIsLoggedIn(false)
     setCurrentUser(null)
     setNavigationTarget(null)
-    setActiveTab('Explore')
+    setFallbackTab('Explore')
     navigate('/')
   }, [navigate])
 
   // Akhiri Perjalanan: hapus garis rute dari peta dan kembalikan activeTab ke 'Explore'
   const handleStopNavigation = useCallback(() => {
     setNavigationTarget(null)
-    setActiveTab('Explore')
-  }, [])
+    setFallbackTab('Explore')
+    if (location.pathname !== '/') {
+      navigate('/')
+    }
+  }, [location.pathname, navigate])
 
   const handleTabChange = useCallback(
     (tabName) => {
       setClickedPlace(null)
       setPreviewPlace(null)
       setMapHoveredPlaceId(null)
-      setActiveTab(tabName)
-      if (location.pathname !== '/') {
-        navigate('/')
+      setFallbackTab(tabName)
+      const targetPath = TAB_TO_PATH[tabName] || '/'
+      if (location.pathname !== targetPath) {
+        navigate(targetPath)
       }
     },
     [location.pathname, navigate],
@@ -682,7 +727,7 @@ export default function App() {
               place={selectedPlace}
               allPlaces={enrichedTourists}
               onSelectPlace={handleOpenDetail}
-              onBack={handleSafeBack}
+              onBack={handleDetailBack}
               onStartNavigation={handleStartNavigation}
               isFavorite={isFavorite}
               toggleFavorite={toggleFavorite}
@@ -721,6 +766,8 @@ export default function App() {
                 onQueryChange={setQuery}
                 radiusKm={radiusKm}
                 onRadiusChange={setRadiusKm}
+                exploreFilters={exploreFilters}
+                onExploreFiltersChange={handleExploreFiltersChange}
                 hasUserLocation={Boolean(userPosition)}
                 onRequestLocation={handleRequestLocation}
                 onSelect={handleSelectOnMap}
