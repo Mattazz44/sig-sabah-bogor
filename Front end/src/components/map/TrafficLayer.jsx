@@ -68,7 +68,10 @@ function TrafficLayer({ visible = false }) {
     const existingLayer = map.getLayer(LAYER_ID)
     if (!visible) {
       if (existingLayer) {
-        map.setLayoutProperty(LAYER_ID, 'visibility', 'none')
+        map.removeLayer(LAYER_ID)
+      }
+      if (map.getSource(SOURCE_ID)) {
+        map.removeSource(SOURCE_ID)
       }
       return undefined
     }

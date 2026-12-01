@@ -424,6 +424,7 @@ function TouristMarkersLayer({
           'text-font': ['Noto Sans Regular'],
           'text-size': 13,
           'text-allow-overlap': true,
+          'text-ignore-placement': true,
         },
         paint: {
           'text-color': '#f5f2eb',
@@ -509,12 +510,14 @@ function TouristMarkersLayer({
           center: coords,
           zoom: Math.min(18, Math.max(zoom, map.getZoom() + 1.5)),
           duration: 480,
+          easing: (t) => 1 - Math.pow(1 - t, 3),
         })
       }).catch(() => {
         map.easeTo({
           center: coords,
           zoom: Math.min(18, map.getZoom() + 2),
           duration: 480,
+          easing: (t) => 1 - Math.pow(1 - t, 3),
         })
       })
     }
@@ -537,6 +540,8 @@ function TouristMarkersLayer({
     }
 
     const handleSpotMouseMove = (e) => {
+      // Hindari pembaruan state hover React saat pengguna sedang zoom/geser peta agar frame rate tetap 60fps
+      if (map.isZooming() || map.isMoving()) return
       map.getCanvas().style.cursor = 'pointer'
       const rawId = e.features?.[0]?.properties?.id
       if (rawId !== undefined) {

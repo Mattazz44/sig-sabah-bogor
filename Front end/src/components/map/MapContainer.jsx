@@ -82,9 +82,9 @@ function MapView({
   const [isPickingOrigin, setIsPickingOrigin] = useState(false)
   const isPickingOriginRef = useRef(false)
   const [showBoundary, setShowBoundary] = useState(true)
-  // Live Traffic default OFF di Explore/For You, otomatis ON saat masuk mode Navigate, dan tetap bisa di-toggle manual
+  // Live Traffic default OFF di Explore maupun Navigasi untuk menghemat kuota API; aktif hanya saat toggle diklik manual
   const [exploreTrafficEnabled, setExploreTrafficEnabled] = useState(false)
-  const [navTrafficOverride, setNavTrafficOverride] = useState({ key: null, enabled: true })
+  const [navTrafficOverride, setNavTrafficOverride] = useState({ key: null, enabled: false })
   const [clusteringEnabled, setClusteringEnabled] = useState(true)
   const [is3D, setIs3D] = useState(true)
 
@@ -140,14 +140,14 @@ function MapView({
   const showTraffic = isNavigationMode
     ? navTrafficOverride.key === navTrafficSessionKey
       ? navTrafficOverride.enabled
-      : true
+      : false
     : exploreTrafficEnabled
 
   const handleToggleTraffic = useCallback(() => {
     if (isNavigationMode) {
       setNavTrafficOverride((prev) => ({
         key: navTrafficSessionKey,
-        enabled: prev.key === navTrafficSessionKey ? !prev.enabled : false,
+        enabled: prev.key === navTrafficSessionKey ? !prev.enabled : true,
       }))
     } else {
       setExploreTrafficEnabled((prev) => !prev)
@@ -217,12 +217,21 @@ function MapView({
       maxPitch: 60,
       pixelRatio: cappedPixelRatio,
       fadeDuration: 150,
+      scrollZoom: true,
+      touchZoomRotate: true,
+      touchPitch: true,
+      dragRotate: true,
+      doubleClickZoom: true,
       attributionControl: false,
       canvasContextAttributes: {
         antialias: false,
         powerPreference: 'high-performance',
       },
     })
+
+    // Haluskan respons scroll wheel / trackpad agar zoom tidak terasa meloncat
+    map.scrollZoom?.setWheelZoomRate(1 / 480)
+    map.scrollZoom?.setZoomRate(1 / 100)
 
     map.addControl(new AttributionControl({ compact: true }), 'top-right')
 
@@ -235,6 +244,10 @@ function MapView({
     }
 
     const handleUserMapClick = (e) => {
+      // Abaikan multi-touch (mis. pinch-to-zoom 2 jari) agar tidak memicu re-render sheet saat zoom
+      if (e?.originalEvent?.touches && e.originalEvent.touches.length > 1) {
+        return
+      }
       if (isPickingOriginRef.current && e?.lngLat) {
         const lat = Number(e.lngLat.lat)
         const lng = Number(e.lngLat.lng)
@@ -258,6 +271,9 @@ function MapView({
     }
 
     let viewportDebounceTimer = 0
+    const cancelViewportDebounce = () => {
+      window.clearTimeout(viewportDebounceTimer)
+    }
     const handleViewportSettled = () => {
       if (!isVisibleRef.current || !onViewportBoundsChangeRef.current) return
       window.clearTimeout(viewportDebounceTimer)
@@ -283,12 +299,23 @@ function MapView({
     map.on('click', handleUserMapClick)
     map.on('dragstart', handleUserMapGesture)
     map.on('touchstart', handleUserMapClick)
+    map.on('movestart', cancelViewportDebounce)
+    map.on('zoomstart', cancelViewportDebounce)
     map.on('moveend', handleViewportSettled)
     map.on('zoomend', handleViewportSettled)
 
-    // Otomatis resize kanvas OpenFreeMap/MapLibre saat address bar mobile berubah atau orientasi berputar
+    // Throttle resize kanvas WebGL dengan rAF agar pinch-zoom / perubahan address bar mobile tetap mulus
+    let resizeRafId = 0
     const handleViewportResize = () => {
-      map.resize()
+      if (resizeRafId) return
+      resizeRafId = window.requestAnimationFrame(() => {
+        resizeRafId = 0
+        try {
+          map.resize()
+        } catch {
+          // Abaikan jika instance peta sudah dilepas
+        }
+      })
     }
     let resizeObserver = null
     if (typeof ResizeObserver !== 'undefined') {
@@ -307,6 +334,7 @@ function MapView({
 
     return () => {
       window.clearTimeout(viewportDebounceTimer)
+      if (resizeRafId) window.cancelAnimationFrame(resizeRafId)
       resizeObserver?.disconnect()
       window.removeEventListener('resize', handleViewportResize)
       window.visualViewport?.removeEventListener('resize', handleViewportResize)
@@ -315,6 +343,8 @@ function MapView({
       map.off('click', handleUserMapClick)
       map.off('dragstart', handleUserMapGesture)
       map.off('touchstart', handleUserMapClick)
+      map.off('movestart', cancelViewportDebounce)
+      map.off('zoomstart', cancelViewportDebounce)
       map.off('moveend', handleViewportSettled)
       map.off('zoomend', handleViewportSettled)
       markersMap.clear()

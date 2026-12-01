@@ -44,6 +44,19 @@ function LocateControl({
     }, 2500)
   }, [map, onRequestLocation, userPosition])
 
+  const handleZoomStep = useCallback((delta, e) => {
+    e.stopPropagation()
+    e.preventDefault()
+    if (!map) return
+    const minZoom = typeof map.getMinZoom === 'function' ? map.getMinZoom() : 11
+    const maxZoom = typeof map.getMaxZoom === 'function' ? map.getMaxZoom() : 19
+    const targetZoom = Math.min(maxZoom, Math.max(minZoom, map.getZoom() + delta))
+    map.zoomTo(targetZoom, {
+      duration: 360,
+      easing: (step) => 1 - Math.pow(1 - step, 3),
+    })
+  }, [map])
+
   const isGranted = Boolean(userPosition)
   const isDenied = status === 'denied'
   const isRequesting = status === 'requesting' || isLocating
@@ -224,6 +237,62 @@ function LocateControl({
           </svg>
         </button>
       )}
+
+      {/* Kontrol Smooth Zoom In / Zoom Out */}
+      <div
+        role="group"
+        aria-label="Zoom controls"
+        className="apple-glass-pill flex flex-col overflow-hidden rounded-2xl border border-white/[0.14]"
+      >
+        <button
+          type="button"
+          id="btn-zoom-in"
+          aria-label={t('map.zoomInAria')}
+          title={t('map.zoomInTitle')}
+          onClick={(e) => handleZoomStep(1.15, e)}
+          className="group flex h-11 w-11 items-center justify-center text-[#F5F2EB]/85 transition-colors duration-150 hover:bg-[#1C241C]/90 hover:text-[#F5F2EB] active:scale-[0.95] cursor-pointer"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="transition-transform duration-150 group-hover:scale-110"
+          >
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+        </button>
+        <div className="mx-2 h-px bg-white/[0.12]" aria-hidden="true" />
+        <button
+          type="button"
+          id="btn-zoom-out"
+          aria-label={t('map.zoomOutAria')}
+          title={t('map.zoomOutTitle')}
+          onClick={(e) => handleZoomStep(-1.15, e)}
+          className="group flex h-11 w-11 items-center justify-center text-[#F5F2EB]/85 transition-colors duration-150 hover:bg-[#1C241C]/90 hover:text-[#F5F2EB] active:scale-[0.95] cursor-pointer"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="transition-transform duration-150 group-hover:scale-110"
+          >
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+        </button>
+      </div>
 
       <button
         type="button"
