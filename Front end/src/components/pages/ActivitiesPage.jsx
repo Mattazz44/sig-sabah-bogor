@@ -1,4 +1,4 @@
-import { Suspense, lazy, memo, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import GlassModal from '../ui/GlassModal'
 import SafeImage from '../ui/SafeImage'
 import SabahMascot from '../ui/SabahMascot'
@@ -203,13 +203,13 @@ function ActivitiesPage({
     onSelectPlace(matched || spotRef)
   }
 
-  const handleClosePostModal = () => {
+  const handleClosePostModal = useCallback(() => {
     setUploadedImagePreview(null)
     setSelectedImageFile(null)
     setPostCaption('')
     setPostLocation('')
     setShowPostModal(false)
-  }
+  }, [])
 
   const currentFeed = subTab === 'Kamu' ? myActivities : communityActivities
 
@@ -263,6 +263,7 @@ function ActivitiesPage({
 
   const handlePostSubmit = async (e) => {
     e.preventDefault()
+    e.stopPropagation()
 
     const titleText = postCaption.trim()
     const locText = postLocation.trim()
@@ -945,7 +946,7 @@ function ActivitiesPage({
         closeAriaLabel={t('activities.postModalCloseAria')}
         maxWidthClass="max-w-md"
       >
-        <div className="-mt-3 mb-3 flex justify-center">
+        <div className="-mt-2 mb-3 flex justify-center">
           <SabahMascot
             variant="taking-photo"
             size="modal"
@@ -959,11 +960,11 @@ function ActivitiesPage({
         >
           {t('activities.postModalTitle')}
         </h3>
-        <p className="mt-1 text-center text-[12.5px] text-[#E2EAE2]">
+        <p className="mt-1.5 text-center text-[12.5px] leading-relaxed text-[#E2EAE2]">
           {t('activities.postModalDesc')}
         </p>
 
-        <form onSubmit={handlePostSubmit} className="mt-5 flex flex-col gap-3.5">
+        <form onSubmit={handlePostSubmit} className="mt-5 space-y-4">
           <div>
             <label
               htmlFor="input-file-activity-photo"
@@ -976,13 +977,17 @@ function ActivitiesPage({
               type="file"
               id="input-file-activity-photo"
               accept="image/*"
+              onClick={(e) => e.stopPropagation()}
               onChange={handlePhotoFileChange}
               className="hidden"
             />
             <button
               type="button"
               id="dropzone-activity-photo"
-              onClick={() => fileInputRef.current?.click()}
+              onClick={(e) => {
+                e.stopPropagation()
+                fileInputRef.current?.click()
+              }}
               className="flex w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/[0.16] bg-white/[0.06] p-3 text-center transition-colors duration-150 hover:border-[#E2D7B5]/70 hover:bg-white/[0.1]"
             >
               {uploadedImagePreview ? (

@@ -95,7 +95,9 @@ export function useFlyToSelected(
       center: [lng, lat],
       zoom,
       offset: [-ox, -oy],
-      duration: 650,
+      duration: 620,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+      essential: true,
     })
 
     return () => {

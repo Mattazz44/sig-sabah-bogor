@@ -19,14 +19,16 @@ import { usePreferences } from '../../utils/preferences'
 
 const BOGOR_CENTER = [106.805, -6.598] // [lng, lat]
 const BOGOR_FALLBACK_POS = [-6.598, 106.805] // [lat, lng] Pusat Kota Bogor jika GPS ditolak/timeout
+// Ruang gerak longgar di sekitar Bogor Raya agar zoom ke arah kursor/jari & drag inertia tidak tertarik ke tengah layar pada laptop / tablet landscape
 const BOGOR_MAX_BOUNDS = [
-  [106.7150, -6.6950],
-  [106.8750, -6.4950],
-] // Kunci kamera peta agar fokus pada seluruh 6 kecamatan Kota Bogor tanpa melebar ke Depok/Parung
+  [106.45, -6.88],
+  [107.15, -6.32],
+]
 const DEFAULT_ZOOM = 15.5
 const DEFAULT_PITCH = 55
 const PLACE_ZOOM = 15.5
 const VIEWPORT_DEBOUNCE_MS = 250
+const EASE_OUT_CUBIC = (t) => 1 - Math.pow(1 - t, 3)
 
 function MapView({
   isVisible = true,
@@ -217,11 +219,19 @@ function MapView({
       maxPitch: 60,
       pixelRatio: cappedPixelRatio,
       fadeDuration: 150,
+      clickTolerance: 5,
+      // Aktifkan interaksi natural seperti Google Maps: zoom mengarah presisi ke kursor/jari & inertia halus saat dilepas
       scrollZoom: true,
       touchZoomRotate: true,
       touchPitch: true,
       dragRotate: true,
       doubleClickZoom: true,
+      dragPan: {
+        linearity: 0.25,
+        easing: EASE_OUT_CUBIC,
+        deceleration: 1750,
+        maxSpeed: 1900,
+      },
       attributionControl: false,
       canvasContextAttributes: {
         antialias: false,
@@ -229,9 +239,78 @@ function MapView({
       },
     })
 
-    // Haluskan respons scroll wheel / trackpad agar zoom tidak terasa meloncat
-    map.scrollZoom?.setWheelZoomRate(1 / 480)
-    map.scrollZoom?.setZoomRate(1 / 100)
+    // Kalibrasi sensitivitas scroll wheel (mouse), pinch trackpad (laptop), dan pinch layar sentuh (tablet)
+    map.scrollZoom?.setWheelZoomRate(1 / 520)
+    map.scrollZoom?.setZoomRate(1 / 120)
+    map.touchZoomRotate?.setZoomRate(1)
+    map.touchZoomRotate?.setZoomThreshold(0.06)
+
+    // Dukungan two-finger pan halus di trackpad laptop tanpa mengganggu mouse scroll-wheel zoom maupun trackpad pinch-to-zoom (ctrlKey)
+    const canvasContainer = map.getCanvasContainer()
+    let lastWheelAt = 0
+    let lastTrackpadPanAt = 0
+    let pendingPanX = 0
+    let pendingPanY = 0
+    let trackpadPanRafId = 0
+
+    const flushTrackpadPan = () => {
+      trackpadPanRafId = 0
+      const dx = pendingPanX
+      const dy = pendingPanY
+      pendingPanX = 0
+      pendingPanY = 0
+      if (dx === 0 && dy === 0) return
+      try {
+        map.panBy([dx, dy], { duration: 0 })
+      } catch {
+        // Abaikan jika instance peta sedang di-unmount
+      }
+    }
+
+    const handleTrackpadWheelCapture = (e) => {
+      // Pinch-to-zoom trackpad (ctrlKey) atau mouse scroll-wheel berbasis baris/halaman diteruskan ke ScrollZoomHandler (zoom ke titik kursor)
+      if (e.ctrlKey || e.deltaMode !== 0) return
+
+      const now = performance.now()
+      const dt = now - lastWheelAt
+      lastWheelAt = now
+
+      const absX = Math.abs(e.deltaX)
+      const absY = Math.abs(e.deltaY)
+      const isDiscreteMouseNotch =
+        absX === 0 &&
+        absY >= 50 &&
+        Number.isInteger(e.deltaY) &&
+        (absY % 100 === 0 || absY % 120 === 0 || dt > 70)
+
+      const isActiveTrackpadBurst = now - lastTrackpadPanAt < 160 && !isDiscreteMouseNotch
+      const hasHorizontalSwipe = absX > 0 && !e.shiftKey
+      const isSmoothVerticalTrackpad =
+        absY > 0 && (!Number.isInteger(e.deltaY) || (absY < 40 && dt < 45))
+
+      if (!hasHorizontalSwipe && !isActiveTrackpadBurst && !isSmoothVerticalTrackpad) {
+        return
+      }
+
+      e.preventDefault()
+      e.stopImmediatePropagation()
+
+      if (now - lastTrackpadPanAt > 250) {
+        onMapInteractRef.current?.()
+      }
+      lastTrackpadPanAt = now
+      pendingPanX += e.deltaX
+      pendingPanY += e.deltaY
+
+      if (!trackpadPanRafId) {
+        trackpadPanRafId = window.requestAnimationFrame(flushTrackpadPan)
+      }
+    }
+
+    canvasContainer?.addEventListener('wheel', handleTrackpadWheelCapture, {
+      passive: false,
+      capture: true,
+    })
 
     map.addControl(new AttributionControl({ compact: true }), 'top-right')
 
@@ -335,6 +414,10 @@ function MapView({
     return () => {
       window.clearTimeout(viewportDebounceTimer)
       if (resizeRafId) window.cancelAnimationFrame(resizeRafId)
+      if (trackpadPanRafId) window.cancelAnimationFrame(trackpadPanRafId)
+      canvasContainer?.removeEventListener('wheel', handleTrackpadWheelCapture, {
+        capture: true,
+      })
       resizeObserver?.disconnect()
       window.removeEventListener('resize', handleViewportResize)
       window.visualViewport?.removeEventListener('resize', handleViewportResize)
@@ -443,7 +526,7 @@ function MapView({
     <section
       id="map-section"
       aria-label={t('map.sectionAria')}
-      className="relative z-0 m-0 h-[100dvh] w-full overflow-hidden bg-[#F5F5F7] p-0"
+      className="relative z-0 m-0 h-[100dvh] w-full overflow-hidden overscroll-none touch-none bg-[#F5F5F7] p-0"
     >
       {/* 3. PANEL HUD NAVIGASI TERPADU: RouteMetrics + NavigationOriginBar (tanpa tumpang tindih) */}
       {isVisible && isNavigationMode && (
@@ -530,8 +613,12 @@ function MapView({
         </div>
       )}
 
-      {/* Kontainer kanvas peta terisolasi di z-0 agar seluruh marker & cluster berada di bawah kontrol peta */}
-      <div ref={mapContainerRef} className="relative isolate z-0 m-0 h-full w-full p-0" />
+      {/* Kontainer kanvas peta terisolasi di z-0 dengan touch-action: none agar gesture jari tablet tidak bentrok dengan scroll/pull-to-refresh browser */}
+      <div
+        ref={mapContainerRef}
+        className="relative isolate z-0 m-0 h-full w-full overscroll-none touch-none p-0"
+        style={{ touchAction: 'none' }}
+      />
 
       <MapLibreContext.Provider value={contextValue}>
         {mapInstance && (

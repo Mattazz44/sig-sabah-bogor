@@ -274,6 +274,14 @@ img {
   font-family: var(--font-sans);
   width: 100% !important;
   height: 100% !important;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+.maplibregl-canvas-container,
+.maplibregl-canvas {
+  touch-action: none;
+  overscroll-behavior: none;
 }
 
 .maplibregl-control-container {

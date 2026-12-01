@@ -505,18 +505,19 @@ function TouristMarkersLayer({
       const src = map.getSource(SOURCE_ID)
       if (!src || clusterId === undefined || !Array.isArray(coords)) return
 
+      map.stop()
       src.getClusterExpansionZoom(clusterId).then((zoom) => {
         map.easeTo({
           center: coords,
           zoom: Math.min(18, Math.max(zoom, map.getZoom() + 1.5)),
-          duration: 480,
+          duration: 460,
           easing: (t) => 1 - Math.pow(1 - t, 3),
         })
       }).catch(() => {
         map.easeTo({
           center: coords,
           zoom: Math.min(18, map.getZoom() + 2),
-          duration: 480,
+          duration: 460,
           easing: (t) => 1 - Math.pow(1 - t, 3),
         })
       })
@@ -529,6 +530,9 @@ function TouristMarkersLayer({
       const place = rawId !== undefined ? placesByIdRef.current.get(Number(rawId)) : null
       if (!place) return
 
+      // Hentikan inertia pan/zoom yang sedang berjalan agar klik pin terasa instan
+      map.stop()
+
       if (isNavigatingRef.current) {
         closeActivePopup()
         onOpenDetailRef.current?.(place)
@@ -539,22 +543,35 @@ function TouristMarkersLayer({
       onSelectRef.current?.(place)
     }
 
+    let lastNotifiedHoverId = null
+    let hoverNotifyRafId = 0
+    const scheduleHoverNotify = (nextId) => {
+      if (nextId === lastNotifiedHoverId) return
+      lastNotifiedHoverId = nextId
+      if (hoverNotifyRafId) window.cancelAnimationFrame(hoverNotifyRafId)
+      hoverNotifyRafId = window.requestAnimationFrame(() => {
+        hoverNotifyRafId = 0
+        onMarkerHoverRef.current?.(nextId)
+      })
+    }
+
     const handleSpotMouseMove = (e) => {
-      // Hindari pembaruan state hover React saat pengguna sedang zoom/geser peta agar frame rate tetap 60fps
-      if (map.isZooming() || map.isMoving()) return
       map.getCanvas().style.cursor = 'pointer'
       const rawId = e.features?.[0]?.properties?.id
-      if (rawId !== undefined) {
-        const numId = Number(rawId)
-        applyGpuHover(numId)
-        onMarkerHoverRef.current?.(numId)
+      if (rawId === undefined) return
+      const numId = Number(rawId)
+      // Sorotan halo GPU selalu instan (tanpa biaya re-render React)
+      applyGpuHover(numId)
+      // Tunda notifikasi state React hanya saat pengguna sedang drag/zoom cepat agar 60fps tetap mulus
+      if (!map.isZooming() && !map.isDragging()) {
+        scheduleHoverNotify(numId)
       }
     }
 
     const handleSpotMouseLeave = () => {
       map.getCanvas().style.cursor = ''
       applyGpuHover(null)
-      onMarkerHoverRef.current?.(null)
+      scheduleHoverNotify(null)
     }
 
     const handleClusterEnter = () => {
@@ -575,6 +592,7 @@ function TouristMarkersLayer({
     map.on('mouseleave', SPOT_SYMBOL_LAYER, handleSpotMouseLeave)
 
     return () => {
+      if (hoverNotifyRafId) window.cancelAnimationFrame(hoverNotifyRafId)
       if (shouldCluster) {
         map.off('click', CLUSTER_CIRCLE_LAYER, handleClusterClick)
         map.off('mouseenter', CLUSTER_CIRCLE_LAYER, handleClusterEnter)

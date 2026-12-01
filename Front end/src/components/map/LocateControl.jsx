@@ -1,4 +1,4 @@
-import { memo, useCallback, useState } from 'react'
+import { memo, useCallback, useRef, useState } from 'react'
 import { useMapLibre } from './mapContext'
 import { usePreferences } from '../../utils/preferences'
 
@@ -18,6 +18,8 @@ function LocateControl({
   const { t } = usePreferences()
   const { map } = useMapLibre()
   const [isLocating, setIsLocating] = useState(false)
+  const pendingZoomRef = useRef(null)
+  const pendingZoomUntilRef = useRef(0)
 
   const handleLocateClick = useCallback((e) => {
     e.stopPropagation()
@@ -50,9 +52,16 @@ function LocateControl({
     if (!map) return
     const minZoom = typeof map.getMinZoom === 'function' ? map.getMinZoom() : 11
     const maxZoom = typeof map.getMaxZoom === 'function' ? map.getMaxZoom() : 19
-    const targetZoom = Math.min(maxZoom, Math.max(minZoom, map.getZoom() + delta))
+    const now = performance.now()
+    const baseZoom =
+      pendingZoomRef.current !== null && now < pendingZoomUntilRef.current
+        ? pendingZoomRef.current
+        : map.getZoom()
+    const targetZoom = Math.min(maxZoom, Math.max(minZoom, baseZoom + delta))
+    pendingZoomRef.current = targetZoom
+    pendingZoomUntilRef.current = now + 400
     map.zoomTo(targetZoom, {
-      duration: 360,
+      duration: 380,
       easing: (step) => 1 - Math.pow(1 - step, 3),
     })
   }, [map])
