@@ -2,7 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminAuthController;
-use App\Http\Controllers\Admin\AdminPostWebController;
 use App\Http\Controllers\Admin\AdminTouristSpotController;
 use App\Http\Controllers\Admin\AdminUserController;
 
@@ -28,13 +27,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
     Route::patch('/users/{id}/role', [AdminUserController::class, 'updateRole'])->name('users.update-role');
     Route::delete('/users/{id}', [AdminUserController::class, 'destroy'])->name('users.destroy');
-
-    // Kelola Postingan & Moderasi Admin
-    Route::get('/posts', [AdminPostWebController::class, 'index'])->name('posts.index');
-    Route::post('/posts', [AdminPostWebController::class, 'store'])->name('posts.store');
-    Route::put('/posts/{id}', [AdminPostWebController::class, 'update'])->name('posts.update');
-    Route::patch('/posts/{id}/toggle-status', [AdminPostWebController::class, 'toggleStatus'])->name('posts.toggle-status');
-    Route::delete('/posts/{id}', [AdminPostWebController::class, 'destroy'])->name('posts.destroy');
 });
 
 // 3. Halaman Pengguna Umum (React PWA SPA)

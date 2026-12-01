@@ -234,13 +234,9 @@
     @php
         $navTotalSpots = $totalSpots ?? \App\Models\TouristSpot::count();
         $navTotalUsers = \App\Models\User::count();
-        $navTotalPosts = \Illuminate\Support\Facades\Schema::hasTable('posts')
-            ? \App\Models\Post::count()
-            : 0;
         $isCreateOrEdit = request()->routeIs('admin.spots.create') || request()->routeIs('admin.spots.edit');
         $isUsersSection = request()->routeIs('admin.users.*');
-        $isPostsSection = request()->routeIs('admin.posts.*');
-        $isSpotsSection = !$isUsersSection && !$isPostsSection;
+        $isSpotsSection = !$isUsersSection;
     @endphp
 
     <div class="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 pt-5 pb-16 sm:px-6 sm:pt-7 lg:px-8">
@@ -404,23 +400,6 @@
                     </svg>
                     <span>Destinasi Wisata</span>
                     <span class="rounded-md bg-white/[0.07] px-1.5 py-0.5 font-mono text-[11px] tabular-nums {{ $isSpotsSection ? 'text-[#8FB596]' : 'text-[#F5F2EB]/50' }}">{{ $navTotalSpots }}</span>
-                </a>
-
-                <a
-                    href="{{ route('admin.posts.index') }}"
-                    id="nav-admin-posts"
-                    aria-current="{{ $isPostsSection ? 'page' : 'false' }}"
-                    class="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-xl border px-4 py-2 text-[13px] font-semibold transition-colors {{ $isPostsSection ? 'border-[#8FB596]/45 bg-[#19241D] text-[#F5F2EB]' : 'border-[#F2ECE1]/10 bg-[#141B17] text-[#F5F2EB]/65 hover:border-[#F2ECE1]/20 hover:text-[#F5F2EB]' }}"
-                >
-                    <svg class="h-4 w-4 {{ $isPostsSection ? 'text-[#8FB596]' : 'text-[#F5F2EB]/50' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                        <line x1="16" y1="13" x2="8" y2="13"></line>
-                        <line x1="16" y1="17" x2="8" y2="17"></line>
-                        <polyline points="10 9 9 9 8 9"></polyline>
-                    </svg>
-                    <span>Kelola Postingan</span>
-                    <span class="rounded-md bg-white/[0.07] px-1.5 py-0.5 font-mono text-[11px] tabular-nums {{ $isPostsSection ? 'text-[#8FB596]' : 'text-[#F5F2EB]/50' }}">{{ $navTotalPosts }}</span>
                 </a>
 
                 <a

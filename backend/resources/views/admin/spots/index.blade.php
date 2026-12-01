@@ -19,7 +19,7 @@
     ];
     $pillCategories = ['Semua' => 'Semua'];
     foreach ($allowedList as $catItem) {
-        $pillCategories[$catItem] = $catItem;
+        $pillCategories[$catItem] = $catItem === 'Alam & Curug' ? 'Alam' : $catItem;
     }
     $categoryIconColors = [
         'Semua' => 'text-[#F5F2EB]/75',
@@ -269,7 +269,7 @@
                             <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#161D19]/80 via-[#161D19]/15 to-transparent"></div>
 
                             <span class="absolute top-2.5 left-2.5 rounded-lg bg-[#0D110F]/80 px-2.5 py-1 text-[11px] font-medium text-[#F5F2EB]/95 backdrop-blur-sm">
-                                {{ $spot->category }}
+                                {{ $spot->category === 'Alam & Curug' ? 'Alam' : $spot->category }}
                             </span>
 
                             <!-- Toggle Cepat Status Populer -->
@@ -633,7 +633,7 @@
         resultsList.innerHTML = visible.map((item) => {
             const isChecked = selectedOsmIds.has(item.osm_id);
             const catOptions = ALLOWED_CATS.map((cat) =>
-                '<option value="' + escapeHtml(cat) + '"' + (item.category === cat ? ' selected' : '') + ' class="bg-[#161D19]">' + escapeHtml(cat) + '</option>'
+                '<option value="' + escapeHtml(cat) + '"' + (item.category === cat ? ' selected' : '') + ' class="bg-[#161D19]">' + escapeHtml(cat === 'Alam & Curug' ? 'Alam' : cat) + '</option>'
             ).join('');
 
             return `

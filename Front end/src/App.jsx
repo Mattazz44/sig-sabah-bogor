@@ -899,7 +899,6 @@ export default function App() {
                       tourists={enrichedTourists}
                       favorites={favorites}
                       onSelectPlace={handleOpenDetail}
-                      onExploreDestinations={handleExplorePopular}
                       isLoggedIn={isLoggedIn}
                       currentUser={currentUser}
                       onRequireLogin={() => setShowLoginModal(true)}

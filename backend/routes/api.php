@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Api\ActivityPostController;
-use App\Http\Controllers\Api\AdminPostController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ForYouController;
 use App\Http\Controllers\Api\GoogleAuthController;
@@ -51,12 +50,6 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/tourists', [TouristSpotController::class, 'store']);
     Route::match(['put', 'patch', 'post'], '/tourists/{id}', [TouristSpotController::class, 'update']);
     Route::delete('/tourists/{id}', [TouristSpotController::class, 'destroy']);
-
-    // Kelola Postingan & Moderasi Admin (RBAC + Validasi Upload 2MB + Sanitasi XSS)
-    Route::get('/admin/posts', [AdminPostController::class, 'index']);
-    Route::post('/admin/posts', [AdminPostController::class, 'store'])->middleware('throttle:30,1');
-    Route::match(['put', 'patch', 'post'], '/admin/posts/{id}', [AdminPostController::class, 'update'])->middleware('throttle:30,1');
-    Route::delete('/admin/posts/{id}', [AdminPostController::class, 'destroy'])->middleware('throttle:30,1');
 });
 
 // Endpoint Media Gambar dengan sanitasi path ketat & validasi realpath di dalam public/images
@@ -81,7 +74,6 @@ Route::get('/media/{filename}', function (string $filename) {
         public_path('images/spots/' . $safeName),
         public_path('images/avatars/' . $safeName),
         public_path('images/activities/' . $safeName),
-        public_path('images/posts/' . $safeName),
         public_path('images/' . $safeName),
     ];
 
@@ -106,7 +98,5 @@ Route::get('/media/{filename}', function (string $filename) {
 // 3. API Halaman 'Untuk Anda'
 Route::get('/for-you', [ForYouController::class, 'index']);
 
-// 4. API Halaman 'Aktivitas' (Feed publik) & Postingan Artikel Terpublikasi
+// 4. API Halaman 'Aktivitas' (Feed publik)
 Route::get('/activities', [ActivityPostController::class, 'index']);
-Route::get('/posts', [AdminPostController::class, 'publicIndex']);
-Route::get('/posts/{slugOrId}', [AdminPostController::class, 'publicShow']);

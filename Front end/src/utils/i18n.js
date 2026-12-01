@@ -473,29 +473,6 @@ export const TRANSLATIONS = {
     'activities.notifPostedTitle': 'Cerita dibagikan ke komunitas',
     'activities.notifPostedDesc':
       '"{title}" di {location} berhasil dipublikasikan di linimasa Aktivitas.',
-    'activities.tabPosts': 'Artikel & Info',
-
-    // Editorial Posts (Admin-managed Published Articles)
-    'posts.sectionTitle': 'Berita, Event & Tips Bogor',
-    'posts.countSuffix': 'artikel & info tayang',
-    'posts.catAll': 'Semua',
-    'posts.catBerita': 'Berita',
-    'posts.catEvent': 'Event',
-    'posts.catUlasan': 'Ulasan',
-    'posts.catTips': 'Tips',
-    'posts.readMore': 'Baca selengkapnya',
-    'posts.emptyTitle': 'Belum ada artikel yang tayang',
-    'posts.emptyDesc':
-      'Berita wisata, agenda event, ulasan kurasi, dan tips perjalanan Kota Bogor akan muncul di sini.',
-    'posts.emptyWriteCta': 'Tulis Cerita / Postingan',
-    'posts.emptyExploreCta': 'Jelajahi Destinasi',
-    'posts.loadErrorTitle': 'Gagal memuat artikel & info',
-    'posts.loadErrorDesc': 'Periksa koneksi server lalu coba muat ulang.',
-    'posts.relatedSpotTitle': 'Berita, Event & Tips Terkait',
-    'posts.relatedSpotSubtitle': 'Info terbaru seputar destinasi ini',
-    'posts.openSpotBtn': 'Lihat Destinasi',
-    'posts.closeReaderAria': 'Tutup pembaca artikel',
-    'posts.byAuthor': 'Oleh {name}',
 
     // Profile Header & Identity
     'profile.titleSelf': 'Profil Saya',
@@ -672,7 +649,6 @@ export const TRANSLATIONS = {
     'mascot.happy': 'Maskot Rusa Tutul Sabah Bogor bahagia memegang peta lipat',
     'mascot.goodbye': 'Maskot Rusa Tutul Sabah Bogor melambaikan tangan perpisahan',
     'mascot.admin': 'Maskot Rusa Tutul Admin Sabah Bogor memeriksa daftar wisata',
-    'mascot.writing': 'Maskot Rusa Tutul Sabah Bogor sedang menulis artikel wisata',
     'mascot.tapAria': 'Ketuk maskot Rusa Sabah Bogor untuk menyapa',
     'mascot.greet1': 'Halo! Siap jelajah Bogor hari ini?',
     'mascot.greet2': 'Udara curug Bogor lagi sejuk banget!',
@@ -1271,29 +1247,6 @@ export const TRANSLATIONS = {
     'activities.notifPostedTitle': 'Story shared with the community',
     'activities.notifPostedDesc':
       '"{title}" at {location} has been published to the Activity feed.',
-    'activities.tabPosts': 'Articles & Info',
-
-    // Editorial Posts (Admin-managed Published Articles)
-    'posts.sectionTitle': 'Bogor News, Events & Tips',
-    'posts.countSuffix': 'published articles',
-    'posts.catAll': 'All',
-    'posts.catBerita': 'News',
-    'posts.catEvent': 'Events',
-    'posts.catUlasan': 'Reviews',
-    'posts.catTips': 'Tips',
-    'posts.readMore': 'Read more',
-    'posts.emptyTitle': 'No published articles yet',
-    'posts.emptyDesc':
-      'Bogor tourism news, upcoming events, curated reviews, and travel tips will appear here.',
-    'posts.emptyWriteCta': 'Write a Story / Post',
-    'posts.emptyExploreCta': 'Explore Destinations',
-    'posts.loadErrorTitle': 'Failed to load articles',
-    'posts.loadErrorDesc': 'Check your server connection and try reloading.',
-    'posts.relatedSpotTitle': 'Related News, Events & Tips',
-    'posts.relatedSpotSubtitle': 'Latest updates about this destination',
-    'posts.openSpotBtn': 'View Destination',
-    'posts.closeReaderAria': 'Close article reader',
-    'posts.byAuthor': 'By {name}',
 
     // Profile Header & Identity
     'profile.titleSelf': 'My Profile',
@@ -1470,7 +1423,6 @@ export const TRANSLATIONS = {
     'mascot.happy': 'Sabah Bogor Spotted Deer Mascot happily holding a folded map',
     'mascot.goodbye': 'Sabah Bogor Spotted Deer Mascot waving goodbye',
     'mascot.admin': 'Sabah Bogor Admin Spotted Deer Mascot reviewing destinations',
-    'mascot.writing': 'Sabah Bogor Spotted Deer Mascot writing a travel article',
     'mascot.tapAria': 'Tap the Sabah Bogor deer mascot to say hello',
     'mascot.greet1': 'Hi! Ready to explore Bogor today?',
     'mascot.greet2': 'Bogor waterfalls feel crisp and refreshing!',
@@ -1599,7 +1551,7 @@ export const TRANSLATIONS = {
 
 const CATEGORY_ID_MAP = {
   semua: 'Semua',
-  'alam & curug': 'Alam & Curug',
+  'alam & curug': 'Alam',
   'taman kota': 'Taman Kota',
   'rekreasi & wahana': 'Rekreasi & Wahana',
   kuliner: 'Kuliner',
@@ -1608,7 +1560,7 @@ const CATEGORY_ID_MAP = {
 
 const CATEGORY_EN_MAP = {
   semua: 'All',
-  'alam & curug': 'Nature & Waterfalls',
+  'alam & curug': 'Nature',
   'taman kota': 'City Parks',
   'rekreasi & wahana': 'Recreation & Rides',
   'taman & alam': 'Parks & Nature',
