@@ -20,12 +20,15 @@ class TouristSpotSeeder extends Seeder
     {
         $boundaryPolygons = $this->loadBoundaryPolygons();
 
-        // 1. Seed Base Spots dari file GeoJSON jika ada
+        // 1. Seed Base Spots dari file GeoJSON jika ada (sumber kebenaran utama)
         $jsonPath = database_path('data/tourist_spots.geojson');
+        $seededFromGeoJson = false;
 
         if (File::exists($jsonPath)) {
             $geoJson = json_decode(File::get($jsonPath), true);
             $features = $geoJson['features'] ?? [];
+            $validatedItems = [];
+            $seededSlugs = [];
             $seededGeo = 0;
             $skippedGeoDupes = 0;
 
@@ -42,44 +45,92 @@ class TouristSpotSeeder extends Seeder
                 }
 
                 $slug = trim((string) ($props['slug'] ?? '')) ?: Str::slug($name);
-                $address = $props['address'] ?? null;
+                $seededSlugs[$slug] = true;
+                $validatedItems[] = [
+                    'slug' => $slug,
+                    'name' => $name,
+                    'lat' => $lat,
+                    'lon' => $lon,
+                    'props' => $props,
+                ];
+            }
 
-                $existingMatch = $this->findExistingSpot($slug, $name, $address, $lat, $lon);
-                if ($existingMatch && $existingMatch->slug !== $slug) {
-                    $skippedGeoDupes++;
-                    continue;
+            $activeSlugs = array_keys($seededSlugs);
+
+            if (! empty($activeSlugs)) {
+                \Illuminate\Support\Facades\DB::transaction(function () use ($activeSlugs): void {
+                    $obsoleteIds = TouristSpot::query()
+                        ->whereNotIn('slug', $activeSlugs)
+                        ->pluck('id');
+
+                    if ($obsoleteIds->isEmpty()) {
+                        return;
+                    }
+
+                    if (\Illuminate\Support\Facades\Schema::hasTable('saved_activities')
+                        && \Illuminate\Support\Facades\Schema::hasColumn('saved_activities', 'tourist_spot_id')) {
+                        \Illuminate\Support\Facades\DB::table('saved_activities')
+                            ->whereIn('tourist_spot_id', $obsoleteIds)
+                            ->update(['tourist_spot_id' => null]);
+                    }
+
+                    if (\Illuminate\Support\Facades\Schema::hasTable('posts')
+                        && \Illuminate\Support\Facades\Schema::hasColumn('posts', 'tourist_spot_id')) {
+                        \Illuminate\Support\Facades\DB::table('posts')
+                            ->whereIn('tourist_spot_id', $obsoleteIds)
+                            ->update(['tourist_spot_id' => null]);
+                    }
+
+                    TouristSpot::query()->whereIn('id', $obsoleteIds)->delete();
+                });
+
+                foreach ($validatedItems as $item) {
+                    $props = $item['props'];
+                    $slug = $item['slug'];
+                    $name = $item['name'];
+                    $lat = $item['lat'];
+                    $lon = $item['lon'];
+                    $address = $props['address'] ?? null;
+
+                    $existingMatch = $this->findExistingSpot($slug, $name, $address, $lat, $lon);
+                    if ($existingMatch && $existingMatch->slug !== $slug) {
+                        $skippedGeoDupes++;
+                        continue;
+                    }
+
+                    $spot = TouristSpot::updateOrCreate(
+                        ['slug' => $slug],
+                        [
+                            'name' => $name,
+                            'category' => $props['category'],
+                            'description' => $props['description'] ?? null,
+                            'detailed_description' => $props['detailed_description'] ?? 'kosong',
+                            'address' => $address,
+                            'rating' => $props['rating'] ?? 0,
+                            'operational_hours' => $props['operational_hours'] ?? null,
+                            'ticket_price' => $props['ticket_price'] ?? null,
+                            'image' => $props['image'] ?? null,
+                            'gallery' => $props['gallery'] ?? [],
+                            'latitude' => $lat,
+                            'longitude' => $lon,
+                            'is_popular' => $props['is_popular'] ?? false,
+                        ]
+                    );
+
+                    $this->updateGeometry($spot->id, $lon, $lat);
+                    $seededGeo++;
                 }
 
-                $spot = TouristSpot::updateOrCreate(
-                    ['slug' => $slug],
-                    [
-                        'name' => $name,
-                        'category' => $props['category'],
-                        'description' => $props['description'] ?? null,
-                        'detailed_description' => $props['detailed_description'] ?? 'kosong',
-                        'address' => $address,
-                        'rating' => $props['rating'] ?? 0,
-                        'operational_hours' => $props['operational_hours'] ?? null,
-                        'ticket_price' => $props['ticket_price'] ?? null,
-                        'image' => $props['image'] ?? null,
-                        'gallery' => $props['gallery'] ?? [],
-                        'latitude' => $lat,
-                        'longitude' => $lon,
-                        'is_popular' => $props['is_popular'] ?? false,
-                    ]
-                );
-
-                $this->updateGeometry($spot->id, $lon, $lat);
-                $seededGeo++;
+                $seededFromGeoJson = $seededGeo > 0;
             }
 
             $this->command?->info("{$seededGeo} tourist spots inside Kota Bogor seeded from GeoJSON ({$skippedGeoDupes} duplicates skipped).");
         }
 
-        // 2. Seed Data Tambahan dari file CSV (tourist_spots_additional.csv)
+        // 2. Fallback Data Tambahan dari file CSV hanya jika GeoJSON tidak tersedia
         $csvPath = database_path('data/tourist_spots_additional.csv');
 
-        if (File::exists($csvPath)) {
+        if (! $seededFromGeoJson && File::exists($csvPath)) {
             $handle = fopen($csvPath, 'r');
             // Lewati baris header
             fgetcsv($handle, 0, ',', '"', '\\');

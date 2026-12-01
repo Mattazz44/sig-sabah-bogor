@@ -3,18 +3,18 @@
         "id": 1,
         "slug": "taman-peranginan",
         "name": "Taman Peranginan",
-        "category": "Alam & Curug",
+        "category": "Taman Kota",
         "description": "Taman kota di Kota Bogor untuk bersantai dan berkumpul.",
-        "detailedDescription": "Taman Peranginan merupakan taman kota peninggalan era kolonial yang terletak di ketinggian tebing Jalan Jenderal Sudirman. Dari taman ini, pengunjung dapat menikmati pemandangan aliran Sungai Ciliwung dan pemukiman Sempur yang asri di bawah rindangnya pepohonan berusia puluhan tahun.\n\nTempat ini sangat cocok untuk bersantai sore hari, berolahraga ringan, menikmati semilir angin sejuk Kota Hujan, atau sekadar melepas penat di tengah hiruk-pikuk pusat kota Bogor.",
+        "detailedDescription": "Taman Peranginan merupakan taman kota peninggalan era kolonial yang terletak di ketinggian tebing Jalan Jenderal Sudirman. Dari taman ini, pengunjung dapat menikmati pemandangan aliran Sungai Ciliwung dan pemukiman Sempur yang asri di bawah rindangnya pepohonan berusia puluhan tahun.\r\n\r\nTempat ini sangat cocok untuk bersantai sore hari, berolahraga ringan, menikmati semilir angin sejuk Kota Hujan, atau sekadar melepas penat di tengah hiruk-pikuk pusat kota Bogor.",
         "address": "Jl. Jend. Sudirman No.31, Sempur, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16129",
         "rating": 4.6,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/taman-peranginan.jpg",
+        "image": "/images/spots/1795727660_6b08a12c867e9_taman-peranginan-jalan-sudirman-bogor.jpg",
         "gallery": [
-            "/images/spots/taman-peranginan.jpg",
-            "/images/spots/1795727599_6b08a0ef60cd1_taman-peranginan-2.jpg",
-            "/images/spots/1795727599_6b08a0ef62606_taman-peranginan-3.jpg"
+            "/images/spots/1795727660_6b08a12c867e9_taman-peranginan-jalan-sudirman-bogor.jpg",
+            "/images/spots/1795727660_6b08a12c86e3b_taman-peranginan-2.jpg",
+            "/images/spots/1795727660_6b08a12c87383_taman-peranginan-3.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -28,14 +28,14 @@
         "name": "Lawang Surya Kencana",
         "category": "Kuliner",
         "description": "Gerbang megah bernuansa Tionghoa penanda kawasan pecinan legendaris Bogor yang menjadi surga aneka kuliner otentik Nusantara.",
-        "detailedDescription": "Lawang Surya Kencana adalah gerbang megah berarsitektur khas Tionghoa yang berdiri kokoh sebagai gerbang masuk kawasan pecinan legendaris di Kota Bogor. Kawasan ini terkenal sebagai sentra wisata kuliner legendaris yang menawarkan perpaduan cita rasa Sunda dan Tionghoa sejak puluhan tahun lalu.\n\nDi sepanjang jalan ini, Anda dapat menjumpai aneka kuliner otentik mulai dari Soto Kuning Pak Salam, Asinan Gedung Dalam, Lumpia Basah, hingga Combro hangat yang menggugah selera.",
+        "detailedDescription": "Lawang Surya Kencana adalah gerbang megah berarsitektur khas Tionghoa yang berdiri kokoh sebagai gerbang masuk kawasan pecinan legendaris di Kota Bogor. Kawasan ini terkenal sebagai sentra wisata kuliner legendaris yang menawarkan perpaduan cita rasa Sunda dan Tionghoa sejak puluhan tahun lalu.\r\n\r\nDi sepanjang jalan ini, Anda dapat menjumpai aneka kuliner otentik mulai dari Soto Kuning Pak Salam, Asinan Gedung Dalam, Lumpia Basah, hingga Combro hangat yang menggugah selera.",
         "address": "Jl. Suryakencana No.1, Babakan Pasar, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16126",
         "rating": 4.6,
-        "operationalHours": "07:00 - 22:00 WIB",
+        "operationalHours": "07:00 - 22:00",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/lawang-surya-kencana.jpg",
+        "image": "/images/spots/1795727951_6b08a24f8d437_jelajah-lawang-surya-kencana-hunting-spot-foto-dan-kuliner-bogor-uao.webp",
         "gallery": [
-            "/images/spots/lawang-surya-kencana.jpg",
+            "/images/spots/1795727951_6b08a24f8d437_jelajah-lawang-surya-kencana-hunting-spot-foto-dan-kuliner-bogor-uao.webp",
             "/images/spots/1795727951_6b08a24f8df4f_22427034-135361897018251-2737025994513711104-n.webp",
             "/images/spots/1795727951_6b08a24f8ed41_e31kjnfpldutzlk.jpg"
         ],
@@ -48,24 +48,24 @@
     {
         "id": 4,
         "slug": "museum-peta",
-        "name": "Museum & Monumen PETA",
+        "name": "Museum PETA",
         "category": "Edukasi & Budaya",
         "description": "Museum sejarah perjuangan Pembela Tanah Air (PETA) dengan patung Jenderal Sudirman dan koleksi persenjataan di gedung kolonial bersejarah.",
-        "detailedDescription": "Museum PETA (Pembela Tanah Air) didirikan untuk mengenang jasa para pahlawan pejuang kemerdekaan Indonesia yang tergabung dalam tentara sukarela PETA. Bertempat di gedung bersejarah peninggalan militer Belanda tahun 1745.\n\nDi museum ini pengunjung dapat menyaksikan diorama peristiwa bersejarah, koleksi senjata asli era perang kemerdekaan, meriam, seragam tempur, serta monumen patung Jenderal Sudirman yang gagah berdiri di halaman depan.",
+        "detailedDescription": "Museum PETA (Pembela Tanah Air) didirikan untuk mengenang jasa para pahlawan pejuang kemerdekaan Indonesia yang tergabung dalam tentara sukarela PETA. Bertempat di gedung bersejarah peninggalan militer Belanda tahun 1745.\r\n\r\nDi museum ini pengunjung dapat menyaksikan diorama peristiwa bersejarah, koleksi senjata asli era perang kemerdekaan, meriam, seragam tempur, serta monumen patung Jenderal Sudirman yang gagah berdiri di halaman depan.",
         "address": "Jl. Jend. Sudirman No.35, Pabaton, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16121",
         "rating": 4.6,
-        "operationalHours": "08:00 - 16:00 WIB",
-        "ticketPrice": "Rp10.000/pax",
-        "image": "/images/spots/museum-peta.jpg",
+        "operationalHours": "08:00 - 16:00",
+        "ticketPrice": "Rp5.000-Rp10.000/pax",
+        "image": "/images/spots/1795755869_6b090f5dac625_jabatan-dalam-tentara-peta.jpg",
         "gallery": [
-            "/images/spots/museum-peta.jpg",
             "/images/spots/1795755869_6b090f5dac625_jabatan-dalam-tentara-peta.jpg",
-            "/images/spots/1795755869_6b090f5dacd8c_berbagai-perlengkapan-perang-yang-dipajang-di-museum-peta-peninggalan-penjajah-belanda-dan-jepang.jpg"
+            "/images/spots/1795755869_6b090f5dacd8c_berbagai-perlengkapan-perang-yang-dipajang-di-museum-peta-peninggalan-penjajah-belanda-dan-jepang.jpg",
+            "/images/spots/1795755869_6b090f5dad282_images-6.jpg"
         ],
-        "isPopular": false,
+        "isPopular": true,
         "coordinates": {
-            "lat": -6.5851731,
-            "lng": 106.796318
+            "lat": -6.5855,
+            "lng": 106.7947
         }
     },
     {
@@ -74,16 +74,18 @@
         "name": "Kebun Raya Bogor",
         "category": "Alam & Curug",
         "description": "Kebun botani seluas sekitar 87 hektare di pusat Kota Bogor dengan belasan ribu koleksi pohon dan tumbuhan; salah satu kebun raya tertua di Asia.",
-        "detailedDescription": "Kebun Raya Bogor adalah kebun botani tertua di Asia Tenggara yang berdiri sejak 18 Mei 1817 oleh Prof. Caspar Georg Karl Reinwardt. Berdampingan langsung dengan kompleks Istana Kepresidenan Bogor, kebun seluas 87 hektar ini menampung ribuan spesies tanaman tropis langka dari seluruh penjuru dunia.\n\nPengunjung dapat menjelajahi Danau Gunting yang dipenuhi teratai raksasa Victoria amazonica, Jembatan Merah legendaris, Griya Anggrek, serta Makam Belanda kuno di tengah keteduhan pepohonan purba raksasa.",
+        "detailedDescription": "Kebun Raya Bogor adalah kebun raya yang terletak di Bogor, Indonesia , 60 km selatan pusat Jakarta . Saat ini dikelola oleh Badan Riset dan Inovasi Nasional . Kebun ini terletak di pusat kota dan berbatasan dengan kompleks Istana Bogor . Luasnya mencapai 87 hektar ( 210 acre) dan berisi 13.983 jenis pohon dan tanaman yang berasal dari berbagai daerah. Posisi geografis Bogor menyebabkan hujan hampir setiap hari, bahkan di musim kemarau. Hal ini menjadikan kebun ini lokasi yang menguntungkan untuk budidaya tanaman tropis. \r\n\r\nDidirikan pada tahun 1817 atas perintah pemerintah Hindia Belanda , kebun ini berkembang pesat di bawah kepemimpinan banyak ahli botani terkenal termasuk Johannes Elias Teijsmann , Rudolph Herman Christiaan Carel Scheffer , dan Melchior Treub . Sejak didirikan, Kebun Raya Bogor telah berfungsi sebagai pusat penelitian utama untuk pertanian dan hortikultura. Ini adalah kebun raya tertua di Asia Tenggara .",
         "address": "Jl. Otto Iskandardinata No.13, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122",
-        "rating": 4.8,
-        "operationalHours": "08.00 (Sab/Min/libur 07.00) - 16.00 WIB",
-        "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/kebun-raya-bogor.jpg",
+        "rating": 4.7,
+        "operationalHours": "08:00 - 17:00",
+        "ticketPrice": "Rp15.500(weekday)&Rp25.500(weekend)/Pax",
+        "image": "/images/spots/1795756170_6b09108a9e465_bogorsah.jpg",
         "gallery": [
-            "/images/spots/kebun-raya-bogor.jpg",
-            "/images/spots/wm-kebun-raya-bogor-e74267d326.jpg",
-            "/images/spots/wm-kebun-raya-bogor-3057f9b9e6.jpg"
+            "/images/spots/1795756170_6b09108a9e465_bogorsah.jpg",
+            "/images/spots/1795756170_6b09108a9eac4_images-7.jpg",
+            "/images/spots/1795756170_6b09108a9f7d5_4583-0.jpg",
+            "/images/spots/1795756170_6b09108aadce5_kebun-raya-bogor-shutterstock-776483545.webp",
+            "/images/spots/1795756170_6b09108aae9fe_rusa-110915170534-290.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -97,15 +99,15 @@
         "name": "Kuliner Jalan Suryakencana",
         "category": "Kuliner",
         "description": "Kawasan pecinan legendaris Bogor yang dipenuhi jajanan khas seperti soto kuning, laksa Bogor, dan asinan, berderet di antara ruko-ruko tua.",
-        "detailedDescription": "Jalan Suryakencana adalah denyut nadi kuliner tradisional Kota Bogor. Sepanjang koridor trotoar yang lebar dan ramah pejalan kaki, berjejer puluhan gerobak dan kedai kuliner legendaris turun-temurun sejak era 1950-an.\n\nSensasi kulineran di sini menjadi favorit para pelancong karena Anda dapat mencicipi toge goreng khas Bogor, bir kotjok rempah segar, ngo hiang, martabak manis legendaris, hingga es pala yang menyegarkan dahaga.",
+        "detailedDescription": "Jalan Suryakencana adalah denyut nadi kuliner tradisional Kota Bogor. Sepanjang koridor trotoar yang lebar dan ramah pejalan kaki, berjejer puluhan gerobak dan kedai kuliner legendaris turun-temurun sejak era 1950-an.\r\n\r\nSensasi kulineran di sini menjadi favorit para pelancong karena Anda dapat mencicipi toge goreng khas Bogor, bir kotjok rempah segar, ngo hiang, martabak manis legendaris, hingga es pala yang menyegarkan dahaga.",
         "address": "Jl. Suryakencana, Babakan Pasar, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16126",
-        "rating": 4.6,
-        "operationalHours": "08:00 - 21:00 WIB",
+        "rating": 4.5,
+        "operationalHours": "08:00 - 21:00",
         "ticketPrice": "Gratis (F&B)",
-        "image": "/images/spots/jalan-suryakencana.jpg",
+        "image": "/images/spots/1795755636_6b090e74bb7c0_asinan-jagung-bakar-pak-sabur-indonesia-a-z-1024x768.jpg",
         "gallery": [
-            "/images/spots/jalan-suryakencana.jpg",
             "/images/spots/1795755636_6b090e74bb7c0_asinan-jagung-bakar-pak-sabur-indonesia-a-z-1024x768.jpg",
+            "/images/spots/1795755636_6b090e74bc09c_3170594046.webp",
             "/images/spots/1795755636_6b090e74bcab5_ngohiong-bogor.webp"
         ],
         "isPopular": false,
@@ -120,16 +122,17 @@
         "name": "Museum Zoologi Bogor",
         "category": "Edukasi & Budaya",
         "description": "Salah satu museum fauna terbesar di Asia Tenggara, terkenal dengan kerangka paus biru di serambi utama.",
-        "detailedDescription": "Museum Zoologi Bogor didirikan pada tahun 1894 oleh Dr. J.C. Koningsberger sebagai sarana riset fauna tropis Indonesia. Terletak di area dekat Kebun Raya Bogor, museum ini menyimpan koleksi spesimen satwa liar terbesar dan terlengkap di Asia Tenggara.\n\nDaya tarik utamanya adalah kerangka utuh Paus Biru raksasa sepanjang 27 meter seberat 119 ton yang terdampar di Pameungpeuk Garut pada tahun 1916, serta awetan Harimau Jawa, Badak Jawa bercula satu, dan ribuan serangga eksotis.",
+        "detailedDescription": "Museum Zoologi Bogor didirikan pada tahun 1894 oleh Dr. J.C. Koningsberger sebagai sarana riset fauna tropis Indonesia. Terletak di area dekat Kebun Raya Bogor, museum ini menyimpan koleksi spesimen satwa liar terbesar dan terlengkap di Asia Tenggara.\r\n\r\nDaya tarik utamanya adalah kerangka utuh Paus Biru raksasa sepanjang 27 meter seberat 119 ton yang terdampar di Pameungpeuk Garut pada tahun 1916, serta awetan Harimau Jawa, Badak Jawa bercula satu, dan ribuan serangga eksotis.",
         "address": "Jl. Ir. H. Juanda No.9, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122",
         "rating": 4.7,
-        "operationalHours": "08.00 - 16.00 WIB",
+        "operationalHours": "08:00 - 16:00",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/1795756506_6b0911dabd7cc_63f1bddc8b1e0.jpg",
+        "image": "/images/spots/1795756506_6b0911dabc37f_museum-zoologi-bogor.jpg",
         "gallery": [
+            "/images/spots/1795756506_6b0911dabc37f_museum-zoologi-bogor.jpg",
+            "/images/spots/1795756506_6b0911dabc94d_dyxzaorvig4cuqne6sq1.jpg",
             "/images/spots/1795756506_6b0911dabd7cc_63f1bddc8b1e0.jpg",
-            "/images/spots/1795756506_6b0911dabddcb_63f1e8fc19828.jpg",
-            "/images/spots/1795756506_6b0911dabc37f_museum-zoologi-bogor.jpg"
+            "/images/spots/1795756506_6b0911dabddcb_63f1e8fc19828.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -140,19 +143,19 @@
     {
         "id": 11,
         "slug": "prasasti-batutulis",
-        "name": "Prasasti Batu Tulis",
+        "name": "Prasasti Batutulis",
         "category": "Edukasi & Budaya",
         "description": "Situs cagar budaya peninggalan Kerajaan Pajajaran berupa batu bertuliskan aksara Sunda Kuno yang dibuat pada tahun 1533.",
-        "detailedDescription": "Prasasti Batutulis adalah prasasti bertarikh 1533 Masehi peninggalan Kerajaan Sunda Pajajaran yang dibuat oleh Prabu Surawisesa untuk mengenang kejayaan ayahandanya, Sri Baduga Maharaja (Prabu Siliwangi).\n\nPrasasti ini terpahat dalam aksara dan bahasa Sunda Kuno pada batu andesit alami berwarna abu-abu kehitaman. Di dalam cungkup situs ini juga terdapat batu tapak kaki Prabu Surawisesa, batu tempat bersemayam pusaka, dan makam kuno pembesar Pajajaran.",
+        "detailedDescription": "Prasasti Batutulis adalah prasasti bertarikh 1533 Masehi peninggalan Kerajaan Sunda Pajajaran yang dibuat oleh Prabu Surawisesa untuk mengenang kejayaan ayahandanya, Sri Baduga Maharaja (Prabu Siliwangi).\r\n\r\nPrasasti ini terpahat dalam aksara dan bahasa Sunda Kuno pada batu andesit alami berwarna abu-abu kehitaman. Di dalam cungkup situs ini juga terdapat batu tapak kaki Prabu Surawisesa, batu tempat bersemayam pusaka, dan makam kuno pembesar Pajajaran.",
         "address": "Jl. Batutulis No.54, Batutulis, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16133",
-        "rating": 4.4,
-        "operationalHours": "08:00 - 16:00 WIB",
+        "rating": 4.3,
+        "operationalHours": "08:00 - 16:00",
         "ticketPrice": "Rp5.000/pax",
-        "image": "/images/spots/1795756673_6b09128161b50_69284ca1cc23a-pemugaran-prasasti-batu-tulis-langkah-awal-menuju-museum-pajajaran-bogor.webp",
+        "image": "/images/spots/1795756673_6b091281603a5_img-20251231-wa0121.jpg",
         "gallery": [
-            "/images/spots/1795756673_6b09128161b50_69284ca1cc23a-pemugaran-prasasti-batu-tulis-langkah-awal-menuju-museum-pajajaran-bogor.webp",
-            "/images/spots/wm-prasasti-batutulis-0adcdfc3c0.jpg",
-            "/images/spots/wm-prasasti-batutulis-43ba605f90.jpg"
+            "/images/spots/1795756673_6b091281603a5_img-20251231-wa0121.jpg",
+            "/images/spots/1795756673_6b09128161250_batutulis.jpg",
+            "/images/spots/1795756673_6b09128161b50_69284ca1cc23a-pemugaran-prasasti-batu-tulis-langkah-awal-menuju-museum-pajajaran-bogor.webp"
         ],
         "isPopular": false,
         "coordinates": {
@@ -163,19 +166,19 @@
     {
         "id": 12,
         "slug": "tugu-kujang",
-        "name": "Tugu Kujang Bogor",
+        "name": "Tugu Kujang - Bogor Kota",
         "category": "Edukasi & Budaya",
         "description": "Monumen senjata khas Sunda yang berdiri megah di pusat persimpangan Kota Bogor, menjadi simbol kebanggaan dan identitas sejarah tanah Pajajaran.",
-        "detailedDescription": "Tugu Kujang dibangun pada 4 Mei 1982 pada masa pemerintahan Walikota Achmad Sobana untuk melestarikan memori pusaka senjata tradisional suku Sunda, yaitu Kujang. Monumen setinggi 25 meter ini terletak strategis di pertemuan Jalan Pajajaran, Baranangsiang, dan Otista.\n\nDi puncaknya bertengger ornamen Kujang seberat 800 kilogram dari perunggu tebal yang dilapisi warna emas. Kawasan pedestrian di sekitar Tugu Kujang kini dilengkapi Lawang Salapan yang megah berlatar belakang Gunung Salak.",
+        "detailedDescription": "Tugu Kujang dibangun pada 4 Mei 1982 pada masa pemerintahan Walikota Achmad Sobana untuk melestarikan memori pusaka senjata tradisional suku Sunda, yaitu Kujang. Monumen setinggi 25 meter ini terletak strategis di pertemuan Jalan Pajajaran, Baranangsiang, dan Otista.\r\n\r\nDi puncaknya bertengger ornamen Kujang seberat 800 kilogram dari perunggu tebal yang dilapisi warna emas. Kawasan pedestrian di sekitar Tugu Kujang kini dilengkapi Lawang Salapan yang megah berlatar belakang Gunung Salak.",
         "address": "Jl. Raya Pajajaran, Tegallega, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16129",
-        "rating": 4.5,
+        "rating": 4.4,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/tugu-kujang.jpg",
+        "image": "/images/spots/1795728611_6b08a4e321a4c_tugu-kujang.jpg",
         "gallery": [
-            "/images/spots/tugu-kujang.jpg",
-            "/images/spots/wm-tugu-kujang-f8a00bf21d.jpg",
-            "/images/spots/1795728611_6b08a4e3220f6_654218283405822765.jpg"
+            "/images/spots/1795728611_6b08a4e321a4c_tugu-kujang.jpg",
+            "/images/spots/1795728611_6b08a4e3220f6_654218283405822765.jpg",
+            "/images/spots/1795728611_6b08a4e3225c5_972707219513872532.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -189,16 +192,16 @@
         "name": "Situ Gede",
         "category": "Alam & Curug",
         "description": "Danau alami di Kecamatan Bogor Barat yang dikelilingi pepohonan, dengan pulau kecil di tengahnya dan area bersantai serta bersepeda air.",
-        "detailedDescription": "Situ Gede (bahasa Sunda: ᮞᮤᮒᮥ ᮍᮨᮓᮦ, translit. Situ Gedé) adalah nama sebuah danau (Sd. , situ atau setu berarti telaga, gede berarti besar) yang terletak di Kelurahan Situgede, Bogor Barat, Kota Bogor.\n\nSitu Gede berlokasi di Jl. Cilubang Malang No.37, Kecamatan Bogor Barat, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 06:00 - 21:00 WIB sebagai bagian dari rute jelajah alam & curug di Kota Bogor.",
+        "detailedDescription": "Situ Gede (bahasa Sunda: ᮞᮤᮒᮥ ᮍᮨᮓᮦ, translit. Situ Gedé) adalah nama sebuah danau (Sd. , situ atau setu berarti telaga, gede berarti besar) yang terletak di Kelurahan Situgede, Bogor Barat, Kota Bogor.\r\n\r\nDanau Situ Gede Bogor menawarkan suasana yang damai, sejuk dan indah untuk relaksasi serta rekreasi. Lokasi wisata alam ini dikelilingi oleh tumbuh-tumbuhan yang subur dan merupakan rumah bagi satwa liar termasuk ikan, burung, dan reptil.\r\n\r\nPengunjung dapat menikmati kegiatan seperti berperahu, memancing, dan piknik di tepi danau. Ada juga beberapa kedai makanan kecil dan restoran yang terletak di sekitar Danau Situ Gede. Kamu dan keluarga dapat menikmati makanan atau bersantai sambil menyeruput minuman di tepi danau yang indah.",
         "address": "Jl. Cilubang Malang No.37, Situ Gede, Kecamatan Bogor Barat, Kota Bogor, Jawa Barat 16115",
-        "rating": 4.5,
-        "operationalHours": "07.00 - 17.00 WIB",
-        "ticketPrice": "Gratis / Tiket kawasan",
+        "rating": 4.4,
+        "operationalHours": "07:00 - 17:00",
+        "ticketPrice": "Rp5.000-Rp10.000/pax",
         "image": "/images/spots/1795756929_6b091381ede01_330fe64c7eed89c867ba433db4516ca5.jpg",
         "gallery": [
             "/images/spots/1795756929_6b091381ede01_330fe64c7eed89c867ba433db4516ca5.jpg",
             "/images/spots/1795756929_6b091381ee40c_situ-gede-5.jpg",
-            "/images/spots/situ-gede-2.jpg"
+            "/images/spots/1795756930_6b09138208751_situ-patengan-situ-patenggang-jpg-fb9d799151.webp"
         ],
         "isPopular": false,
         "coordinates": {
@@ -209,7 +212,7 @@
     {
         "id": 15,
         "slug": "hutan-kota-cifor",
-        "name": "Hutan Kota CIFOR",
+        "name": "Hutan Kota Cifor",
         "category": "Alam & Curug",
         "description": "Area hutan kota di kawasan kampus CIFOR (Bogor Barat) yang hijau dan teduh, cocok untuk jalan santai dan mengamati burung.",
         "detailedDescription": "Situ Gede (bahasa Sunda: ᮞᮤᮒᮥ ᮍᮨᮓᮦ, translit. Situ Gedé) adalah nama sebuah danau (Sd. , situ atau setu berarti telaga, gede berarti besar) yang terletak di Kelurahan Situgede, Bogor Barat, Kota Bogor.\n\nHutan Kota Cifor berlokasi di Jl. Raya CIFOR No.5, Kecamatan Bogor Barat, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 06:00 - 21:00 WIB sebagai bagian dari rute jelajah alam & curug di Kota Bogor.",
@@ -220,8 +223,8 @@
         "image": "/images/spots/hutan-kota-cifor-1.jpg",
         "gallery": [
             "/images/spots/hutan-kota-cifor-1.jpg",
-            "/images/spots/hutan-kota-cifor-3.jpg",
-            "/images/spots/hutan-kota-cifor-2.jpg"
+            "/images/spots/hutan-kota-cifor-2.jpg",
+            "/images/spots/hutan-kota-cifor-3.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -235,16 +238,17 @@
         "name": "Danau Bogor Raya",
         "category": "Alam & Curug",
         "description": "Danau buatan di kawasan Bogor Raya Residence dengan jogging track dan area taman untuk olahraga dan bersantai.",
-        "detailedDescription": "Danau Bogor Raya merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Danau Bogor Raya, Kecamatan Bogor Timur, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Danau Bogor Raya, Katulampa, Kecamatan Bogor Timur, Kota Bogor, Jawa Barat 16144, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 06:00 - 21:00 WIB.",
+        "detailedDescription": "Danau Bogor Raya merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Danau Bogor Raya, Kecamatan Bogor Timur, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Danau Bogor Raya, Katulampa, Kecamatan Bogor Timur, Kota Bogor, Jawa Barat 16144, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 06:00 - 21:00 WIB.",
         "address": "Jl. Danau Bogor Raya, Katulampa, Kecamatan Bogor Timur, Kota Bogor, Jawa Barat 16144",
-        "rating": 4.6,
+        "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/danau-bogor-raya-1.jpg",
+        "image": "/images/spots/1795757224_6b0914a872d69_images-9.jpg",
         "gallery": [
-            "/images/spots/danau-bogor-raya-1.jpg",
-            "/images/spots/danau-bogor-raya-2.jpg",
-            "/images/spots/danau-bogor-raya-3.jpg"
+            "/images/spots/1795757224_6b0914a872d69_images-9.jpg",
+            "/images/spots/1795757224_6b0914a87334f_kolam-renang-dari-atas.jpg",
+            "/images/spots/1795757224_6b0914a881f31_suasana-malam-hari.jpg",
+            "/images/spots/1795757224_6b0914a8824e1_images-8.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -253,46 +257,23 @@
         }
     },
     {
-        "id": 17,
-        "slug": "leuweung-kota",
-        "name": "Leuweung Kota",
-        "category": "Alam & Curug",
-        "description": "Leuweung Kota merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Bogor Nirwana Boulevard, Kecamatan Bogor Selatan, Kota Bogor dengan pepohonan teduh serta udara sejuk.",
-        "detailedDescription": "Leuweung Kota merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Bogor Nirwana Boulevard, Kecamatan Bogor Selatan, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Bogor Nirwana Boulevard, Ranggamekar, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16136, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 06:00 - 21:00 WIB.",
-        "address": "Jl. Bogor Nirwana Boulevard, Ranggamekar, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16136",
-        "rating": 4.4,
-        "operationalHours": "06:00 - 21:00 WIB",
-        "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/leuweung-kota-hq-2.jpg",
-        "gallery": [
-            "/images/spots/leuweung-kota-hq-2.jpg",
-            "/images/spots/leuweung-kota-hq-3.jpg",
-            "/images/spots/leuweung-kota-hq-1.jpg"
-        ],
-        "isPopular": false,
-        "coordinates": {
-            "lat": -6.619319,
-            "lng": 106.7984223
-        }
-    },
-    {
         "id": 18,
         "slug": "taman-meksiko",
         "name": "Taman Meksiko",
-        "category": "Alam & Curug",
+        "category": "Taman Kota",
         "description": "Taman bertema Meksiko di dalam kawasan Kebun Raya Bogor dengan koleksi tanaman khas Amerika Tengah.",
-        "detailedDescription": "Taman Meksiko merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Otto Iskandardinata No.13, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Otto Iskandardinata No.13, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 08:00 - 17:00.",
+        "detailedDescription": "Taman Meksiko merupakan taman koleksi tanaman kaktus yang terdapat di Kebun Raya Bogor. Taman ini berisikan kumpulan spesies tumbuhan iklim kering yang jumlahnya lebih dari 100 spesies, seperti: agave, yucca, kaktus dan tumbuhan sukulen lain. Dimana sebagian besar koleksi taman ini didatangkan dri Amerika Tengah dan Amerika Selatan. Taman ini terlihat indah dengan berbagai macam jenis tanaman kaktus yang memang banyak digunakan sebagai tanaman hias. Hal ini dikarenakan tanaman kaktus memiliki bentuk yang indah akibat dari penyesuaian diri mereka terhadap lingkungan aslinya.",
         "address": "Jl. Otto Iskandardinata No.13, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122",
-        "rating": 4.7,
-        "operationalHours": "08.00 (Sab/Min/libur 07.00) - 16.00 WIB",
-        "ticketPrice": "Gratis",
+        "rating": 4.6,
+        "operationalHours": "08:00 - 16:00",
+        "ticketPrice": "15.000(weekday)-25.500(weekend)",
         "image": "/images/spots/1795755342_6b090d4ecb461_lokasi-wisata-di-kebun-raya-bogor-taman-meksiko-3330995487.webp",
         "gallery": [
             "/images/spots/1795755342_6b090d4ecb461_lokasi-wisata-di-kebun-raya-bogor-taman-meksiko-3330995487.webp",
             "/images/spots/1795755342_6b090d4ecbc5c_080724-tamanmeksiko1.jpg",
             "/images/spots/1795755342_6b090d4ecc766_images-5.jpg"
         ],
-        "isPopular": false,
+        "isPopular": true,
         "coordinates": {
             "lat": -6.6022434,
             "lng": 106.8003444
@@ -302,18 +283,19 @@
         "id": 19,
         "slug": "taman-akuatik-kebun-raya-bogor",
         "name": "Taman Akuatik Kebun Raya Bogor",
-        "category": "Alam & Curug",
+        "category": "Taman Kota",
         "description": "Taman air di dalam Kebun Raya Bogor yang menampilkan koleksi tanaman air dan kolam teratai.",
-        "detailedDescription": "Taman Akuatik Kebun Raya Bogor merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Ir. H. Juanda No.13, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Ir. H. Juanda No.13, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 06:00 - 21:00 WIB.",
+        "detailedDescription": "Taman Akuatik Kebun Raya Bogor merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Ir. H. Juanda No.13, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Ir. H. Juanda No.13, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 06:00 - 21:00 WIB.",
         "address": "Jl. Ir. H. Juanda No.13, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122",
-        "rating": 4.7,
-        "operationalHours": "08.00 (Sab/Min/libur 07.00) - 16.00 WIB",
+        "rating": 4.5,
+        "operationalHours": "08:00 - 17:00",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/taman-akuatik-kebun-raya-bogor-hq-2.jpg",
+        "image": "/images/spots/1795853697_6b0a8d81aeb40_unnamed-4.jpg",
         "gallery": [
-            "/images/spots/taman-akuatik-kebun-raya-bogor-hq-2.jpg",
-            "/images/spots/taman-akuatik-kebun-raya-bogor-hq-1.jpg",
-            "/images/spots/taman-akuatik-kebun-raya-bogor-1.jpg"
+            "/images/spots/1795853697_6b0a8d81aeb40_unnamed-4.jpg",
+            "/images/spots/1795853697_6b0a8d81af1e8_unnamed-2.jpg",
+            "/images/spots/1795853697_6b0a8d81af94f_unnamed-3.jpg",
+            "/images/spots/1795853697_6b0a8d81b01fb_unnamed-1.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -325,18 +307,18 @@
         "id": 20,
         "slug": "taman-teijsmann",
         "name": "Taman Teijsmann",
-        "category": "Alam & Curug",
+        "category": "Taman Kota",
         "description": "Taman di dalam Kebun Raya Bogor yang namanya diambil dari Johannes Teijsmann, kurator awal kebun raya; menyimpan koleksi tanaman tropis.",
-        "detailedDescription": "Tugu Teijsmann (atau ada pula yang menyebut \"Teysmann\") adalah sebuah monumen yang terletak di komplek Kebun Raya Bogor. Lokasi persisnya adalah di Taman Teijsmann sisi barat daya Kebun Raya Bogor yang diapit pepohohan besar dan berdekatan dengan Jalan Ir. H.\n\nTaman Teijsmann berlokasi di Jl. Ir. H. Juanda No.13, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 08:00 (Senin-Jumat); 07:00 (Sabtu-Minggu) - 16:00 sebagai bagian dari rute jelajah alam & curug di Kota Bogor.",
+        "detailedDescription": "Tugu Teijsmann (atau ada pula yang menyebut \"Teysmann\") adalah sebuah monumen yang terletak di komplek Kebun Raya Bogor. Lokasi persisnya adalah di Taman Teijsmann sisi barat daya Kebun Raya Bogor yang diapit pepohohan besar dan berdekatan dengan Jalan Ir. H.\r\n\r\nTaman Teijsmann berlokasi di Jl. Ir. H. Juanda No.13, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 08:00 (Senin-Jumat); 07:00 (Sabtu-Minggu) - 16:00 sebagai bagian dari rute jelajah alam & curug di Kota Bogor.",
         "address": "Jl. Ir. H. Juanda No.13, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122",
-        "rating": 4.7,
-        "operationalHours": "08.00 (Sab/Min/libur 07.00) - 16.00 WIB",
+        "rating": 4.5,
+        "operationalHours": "08:00 - 17:00",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/wm-taman-teijsmann-b2ab59a3fb.jpg",
+        "image": "/images/spots/1795853965_6b0a8e8d9cb7c_p1tnrjbn841pbnd.jpg",
         "gallery": [
-            "/images/spots/wm-taman-teijsmann-b2ab59a3fb.jpg",
-            "/images/spots/wm-taman-teijsmann-86b6965704.jpg",
-            "/images/spots/wm-taman-teijsmann-2870b1d246.jpg"
+            "/images/spots/1795853965_6b0a8e8d9cb7c_p1tnrjbn841pbnd.jpg",
+            "/images/spots/1795853965_6b0a8e8d9da25_pokecutweb-1795853939918.jpg",
+            "/images/spots/1795853965_6b0a8e8d9e485_unnamed-5.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -348,18 +330,18 @@
         "id": 21,
         "slug": "taman-bambu",
         "name": "Taman Bambu",
-        "category": "Alam & Curug",
+        "category": "Taman Kota",
         "description": "Area koleksi aneka jenis bambu di dalam Kebun Raya Bogor dengan rumpun bambu yang rindang.",
-        "detailedDescription": "Taman Bambu merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Ir. H. Juanda No.13, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Ir. H. Juanda No.13, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 08:00 - 18:00.",
+        "detailedDescription": "Taman Bambu merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Ir. H. Juanda No.13, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Ir. H. Juanda No.13, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 08:00 - 18:00.",
         "address": "Jl. Ir. H. Juanda No.13, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122",
-        "rating": 4.6,
-        "operationalHours": "08.00 (Sab/Min/libur 07.00) - 16.00 WIB",
+        "rating": 4.5,
+        "operationalHours": "08:00 - 17:00",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/wm-taman-bambu-de7f233bad.jpg",
+        "image": "/images/spots/1795963035_6b0c389b270dc_unnamed-34.jpg",
         "gallery": [
-            "/images/spots/wm-taman-bambu-de7f233bad.jpg",
-            "/images/spots/taman-bambu-3.jpg",
-            "/images/spots/taman-bambu-2.jpg"
+            "/images/spots/1795963035_6b0c389b270dc_unnamed-34.jpg",
+            "/images/spots/1795963035_6b0c389b277ad_unnamed-35.jpg",
+            "/images/spots/1795963035_6b0c389b2811d_unnamed-36.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -373,16 +355,17 @@
         "name": "Danau Gunting Kebun Raya Bogor",
         "category": "Alam & Curug",
         "description": "Danau kecil di dalam Kebun Raya Bogor yang menjadi spot santai dan berfoto di tengah kawasan kebun.",
-        "detailedDescription": "Danau Gunting Kebun Raya Bogor merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Ir. H. Juanda No.13, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Ir. H. Juanda No.13, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 07:30 - 17:00.",
+        "detailedDescription": "Danau Gunting Kebun Raya Bogor merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Ir. H. Juanda No.13, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Ir. H. Juanda No.13, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 07:30 - 17:00.",
         "address": "Jl. Ir. H. Juanda No.13, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122",
-        "rating": 4.7,
-        "operationalHours": "08.00 (Sab/Min/libur 07.00) - 16.00 WIB",
+        "rating": 4.5,
+        "operationalHours": "08:00 - 17:00",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/danau-gunting-kebun-raya-bogor-3.jpg",
+        "image": "/images/spots/1795855017_6b0a92a91cff6_unnamed-9.jpg",
         "gallery": [
-            "/images/spots/danau-gunting-kebun-raya-bogor-3.jpg",
-            "/images/spots/danau-gunting-kebun-raya-bogor-2.jpg",
-            "/images/spots/danau-gunting-kebun-raya-bogor-1.jpg"
+            "/images/spots/1795855017_6b0a92a91cff6_unnamed-9.jpg",
+            "/images/spots/1795855017_6b0a92a91df86_unnamed-10.jpg",
+            "/images/spots/1795855017_6b0a92a91eaa5_unnamed-11.jpg",
+            "/images/spots/1795855017_6b0a92a91fbca_unnamed-12.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -396,16 +379,17 @@
         "name": "Griya Anggrek Kebun Raya Bogor",
         "category": "Alam & Curug",
         "description": "Rumah kaca koleksi anggrek di dalam Kebun Raya Bogor, menampilkan berbagai jenis anggrek tropis.",
-        "detailedDescription": "Griya Anggrek Kebun Raya Bogor merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Otto Iskandardinata No.13, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Otto Iskandardinata No.13, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 07:30 - 15:30.",
+        "detailedDescription": "Griya Anggrek Kebun Raya Bogor merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Otto Iskandardinata No.13, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Otto Iskandardinata No.13, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 07:30 - 15:30.",
         "address": "Jl. Otto Iskandardinata No.13, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122",
-        "rating": 4.7,
-        "operationalHours": "08.00 (Sab/Min/libur 07.00) - 16.00 WIB",
+        "rating": 4.5,
+        "operationalHours": "08:00 - 17:00",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/wm-griya-anggrek-kebun-raya-bog-7dab631e25.jpg",
+        "image": "/images/spots/1795855701_6b0a9555178df_unnamed-14.jpg",
         "gallery": [
-            "/images/spots/wm-griya-anggrek-kebun-raya-bog-7dab631e25.jpg",
-            "/images/spots/griya-anggrek-kebun-raya-bogor-3.jpg",
-            "/images/spots/griya-anggrek-kebun-raya-bogor-2.jpg"
+            "/images/spots/1795855701_6b0a9555178df_unnamed-14.jpg",
+            "/images/spots/1795855701_6b0a955518280_unnamed-15.jpg",
+            "/images/spots/1795855701_6b0a95551945f_pokecutweb-1795855671207.jpg",
+            "/images/spots/1795855701_6b0a955519d32_unnamed-13.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -417,18 +401,19 @@
         "id": 25,
         "slug": "taman-sempur",
         "name": "Taman Sempur",
-        "category": "Alam & Curug",
+        "category": "Taman Kota",
         "description": "Taman kota di tepi Sungai Ciliwung dengan area bermain dan ruang terbuka hijau untuk warga.",
-        "detailedDescription": "Lapangan Sempur (bahasa Sunda: ᮜᮕᮍᮔ᮪ ᮞᮦᮙ᮪ᮕᮥᮁ, translit. Lapangan Sémpur) terletak di seputar Kebun Raya Bogor, tepatnya di sisi bagian utara setelah Jalan Si Jalak Harupat. Posisi lanskap lapangan ini lebih rendah dari jalan raya sehingga jika sedang diadakan event-event tertentu akan sangat terlihat jelas dari atas jalan.\n\nTaman Sempur berlokasi di Jl. Sempur, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 24 jam sebagai bagian dari rute jelajah alam & curug di Kota Bogor.",
+        "detailedDescription": "Lapangan Sempur (bahasa Sunda: ᮜᮕᮍᮔ᮪ ᮞᮦᮙ᮪ᮕᮥᮁ, translit. Lapangan Sémpur) terletak di seputar Kebun Raya Bogor, tepatnya di sisi bagian utara setelah Jalan Si Jalak Harupat. Posisi lanskap lapangan ini lebih rendah dari jalan raya sehingga jika sedang diadakan event-event tertentu akan sangat terlihat jelas dari atas jalan.\r\n\r\nTaman Sempur berlokasi di Jl. Sempur, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 24 jam sebagai bagian dari rute jelajah alam & curug di Kota Bogor.",
         "address": "Jl. Sempur No.1, Sempur, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16129",
-        "rating": 4.7,
+        "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/wm-taman-sempur-b192cd7c30.jpg",
+        "image": "/images/spots/1795856685_6b0a992d95c19_unnamed-19.webp",
         "gallery": [
-            "/images/spots/wm-taman-sempur-b192cd7c30.jpg",
-            "/images/spots/wm-taman-sempur-0e57e547bc.jpg",
-            "/images/spots/wm-taman-sempur-ffd7ec246e.jpg"
+            "/images/spots/1795856685_6b0a992d95c19_unnamed-19.webp",
+            "/images/spots/1795856685_6b0a992d963d8_unnamed-17.jpg",
+            "/images/spots/1795856685_6b0a992d96e20_unnamed-18.jpg",
+            "/images/spots/1795856685_6b0a992d97426_unnamed-20.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -440,18 +425,19 @@
         "id": 26,
         "slug": "taman-heulang",
         "name": "Taman Heulang",
-        "category": "Alam & Curug",
+        "category": "Taman Kota",
         "description": "Taman kota di kawasan Tanah Sareal dengan area terbuka hijau untuk bersantai dan olahraga ringan.",
-        "detailedDescription": "Taman Heulang merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Kasintu, Kecamatan Tanah Sareal, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Heulang, Tanah Sareal, Kecamatan Tanah Sareal, Kota Bogor, Jawa Barat 16161, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 05:00 - 22:00.",
+        "detailedDescription": "Taman Heulang merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Kasintu, Kecamatan Tanah Sareal, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Heulang, Tanah Sareal, Kecamatan Tanah Sareal, Kota Bogor, Jawa Barat 16161, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 05:00 - 22:00.",
         "address": "Jl. Heulang, Tanah Sareal, Kecamatan Tanah Sareal, Kota Bogor, Jawa Barat 16161",
-        "rating": 4.6,
+        "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/taman-heulang-1.jpg",
+        "image": "/images/spots/1795962975_6b0c385fb0cc0_unnamed-32.jpg",
         "gallery": [
-            "/images/spots/taman-heulang-1.jpg",
-            "/images/spots/taman-heulang-2.jpg",
-            "/images/spots/taman-heulang-3.jpg"
+            "/images/spots/1795962975_6b0c385fb0cc0_unnamed-32.jpg",
+            "/images/spots/1795962975_6b0c385fb252f_unnamed-30.webp",
+            "/images/spots/1795962975_6b0c385fb2e97_unnamed-31.jpg",
+            "/images/spots/1795962975_6b0c385fb34af_unnamed-33.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -463,18 +449,18 @@
         "id": 27,
         "slug": "taman-palupuh",
         "name": "Taman Palupuh",
-        "category": "Alam & Curug",
+        "category": "Taman Kota",
         "description": "Taman kota tematik di Kota Bogor sebagai ruang terbuka hijau untuk warga.",
-        "detailedDescription": "Taman Palupuh merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Palupuh Raya, Kecamatan Bogor Utara, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Palupuh Raya, Tegal Gundil, Kecamatan Bogor Utara, Kota Bogor, Jawa Barat 16152, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 14:00 (Sabtu); 08:00 (Minggu) - 16:00 (Sabtu); 13:00 (Minggu); Tutup (Senin-Jumat).",
+        "detailedDescription": "Taman Palupuh merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Palupuh Raya, Kecamatan Bogor Utara, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Palupuh Raya, Tegal Gundil, Kecamatan Bogor Utara, Kota Bogor, Jawa Barat 16152, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 14:00 (Sabtu); 08:00 (Minggu) - 16:00 (Sabtu); 13:00 (Minggu); Tutup (Senin-Jumat).",
         "address": "Jl. Palupuh Raya, Tegal Gundil, Kecamatan Bogor Utara, Kota Bogor, Jawa Barat 16152",
-        "rating": 4.4,
+        "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/taman-palupuh-2.jpg",
+        "image": "/images/spots/1795962605_6b0c36ed4224a_unnamed-24.jpg",
         "gallery": [
-            "/images/spots/taman-palupuh-2.jpg",
-            "/images/spots/taman-palupuh-1.jpg",
-            "/images/spots/taman-palupuh-3.jpg"
+            "/images/spots/1795962605_6b0c36ed4224a_unnamed-24.jpg",
+            "/images/spots/1795962605_6b0c36ed429ae_unnamed-25.jpg",
+            "/images/spots/1795962605_6b0c36ed42ff9_unnamed-26.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -485,19 +471,19 @@
     {
         "id": 28,
         "slug": "taman-kresna",
-        "name": "Taman Kresna",
-        "category": "Alam & Curug",
+        "name": "Lapangan Kresna",
+        "category": "Taman Kota",
         "description": "Taman kota di Kota Bogor yang berfungsi sebagai ruang publik dan area bermain.",
-        "detailedDescription": "Taman Kresna merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Arjuna Raya, Kecamatan Bogor Utara, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Kresna I, Bantarjati, Kecamatan Bogor Utara, Kota Bogor, Jawa Barat 16153, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 06:00 - 21:00 WIB.",
+        "detailedDescription": "Taman Kresna merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Arjuna Raya, Kecamatan Bogor Utara, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Kresna I, Bantarjati, Kecamatan Bogor Utara, Kota Bogor, Jawa Barat 16153, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 06:00 - 21:00 WIB.",
         "address": "Jl. Kresna I, Bantarjati, Kecamatan Bogor Utara, Kota Bogor, Jawa Barat 16153",
-        "rating": 4.4,
+        "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/taman-kresna-hq-3.jpg",
+        "image": "/images/spots/1795962512_6b0c3690e7349_unnamed-21.webp",
         "gallery": [
-            "/images/spots/taman-kresna-hq-3.jpg",
-            "/images/spots/taman-kresna-hq-1.jpg",
-            "/images/spots/taman-kresna-hq-2.jpg"
+            "/images/spots/1795962512_6b0c3690e7349_unnamed-21.webp",
+            "/images/spots/1795962512_6b0c3690e793f_unnamed-22.jpg",
+            "/images/spots/1795962512_6b0c3690e8353_unnamed-23.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -509,18 +495,18 @@
         "id": 29,
         "slug": "taman-kencana",
         "name": "Taman Kencana",
-        "category": "Alam & Curug",
+        "category": "Taman Kota",
         "description": "Taman kota di Kota Bogor dengan pepohonan rindang untuk bersantai.",
-        "detailedDescription": "Taman Kencana merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Salak, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Taman Kencana No.3, Babakan, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16128, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 07:00 - 22:00.",
+        "detailedDescription": "Taman Kencana merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Salak, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Taman Kencana No.3, Babakan, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16128, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 07:00 - 22:00.",
         "address": "Jl. Taman Kencana No.3, Babakan, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16128",
-        "rating": 4.6,
+        "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/taman-kencana-2.jpg",
+        "image": "/images/spots/1795961521_6b0c32b1af559_unnamed-10.webp",
         "gallery": [
-            "/images/spots/taman-kencana-2.jpg",
-            "/images/spots/taman-kencana-1.jpg",
-            "/images/spots/taman-kencana-3.jpg"
+            "/images/spots/1795961521_6b0c32b1af559_unnamed-10.webp",
+            "/images/spots/1795961521_6b0c32b1afc47_unnamed-11.jpg",
+            "/images/spots/1795961521_6b0c32b1b02df_unnamed-12.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -532,18 +518,18 @@
         "id": 30,
         "slug": "taman-malabar",
         "name": "Taman Malabar",
-        "category": "Alam & Curug",
+        "category": "Taman Kota",
         "description": "Taman kota di Kota Bogor yang menjadi ruang terbuka hijau permukiman.",
-        "detailedDescription": "Taman Malabar merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Taman Malabar, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Taman Malabar, Babakan, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16128, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 06:00 - 21:00 WIB.",
+        "detailedDescription": "Taman Malabar merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Taman Malabar, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Taman Malabar, Babakan, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16128, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 06:00 - 21:00 WIB.",
         "address": "Jl. Taman Malabar, Babakan, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16128",
-        "rating": 4.6,
+        "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/1795729277_6b08a77d9e2fe_p7c3khfh5e93y3j.jpg",
+        "image": "/images/spots/1795729277_6b08a77d9d339_taman-malabar-bogor-12.jpg",
         "gallery": [
-            "/images/spots/1795729277_6b08a77d9e2fe_p7c3khfh5e93y3j.jpg",
             "/images/spots/1795729277_6b08a77d9d339_taman-malabar-bogor-12.jpg",
-            "/images/spots/1795729277_6b08a77d9d9b9_images-4.jpg"
+            "/images/spots/1795729277_6b08a77d9d9b9_images-4.jpg",
+            "/images/spots/1795729277_6b08a77d9e2fe_p7c3khfh5e93y3j.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -555,18 +541,18 @@
         "id": 31,
         "slug": "taman-ekspresi",
         "name": "Taman Ekspresi",
-        "category": "Alam & Curug",
+        "category": "Taman Kota",
         "description": "Taman kota di Kota Bogor untuk kegiatan ekspresi dan komunitas.",
-        "detailedDescription": "Taman Ekspresi merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Sempur Kaler No.1, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Sempur Kaler No.1, Sempur, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16129, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 24 jam.",
+        "detailedDescription": "Taman Ekspresi merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Sempur Kaler No.1, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Sempur Kaler No.1, Sempur, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16129, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 24 jam.",
         "address": "Jl. Sempur Kaler No.1, Sempur, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16129",
-        "rating": 4.6,
+        "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/wm-taman-ekspresi-1ad1adfc6c.jpg",
+        "image": "/images/spots/1795962391_6b0c36176b80b_unnamed-18.jpg",
         "gallery": [
-            "/images/spots/wm-taman-ekspresi-1ad1adfc6c.jpg",
-            "/images/spots/wm-taman-ekspresi-2da6cb5784.jpg",
-            "/images/spots/taman-ekspresi-2.jpg"
+            "/images/spots/1795962391_6b0c36176b80b_unnamed-18.jpg",
+            "/images/spots/1795962391_6b0c36176bf9f_unnamed-19.jpg",
+            "/images/spots/1795962391_6b0c36176c57a_unnamed-20.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -578,18 +564,18 @@
         "id": 32,
         "slug": "taman-cipaku",
         "name": "Taman Cipaku",
-        "category": "Alam & Curug",
+        "category": "Taman Kota",
         "description": "Taman kota di kawasan Cipaku, Bogor Selatan, sebagai ruang terbuka hijau dan tempat bersantai.",
-        "detailedDescription": "Taman Cipaku merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Blok Kampung Suka Damai, Kecamatan Bogor Selatan, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Blok Kampung Suka Damai, Jl. Raya Cipaku, Cipaku, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16133, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 05:00 - 22:00.",
+        "detailedDescription": "Taman Cipaku merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Blok Kampung Suka Damai, Kecamatan Bogor Selatan, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Blok Kampung Suka Damai, Jl. Raya Cipaku, Cipaku, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16133, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 05:00 - 22:00.",
         "address": "Jl. Raya Cipaku, Cipaku, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16133",
         "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/taman-cipaku-hq-3.jpg",
+        "image": "/images/spots/1795962320_6b0c35d08d2c4_unnamed-16.jpg",
         "gallery": [
-            "/images/spots/taman-cipaku-hq-3.jpg",
-            "/images/spots/taman-cipaku-hq-1.jpg",
-            "/images/spots/taman-cipaku-hq-2.jpg"
+            "/images/spots/1795962320_6b0c35d08d2c4_unnamed-16.jpg",
+            "/images/spots/1795962320_6b0c35d08d841_unnamed-15.jpg",
+            "/images/spots/1795962320_6b0c35d08e189_unnamed-17.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -601,18 +587,19 @@
         "id": 33,
         "slug": "taman-corat-coret",
         "name": "Taman Corat-Coret",
-        "category": "Alam & Curug",
+        "category": "Taman Kota",
         "description": "Taman kota di Kota Bogor tempat warga berkumpul dan bersantai.",
-        "detailedDescription": "Taman Corat-Coret merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Pandu Raya, Kecamatan Bogor Utara, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Pandu Raya, Tegal Gundil, Kecamatan Bogor Utara, Kota Bogor, Jawa Barat 16152, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 06:00 - 21:00 WIB.",
+        "detailedDescription": "Taman Corat-Coret merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Pandu Raya, Kecamatan Bogor Utara, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Pandu Raya, Tegal Gundil, Kecamatan Bogor Utara, Kota Bogor, Jawa Barat 16152, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 06:00 - 21:00 WIB.",
         "address": "Jl. Pandu Raya, Tegal Gundil, Kecamatan Bogor Utara, Kota Bogor, Jawa Barat 16152",
-        "rating": 4.4,
+        "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/taman-corat-coret-2.jpg",
+        "image": "/images/spots/1795962180_6b0c3544549f8_unnamed-12.jpg",
         "gallery": [
-            "/images/spots/taman-corat-coret-2.jpg",
-            "/images/spots/taman-corat-coret-3.jpg",
-            "/images/spots/taman-corat-coret-1.jpg"
+            "/images/spots/1795962180_6b0c3544549f8_unnamed-12.jpg",
+            "/images/spots/1795962180_6b0c354454fc7_unnamed-11.jpg",
+            "/images/spots/1795962180_6b0c354455557_unnamed-13.jpg",
+            "/images/spots/1795962180_6b0c354455f49_unnamed-14.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -624,18 +611,18 @@
         "id": 34,
         "slug": "taman-air-mancur",
         "name": "Taman Air Mancur",
-        "category": "Alam & Curug",
+        "category": "Taman Kota",
         "description": "Taman dengan air mancur sebagai ruang publik dan spot berfoto di Kota Bogor.",
-        "detailedDescription": "Taman Air Mancur merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Pemuda, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Jend. Sudirman No.56, Sempur, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16129, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 06:00 - 21:00 WIB.",
+        "detailedDescription": "Taman Air Mancur merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Pemuda, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Jend. Sudirman No.56, Sempur, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16129, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 06:00 - 21:00 WIB.",
         "address": "Jl. Jend. Sudirman No.56, Sempur, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16129",
         "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/taman-air-mancur-2.jpg",
+        "image": "/images/spots/1795961866_6b0c340a5b5c6_unnamed-3.jpg",
         "gallery": [
-            "/images/spots/taman-air-mancur-2.jpg",
-            "/images/spots/taman-air-mancur-1.jpg",
-            "/images/spots/taman-air-mancur-3.jpg"
+            "/images/spots/1795961866_6b0c340a5b5c6_unnamed-3.jpg",
+            "/images/spots/1795961866_6b0c340a5c0c5_unnamed-1.jpg",
+            "/images/spots/1795961866_6b0c340a5c8e5_unnamed-2.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -647,18 +634,18 @@
         "id": 35,
         "slug": "taman-pangrango",
         "name": "Taman Pangrango",
-        "category": "Alam & Curug",
+        "category": "Taman Kota",
         "description": "Taman kota di Kota Bogor dengan area hijau untuk rekreasi keluarga.",
-        "detailedDescription": "Kereta api Pangrango merupakan layanan kereta api penumpang kelas eksekutif dan ekonomi yang dioperasikan oleh Kereta Api Indonesia (KAI) untuk melayani relasi Bogor Paledang–Sukabumi melalui lintas selatan Pulau Jawa. Kereta api ini membawa kereta penumpang kelas eksekutif dan ekonomi dengan susunan tempat duduk 2-2. Pada peta perjalanan, relasi ini diberi warna Hijau Sulu ( ).\n\nTaman Pangrango berlokasi di Jl. Pangrango, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 24 jam sebagai bagian dari rute jelajah alam & curug di Kota Bogor.",
+        "detailedDescription": "Kereta api Pangrango merupakan layanan kereta api penumpang kelas eksekutif dan ekonomi yang dioperasikan oleh Kereta Api Indonesia (KAI) untuk melayani relasi Bogor Paledang–Sukabumi melalui lintas selatan Pulau Jawa. Kereta api ini membawa kereta penumpang kelas eksekutif dan ekonomi dengan susunan tempat duduk 2-2. Pada peta perjalanan, relasi ini diberi warna Hijau Sulu ( ).\r\n\r\nTaman Pangrango berlokasi di Jl. Pangrango, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 24 jam sebagai bagian dari rute jelajah alam & curug di Kota Bogor.",
         "address": "Jl. Pangrango No.1A, Babakan, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16128",
         "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/taman-pangrango-2.jpg",
+        "image": "/images/spots/1795961973_6b0c347552ba1_unnamed-5.jpg",
         "gallery": [
-            "/images/spots/taman-pangrango-2.jpg",
-            "/images/spots/taman-pangrango-1.jpg",
-            "/images/spots/taman-pangrango-3.jpg"
+            "/images/spots/1795961973_6b0c347552ba1_unnamed-5.jpg",
+            "/images/spots/1795961973_6b0c34755327b_unnamed-4.jpg",
+            "/images/spots/1795961973_6b0c34755379a_unnamed-6.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -667,44 +654,22 @@
         }
     },
     {
-        "id": 36,
-        "slug": "sempur-skate-park",
-        "name": "Sempur Skate Park",
-        "category": "Alam & Curug",
-        "description": "Arena skate park di kawasan Taman Sempur untuk pemain skateboard dan BMX.",
-        "detailedDescription": "Sempur Skate Park merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Jalak Harupat, Kecamatan Bogor Tengah, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Sempur, Sempur, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16129, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 06:00 - 21:00 WIB.",
-        "address": "Jl. Sempur, Sempur, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16129",
-        "rating": 4.6,
-        "operationalHours": "24 Jam",
-        "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/wm-sempur-skate-park-a11857f3f8.jpg",
-        "gallery": [
-            "/images/spots/wm-sempur-skate-park-a11857f3f8.jpg",
-            "/images/spots/wm-sempur-skate-park-d17ec97162.jpg",
-            "/images/spots/wm-sempur-skate-park-066dfaf948.jpg"
-        ],
-        "isPopular": false,
-        "coordinates": {
-            "lat": -6.5921498,
-            "lng": 106.8003058
-        }
-    },
-    {
         "id": 37,
         "slug": "alun-alun-kota-bogor",
         "name": "Alun-Alun Kota Bogor",
-        "category": "Alam & Curug",
+        "category": "Taman Kota",
         "description": "Alun-alun pusat Kota Bogor di dekat Masjid Agung, ruang publik untuk bersantai dan kegiatan kota.",
-        "detailedDescription": "Stasiun Bogor (BOO), pada masa kolonial Belanda bernama Station Buitenzorg, adalah stasiun kereta api kelas besar tipe A yang terletak di Jalan Nyi Raja Permas, Cibogor, Bogor Tengah, Kota Bogor. Stasiun yang terletak pada ketinggian +246 meter ini termasuk dalam Daerah Operasi I Jakarta serta menjadi stasiun paling selatan dalam pengelolaan KAI Commuter di Jabodetabek. Stasiun ini terletak di sebelah barat Alun-alun Kota Bogor menghadap Istana Bogor serta melayani kereta api Commuter Line dengan jarak 54,6 km arah selatan dari Jakarta Kota.\n\nAlun-Alun Kota Bogor berlokasi di Jl. Dewi Sartika, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 06:00 - 21:00 WIB sebagai bagian dari rute jelajah alam & curug di Kota Bogor.",
+        "detailedDescription": "Stasiun Bogor (BOO), pada masa kolonial Belanda bernama Station Buitenzorg, adalah stasiun kereta api kelas besar tipe A yang terletak di Jalan Nyi Raja Permas, Cibogor, Bogor Tengah, Kota Bogor. Stasiun yang terletak pada ketinggian +246 meter ini termasuk dalam Daerah Operasi I Jakarta serta menjadi stasiun paling selatan dalam pengelolaan KAI Commuter di Jabodetabek. Stasiun ini terletak di sebelah barat Alun-alun Kota Bogor menghadap Istana Bogor serta melayani kereta api Commuter Line dengan jarak 54,6 km arah selatan dari Jakarta Kota.\r\n\r\nAlun-Alun Kota Bogor berlokasi di Jl. Dewi Sartika, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 06:00 - 21:00 WIB sebagai bagian dari rute jelajah alam & curug di Kota Bogor.",
         "address": "Jl. Kapten Muslihat No.17 A, Pabaton, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16121",
-        "rating": 4.7,
+        "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/wm-alun-alun-kota-bogor-a98bfe7e69.jpg",
+        "image": "/images/spots/1795962083_6b0c34e3100e1_unnamed-7.jpg",
         "gallery": [
-            "/images/spots/wm-alun-alun-kota-bogor-a98bfe7e69.jpg",
-            "/images/spots/wm-alun-alun-kota-bogor-765a5ffb66.jpg",
-            "/images/spots/wm-alun-alun-kota-bogor-229b0b4987.jpg"
+            "/images/spots/1795962083_6b0c34e3100e1_unnamed-7.jpg",
+            "/images/spots/1795962083_6b0c34e310871_unnamed-8.webp",
+            "/images/spots/1795962083_6b0c34e310e95_unnamed-9.jpg",
+            "/images/spots/1795962083_6b0c34e311740_unnamed-10.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -718,16 +683,16 @@
         "name": "Istana Kepresidenan Bogor",
         "category": "Edukasi & Budaya",
         "description": "Istana kepresidenan peninggalan era kolonial di samping Kebun Raya Bogor, terkenal dengan rusa tutul di halamannya; kunjungan umum perlu pendaftaran/jadwal khusus.",
-        "detailedDescription": "Istana Bogor (bahasa Inggris: Bogor Palace; bahasa Belanda: Het Paleis te Buitenzorg) adalah salah satu dari tujuh istana kepresidenan Indonesia yang terletak di Kota Bogor, Jawa Barat. Istana ini terkenal karena fitur arsitektur dan sejarahnya yang khas, serta kebun raya yang bersebelahan dengannya. Istana Bogor dibuka untuk umum pada tahun 1968 untuk rombongan wisata umum (bukan individu), dengan izin dari Penjabat Presiden Indonesia, Soeharto.\n\nIstana Kepresidenan Bogor berlokasi di Jl. Insinyur Haji Djuanda, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 08:00 - 16:00 sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
+        "detailedDescription": "Istana Bogor (bahasa Inggris: Bogor Palace; bahasa Belanda: Het Paleis te Buitenzorg) adalah salah satu dari tujuh istana kepresidenan Indonesia yang terletak di Kota Bogor, Jawa Barat. Istana ini terkenal karena fitur arsitektur dan sejarahnya yang khas, serta kebun raya yang bersebelahan dengannya. Istana Bogor dibuka untuk umum pada tahun 1968 untuk rombongan wisata umum (bukan individu), dengan izin dari Penjabat Presiden Indonesia, Soeharto.\r\n\r\nIstana Kepresidenan Bogor berlokasi di Jl. Insinyur Haji Djuanda, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 08:00 - 16:00 sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
         "address": "Jl. Ir. H. Juanda, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122",
-        "rating": 4.8,
-        "operationalHours": "Sesuai jadwal kunjungan",
+        "rating": 4.5,
+        "operationalHours": "08:00 - 17:00",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/wm-istana-kepresidenan-bogor-dd752bb112.jpg",
+        "image": "/images/spots/1795857450_6b0a9c2ae9dea_unnamed-21.jpg",
         "gallery": [
-            "/images/spots/wm-istana-kepresidenan-bogor-dd752bb112.jpg",
-            "/images/spots/wm-istana-kepresidenan-bogor-2146de4056.jpg",
-            "/images/spots/wm-istana-kepresidenan-bogor-c8696f7b19.jpg"
+            "/images/spots/1795857450_6b0a9c2ae9dea_unnamed-21.jpg",
+            "/images/spots/1795857450_6b0a9c2aea45f_unnamed-22.jpg",
+            "/images/spots/1795857450_6b0a9c2aea9b5_unnamed-23.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -746,10 +711,10 @@
         "rating": 4.5,
         "operationalHours": "08.00 - 16.00 WIB",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/museum-perjuangan-bogor-2.jpg",
+        "image": "/images/spots/museum-perjuangan-bogor-1.jpg",
         "gallery": [
-            "/images/spots/museum-perjuangan-bogor-2.jpg",
             "/images/spots/museum-perjuangan-bogor-1.jpg",
+            "/images/spots/museum-perjuangan-bogor-2.jpg",
             "/images/spots/museum-perjuangan-bogor-3.jpg"
         ],
         "isPopular": false,
@@ -759,21 +724,47 @@
         }
     },
     {
+        "id": 42,
+        "slug": "museum-monumen-peta",
+        "name": "Museum & Monumen PETA",
+        "category": "Edukasi & Budaya",
+        "description": "Museum dan monumen Pembela Tanah Air (PETA), mengenang perjuangan tentara PETA dalam kemerdekaan Indonesia.",
+        "detailedDescription": "Museum Pembela Tanah Air (Museum PETA) (bahasa Sunda: ᮙᮥᮞᮤᮉᮙ᮪ ᮕᮦᮙ᮪ᮘᮨᮜ ᮒᮔᮂ ᮃᮄᮁ, translit. Musieum Pémbela Tanah Air) merupakan museum yang didirikan untuk memberikan penghargaan kepada mantan tentara PETA atas kontribusinya dalam pendirian bangsa dan negara. Selain itu, museum yang terletak di Bogor ini juga didirikan untuk memberi gambaran perjuangan kemerdekaan Indonesia dan persiapan dalam mengisi kemerdekaan.\r\n\r\nMuseum & Monumen PETA berlokasi di Jl. Jenderal Sudirman, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 08:00 (Senin-Jumat) - 14:30 (Senin-Jumat); Tutup (Sabtu-Minggu) sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
+        "address": "Jl. Jend. Sudirman No.35, Pabaton, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16121",
+        "rating": 4.5,
+        "operationalHours": "08:00 - 16:00",
+        "ticketPrice": "Gratis / Tiket kawasan",
+        "image": "/images/spots/1795858305_6b0a9f8110b43_unnamed-24.jpg",
+        "gallery": [
+            "/images/spots/1795858305_6b0a9f8110b43_unnamed-24.jpg",
+            "/images/spots/1795858305_6b0a9f81110bf_unnamed-25.jpg",
+            "/images/spots/1795858305_6b0a9f8111b25_unnamed-26.jpg",
+            "/images/spots/1795858305_6b0a9f811209f_unnamed-27.jpg"
+        ],
+        "isPopular": false,
+        "coordinates": {
+            "lat": -6.5851731,
+            "lng": 106.796318
+        }
+    },
+    {
         "id": 43,
         "slug": "museum-nasional-sejarah-alam-indonesia-munasain",
         "name": "Museum Nasional Sejarah Alam Indonesia (Munasain)",
         "category": "Edukasi & Budaya",
         "description": "Museum yang menampilkan keanekaragaman flora dan fauna Indonesia; pengembangan dari Museum Etnobotani Indonesia di dekat Kebun Raya Bogor.",
-        "detailedDescription": "Museum Nasional Sejarah Alam Indonesia (MUNASAIN), dulunya bernama Museum Etnobotani Indonesia, adalah sebuah museum di Kota Bogor yang menyimpat koleksi dan penjelasan sejarah alam Indonesia terkait hubungan berbagai sumber daya hayati dengan etnografi di wilayah Indonesia.\n\nMuseum Nasional Sejarah Alam Indonesia (Munasain) berlokasi di Jl. Insinyur Haji Djuanda, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 08:00 - 16:00 sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
+        "detailedDescription": "Museum Nasional Sejarah Alam Indonesia (MUNASAIN), dulunya bernama Museum Etnobotani Indonesia, adalah sebuah museum di Kota Bogor yang menyimpat koleksi dan penjelasan sejarah alam Indonesia terkait hubungan berbagai sumber daya hayati dengan etnografi di wilayah Indonesia.\r\n\r\nMuseum Nasional Sejarah Alam Indonesia (Munasain) berlokasi di Jl. Insinyur Haji Djuanda, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 08:00 - 16:00 sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
         "address": "Jl. Ir. H. Juanda No.22 - 24, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122",
-        "rating": 4.6,
-        "operationalHours": "08.00 - 16.00 WIB",
+        "rating": 4.5,
+        "operationalHours": "08:00 - 16:00",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/wm-museum-nasional-sejarah-alam-fc703c1255.jpg",
+        "image": "/images/spots/1795963590_6b0c3ac6d87c0_unnamed-50.jpg",
         "gallery": [
-            "/images/spots/wm-museum-nasional-sejarah-alam-fc703c1255.jpg",
-            "/images/spots/wm-museum-nasional-sejarah-alam-71679ada46.jpg",
-            "/images/spots/museum-nasional-sejarah-alam-indonesia-munasain-1.jpg"
+            "/images/spots/1795963590_6b0c3ac6d87c0_unnamed-50.jpg",
+            "/images/spots/1795963590_6b0c3ac6d8d50_unnamed-49.jpg",
+            "/images/spots/1795963590_6b0c3ac6d9254_unnamed-51.jpg",
+            "/images/spots/1795963590_6b0c3ac6d96f1_unnamed-52.jpg",
+            "/images/spots/1795963590_6b0c3ac6d9dba_unnamed-53.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -787,16 +778,17 @@
         "name": "Museum Tanah dan Pertanian",
         "category": "Edukasi & Budaya",
         "description": "Museum yang mengenalkan sejarah tanah dan pertanian Indonesia lewat galeri tanah dan galeri pertanian.",
-        "detailedDescription": "Institut Pertanian Bogor (nama bahasa Inggris: IPB University, sebelumnya Bogor Agricultural University; aksara Sunda: ᮄᮔ᮪ᮞ᮪ᮒᮤᮒᮥᮒ᮪ ᮕᮨᮁᮒᮔᮤᮃᮔ᮪ ᮘᮧᮌᮧᮁ) merupakan Perguruan Tinggi Negeri yang berlokasi di Kota dan Kabupaten Bogor, Jawa Barat. IPB awalnya merupakan fakultas pertanian dari Universitas Indonesia. Namun, pada 1 September 1963, IPB lepas dari Universitas Indonesia dan berdiri menjadi sebuah institut pertanian.\n\nMuseum Tanah dan Pertanian berlokasi di Jl. Otto Iskandardinata, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 09:00 (Senin-Kamis, Sabtu-Minggu) - 15:00 (Senin-Kamis); 12:00 (Sabtu-Minggu); Tutup (Jumat) sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
+        "detailedDescription": "Institut Pertanian Bogor (nama bahasa Inggris: IPB University, sebelumnya Bogor Agricultural University; aksara Sunda: ᮄᮔ᮪ᮞ᮪ᮒᮤᮒᮥᮒ᮪ ᮕᮨᮁᮒᮔᮤᮃᮔ᮪ ᮘᮧᮌᮧᮁ) merupakan Perguruan Tinggi Negeri yang berlokasi di Kota dan Kabupaten Bogor, Jawa Barat. IPB awalnya merupakan fakultas pertanian dari Universitas Indonesia. Namun, pada 1 September 1963, IPB lepas dari Universitas Indonesia dan berdiri menjadi sebuah institut pertanian.\r\n\r\nMuseum Tanah dan Pertanian berlokasi di Jl. Otto Iskandardinata, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 09:00 (Senin-Kamis, Sabtu-Minggu) - 15:00 (Senin-Kamis); 12:00 (Sabtu-Minggu); Tutup (Jumat) sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
         "address": "Jl. Ir. H. Juanda No.98, Gudang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16123",
-        "rating": 4.6,
-        "operationalHours": "08.00 - 16.00 WIB",
+        "rating": 4.5,
+        "operationalHours": "08:00 - 16:00",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/wm-museum-tanah-dan-pertanian-2c70c2d7b5.jpg",
+        "image": "/images/spots/1795963443_6b0c3a3335561_unnamed-44.jpg",
         "gallery": [
-            "/images/spots/wm-museum-tanah-dan-pertanian-2c70c2d7b5.jpg",
-            "/images/spots/wm-museum-tanah-dan-pertanian-bfecfbdafd.jpg",
-            "/images/spots/museum-tanah-dan-pertanian-1.jpg"
+            "/images/spots/1795963443_6b0c3a3335561_unnamed-44.jpg",
+            "/images/spots/1795963443_6b0c3a3335acf_unnamed-45.jpg",
+            "/images/spots/1795963443_6b0c3a3335fe8_unnamed-47.jpg",
+            "/images/spots/1795963443_6b0c3a3337127_unnamed-48.webp"
         ],
         "isPopular": false,
         "coordinates": {
@@ -815,11 +807,11 @@
         "rating": 4.5,
         "operationalHours": "09.00 - 17.00 WIB",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/wm-makam-raden-saleh-b73e54d47f.jpg",
+        "image": "/images/spots/makam-raden-saleh-1.jpg",
         "gallery": [
-            "/images/spots/wm-makam-raden-saleh-b73e54d47f.jpg",
-            "/images/spots/wm-makam-raden-saleh-a29d6cbb07.jpg",
-            "/images/spots/wm-makam-raden-saleh-9508611fe2.jpg"
+            "/images/spots/makam-raden-saleh-1.jpg",
+            "/images/spots/makam-raden-saleh-2.jpg",
+            "/images/spots/makam-raden-saleh-3.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -830,24 +822,25 @@
     {
         "id": 47,
         "slug": "gereja-katedral-bogor",
-        "name": "Gereja Katedral Bogor",
+        "name": "Blessed Virgin Mary Cathedral Bogor",
         "category": "Edukasi & Budaya",
-        "description": "Gereja Katolik bergaya neo-gotik di pusat Kota Bogor dan bangunan bersejarah.",
-        "detailedDescription": "Kota Bogor (bahasa Sunda: ᮘᮧᮌᮧᮁ, bahasa Belanda: Buitenzorg) adalah sebuah kota yang terletak di bagian barat Provinsi Jawa Barat, Indonesia. Kota Bogor terletak sekitar 51 km arah selatan dari Provinsi DKI Jakarta dan 120 km arah barat laut dari Kota Bandung, serta merupakan wilayah enklave dari Kabupaten Bogor. Pada akhir tahun 2024, jumlah penduduk Kota Bogor sebanyak 1.\n\nGereja Katedral Bogor berlokasi di Jl. Kapten Muslihat No.22, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 24 jam sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
+        "description": "Blessed Virgin Mary Cathedral Bogor (Gereja Katedral Bogor) adalah bangunan cagar budaya berarsitektur neogotik yang berdiri sejak era kolonial di pusat Kota Bogor, tepat di seberang kawasan Alun-Alun dan Stasiun Bogor.",
+        "detailedDescription": "Blessed Virgin Mary Cathedral Bogor atau Gereja Katedral Santa Perawan Maria merupakan salah satu bangunan cagar budaya dan ikon sejarah terpenting di Kota Bogor yang berlokasi strategis di Jl. Kapten Muslihat No. 22, Paledang, Bogor Tengah. Dibangun pada akhir abad ke-19 (diresmikan sekitar tahun 1905), gereja ini menampilkan arsitektur gaya Neogotik Eropa yang megah dengan menara lonceng menjulang, lengkungan jendela kaca patri artistik, serta dinding batu putih yang terawat apik.   Selain menjadi pusat peribadatan umat Katolik Keuskupan Bogor, kawasan katedral ini juga menjadi destinasi wisata sejarah dan arsitektur yang menarik dikunjungi karena letaknya yang berdekatan dengan Alun-Alun Kota Bogor, Stasiun Bogor, dan Kebun Raya Bogor.Pengunjung dapat mengagumi keindahan fasad bangunan kolonial yang otentik maupun suasana lingkungan sekitar yang teduh dan tertata rapi. Gereja ini buka setiap hari (24 jam untuk akses kawasan/jadwal misa tertentu) dan tidak memungut biaya masuk.",
         "address": "Jl. Kapten Muslihat No.22, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122",
-        "rating": 4.7,
-        "operationalHours": "24 Jam",
+        "rating": 4.5,
+        "operationalHours": "08:00 - 17:00",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/wm-gereja-katedral-bogor-3ba36beda3.jpg",
+        "image": "/images/spots/1795963357_6b0c39ddaaf76_unnamed-42.jpg",
         "gallery": [
-            "/images/spots/wm-gereja-katedral-bogor-3ba36beda3.jpg",
-            "/images/spots/wm-gereja-katedral-bogor-6b5b842a8f.jpg",
-            "/images/spots/wm-gereja-katedral-bogor-1da50aeb52.jpg"
+            "/images/spots/1795963357_6b0c39ddaaf76_unnamed-42.jpg",
+            "/images/spots/1795963357_6b0c39ddaba2d_unnamed-40.jpg",
+            "/images/spots/1795963357_6b0c39ddac024_unnamed-41.jpg",
+            "/images/spots/1795963357_6b0c39ddac5ba_unnamed-43.jpg"
         ],
         "isPopular": false,
         "coordinates": {
-            "lat": -6.597,
-            "lng": 106.7932
+            "lat": -6.59684,
+            "lng": 106.79161
         }
     },
     {
@@ -856,21 +849,21 @@
         "name": "Masjid Agung Bogor",
         "category": "Edukasi & Budaya",
         "description": "Masjid utama Kota Bogor di dekat Alun-Alun dan Kebun Raya.",
-        "detailedDescription": "Kota Bogor (bahasa Sunda: ᮘᮧᮌᮧᮁ, bahasa Belanda: Buitenzorg) adalah sebuah kota yang terletak di bagian barat Provinsi Jawa Barat, Indonesia. Kota Bogor terletak sekitar 51 km arah selatan dari Provinsi DKI Jakarta dan 120 km arah barat laut dari Kota Bandung, serta merupakan wilayah enklave dari Kabupaten Bogor. Pada akhir tahun 2024, jumlah penduduk Kota Bogor sebanyak 1.\n\nMasjid Agung Bogor berlokasi di Jl. Pengadilan, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 04:00 - 21:15 sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
+        "detailedDescription": "Kota Bogor (bahasa Sunda: ᮘᮧᮌᮧᮁ, bahasa Belanda: Buitenzorg) adalah sebuah kota yang terletak di bagian barat Provinsi Jawa Barat, Indonesia. Kota Bogor terletak sekitar 51 km arah selatan dari Provinsi DKI Jakarta dan 120 km arah barat laut dari Kota Bandung, serta merupakan wilayah enklave dari Kabupaten Bogor. Pada akhir tahun 2024, jumlah penduduk Kota Bogor sebanyak 1.\r\n\r\nMasjid Agung Bogor berlokasi di Jl. Pengadilan, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 04:00 - 21:15 sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
         "address": "Jl. Nyi Raja Permas No.1, Cibogor, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16124",
-        "rating": 4.6,
+        "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/wm-masjid-agung-bogor-2d13ad9544.jpg",
+        "image": "/images/spots/1795963252_6b0c3974638bb_unnamed-37.jpg",
         "gallery": [
-            "/images/spots/wm-masjid-agung-bogor-2d13ad9544.jpg",
-            "/images/spots/wm-masjid-agung-bogor-f4e9bc9b8a.jpg",
-            "/images/spots/wm-masjid-agung-bogor-dd9d2fa854.jpg"
+            "/images/spots/1795963252_6b0c3974638bb_unnamed-37.jpg",
+            "/images/spots/1795963252_6b0c3974642f2_unnamed-38.jpg",
+            "/images/spots/1795963252_6b0c397464828_unnamed-39.jpg"
         ],
         "isPopular": false,
         "coordinates": {
-            "lat": -6.5933468,
-            "lng": 106.7916457
+            "lat": -6.59365,
+            "lng": 106.79124
         }
     },
     {
@@ -879,67 +872,21 @@
         "name": "Stasiun Bogor",
         "category": "Edukasi & Budaya",
         "description": "Stasiun kereta api utama Kota Bogor, ujung jalur KRL Commuter Line dari Jakarta.",
-        "detailedDescription": "Stasiun Bogor (BOO), pada masa kolonial Belanda bernama Station Buitenzorg, adalah stasiun kereta api kelas besar tipe A yang terletak di Jalan Nyi Raja Permas, Cibogor, Bogor Tengah, Kota Bogor. Stasiun yang terletak pada ketinggian +246 meter ini termasuk dalam Daerah Operasi I Jakarta serta menjadi stasiun paling selatan dalam pengelolaan KAI Commuter di Jabodetabek. Stasiun ini terletak di sebelah barat Alun-alun Kota Bogor menghadap Istana Bogor serta melayani kereta api Commuter Line dengan jarak 54,6 km arah selatan dari Jakarta Kota.\n\nStasiun Bogor berlokasi di Jl. Nyi Raja Permas No.1, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 24 jam sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
+        "detailedDescription": "Stasiun Bogor (BOO), pada masa kolonial Belanda bernama Station Buitenzorg, adalah stasiun kereta api kelas besar tipe A yang terletak di Jalan Nyi Raja Permas, Cibogor, Bogor Tengah, Kota Bogor. Stasiun yang terletak pada ketinggian +246 meter ini termasuk dalam Daerah Operasi I Jakarta serta menjadi stasiun paling selatan dalam pengelolaan KAI Commuter di Jabodetabek. Stasiun ini terletak di sebelah barat Alun-alun Kota Bogor menghadap Istana Bogor serta melayani kereta api Commuter Line dengan jarak 54,6 km arah selatan dari Jakarta Kota.\r\n\r\nStasiun Bogor berlokasi di Jl. Nyi Raja Permas No.1, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 24 jam sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
         "address": "Jl. Nyi Raja Permas No.1, Cibogor, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16124",
-        "rating": 4.6,
+        "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/wm-stasiun-bogor-f62866d6bd.jpg",
+        "image": "/images/spots/1795727797_6b08a1b52712f_stasiun-bogor-butuh-tambahan-atap-dan-tempat-duduk-di-peron.jpg",
         "gallery": [
-            "/images/spots/wm-stasiun-bogor-f62866d6bd.jpg",
-            "/images/spots/wm-stasiun-bogor-936188d6b5.jpg",
-            "/images/spots/wm-stasiun-bogor-c8bc457330.jpg"
+            "/images/spots/1795727797_6b08a1b52712f_stasiun-bogor-butuh-tambahan-atap-dan-tempat-duduk-di-peron.jpg",
+            "/images/spots/1795727797_6b08a1b5277de_images-3.jpg",
+            "/images/spots/1795727797_6b08a1b527d49_ifsz61rx69o2yey.jpg"
         ],
         "isPopular": false,
         "coordinates": {
             "lat": -6.5942707,
             "lng": 106.7908108
-        }
-    },
-    {
-        "id": 50,
-        "slug": "gedung-smpsma-negeri-1-bogor",
-        "name": "Gedung SMP/SMA Negeri 1 Bogor",
-        "category": "Edukasi & Budaya",
-        "description": "Gedung sekolah bersejarah di Kota Bogor yang dikenal sebagai bangunan cagar budaya.",
-        "detailedDescription": "Gedung SMP/SMA Negeri 1 Bogor adalah kawasan cagar budaya dan wisata edukasi di Jl. Ir. H. Juanda No.16, Kecamatan Bogor Tengah, Kota Bogor yang menyimpan nilai sejarah penting perkembangan kota.\n\nTerletak strategis di Jl. Ir. H. Juanda No.16, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 08:00 - 16:00 WIB.",
-        "address": "Jl. Ir. H. Juanda No.16, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122",
-        "rating": 4.5,
-        "operationalHours": "06.00 - 16.00 WIB",
-        "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/gedung-smpsma-negeri-1-bogor-2.jpg",
-        "gallery": [
-            "/images/spots/gedung-smpsma-negeri-1-bogor-2.jpg",
-            "/images/spots/gedung-smpsma-negeri-1-bogor-3.jpg",
-            "/images/spots/gedung-smpsma-negeri-1-bogor-1.jpg"
-        ],
-        "isPopular": false,
-        "coordinates": {
-            "lat": -6.5973325,
-            "lng": 106.7933381
-        }
-    },
-    {
-        "id": 51,
-        "slug": "kantor-pos-bogor",
-        "name": "Kantor Pos Bogor",
-        "category": "Edukasi & Budaya",
-        "description": "Kantor pos bersejarah di pusat Kota Bogor dengan bangunan bergaya kolonial.",
-        "detailedDescription": "Kantor Pos Bogor adalah kawasan cagar budaya dan wisata edukasi di Jl. Paledang, Kecamatan Bogor Tengah, Kota Bogor yang menyimpan nilai sejarah penting perkembangan kota.\n\nTerletak strategis di Jl. Ir. H. Juanda No.5, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 07:00 - 21:00 (Senin-Jumat); 18:00 (Sabtu-Minggu).",
-        "address": "Jl. Ir. H. Juanda No.5, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122",
-        "rating": 4.5,
-        "operationalHours": "08.00 - 16.00 WIB",
-        "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/wm-kantor-pos-bogor-d6f4a15747.jpg",
-        "gallery": [
-            "/images/spots/wm-kantor-pos-bogor-d6f4a15747.jpg",
-            "/images/spots/wm-kantor-pos-bogor-649be203b6.jpg",
-            "/images/spots/wm-kantor-pos-bogor-13f3025465.jpg"
-        ],
-        "isPopular": false,
-        "coordinates": {
-            "lat": -6.6002733,
-            "lng": 106.7950613
         }
     },
     {
@@ -953,11 +900,11 @@
         "rating": 4.5,
         "operationalHours": "08.00 - 16.00 WIB",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/gedung-pusat-penelitian-biologi-hq-1.jpg",
+        "image": "/images/spots/gedung-pusat-penelitian-biologi-1.jpg",
         "gallery": [
-            "/images/spots/gedung-pusat-penelitian-biologi-hq-1.jpg",
             "/images/spots/gedung-pusat-penelitian-biologi-1.jpg",
-            "/images/spots/gedung-pusat-penelitian-biologi-2.jpg"
+            "/images/spots/gedung-pusat-penelitian-biologi-2.jpg",
+            "/images/spots/gedung-pusat-penelitian-biologi-3.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -971,16 +918,16 @@
         "name": "Istana Batu Tulis",
         "category": "Edukasi & Budaya",
         "description": "Istana bersejarah di Batu Tulis, Bogor Selatan, di dekat Prasasti Batu Tulis; umumnya tidak dibuka bebas untuk umum.",
-        "detailedDescription": "Pakwan Pajajaran, atau hanya disebut Pakuan atau Pajajaran, adalah ibu kota dari Kerajaan Sunda yang pernah berdiri antara tahun 932–1579 M di Tatar Pasundan, wilayah sebelah barat dari pulau Jawa. Pada masa lalu, terdapat kebiasaan di Asia Tenggara untuk menyebut nama kerajaan dengan nama ibu kotanya, sehingga Kerajaan Sunda sering disebu sebagai Kerajaan Pajajaran. Kebanyakan sejarawan sepakat menempatkan letak Pakuan Pajajaran di daerah selatan Kota Bogor, Jawa Barat, terutama pada masa pemerintahan Raja Jayadewata (Sri Baduga Maharaja) yang berkuasa pada periode 1482-1521 M.\n\nIstana Batu Tulis berlokasi di Jl. Batutulis No.52, Kecamatan Bogor Selatan, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 06:00 - 21:00 WIB sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
+        "detailedDescription": "Pakwan Pajajaran, atau hanya disebut Pakuan atau Pajajaran, adalah ibu kota dari Kerajaan Sunda yang pernah berdiri antara tahun 932–1579 M di Tatar Pasundan, wilayah sebelah barat dari pulau Jawa. Pada masa lalu, terdapat kebiasaan di Asia Tenggara untuk menyebut nama kerajaan dengan nama ibu kotanya, sehingga Kerajaan Sunda sering disebu sebagai Kerajaan Pajajaran. Kebanyakan sejarawan sepakat menempatkan letak Pakuan Pajajaran di daerah selatan Kota Bogor, Jawa Barat, terutama pada masa pemerintahan Raja Jayadewata (Sri Baduga Maharaja) yang berkuasa pada periode 1482-1521 M.\r\n\r\nIstana Batu Tulis berlokasi di Jl. Batutulis No.52, Kecamatan Bogor Selatan, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 06:00 - 21:00 WIB sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
         "address": "Jl. Batutulis No.52, Batutulis, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16133",
         "rating": 4.5,
-        "operationalHours": "Tertutup untuk umum",
+        "operationalHours": "08:00 - 17:00",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/wm-istana-batu-tulis-ff3edeed9b.jpg",
+        "image": "/images/spots/1795940119_6b0bdf170f322_8775b0-08693988efe24488aa6ebbee5781256bmv2.avif",
         "gallery": [
-            "/images/spots/wm-istana-batu-tulis-ff3edeed9b.jpg",
-            "/images/spots/istana-batu-tulis-3.jpg",
-            "/images/spots/istana-batu-tulis-1.jpg"
+            "/images/spots/1795940119_6b0bdf170f322_8775b0-08693988efe24488aa6ebbee5781256bmv2.avif",
+            "/images/spots/1795940119_6b0bdf170fc2a_unnamed-95.webp",
+            "/images/spots/1795940119_6b0bdf1710324_unnamed-94.webp"
         ],
         "isPopular": false,
         "coordinates": {
@@ -994,16 +941,16 @@
         "name": "Kampung Pulo Geulis",
         "category": "Edukasi & Budaya",
         "description": "Kampung di pulau kecil Sungai Ciliwung, dikenal dengan keberagaman budaya dan kampung wisata.",
-        "detailedDescription": "6°36′19″S 106°48′15″E Pulo Geulis adalah nama sebuah lenceng sungai yang membentuk pulau kecil di tengah Sungai Ciliwung di Kota Bogor, tepatnya di sebelah selatan Kebun Raya Bogor. Pulau ini termasuk ke dalam RW 04, Kelurahan Babakan Pasar, Kecamatan Bogor Tengah.\n\nKampung Pulo Geulis berlokasi di Jl. Roda Pulo Geulis, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 08:00 - 17:00 WIB sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
+        "detailedDescription": "6°36′19″S 106°48′15″E Pulo Geulis adalah nama sebuah lenceng sungai yang membentuk pulau kecil di tengah Sungai Ciliwung di Kota Bogor, tepatnya di sebelah selatan Kebun Raya Bogor. Pulau ini termasuk ke dalam RW 04, Kelurahan Babakan Pasar, Kecamatan Bogor Tengah.\r\n\r\nKampung Pulo Geulis berlokasi di Jl. Roda Pulo Geulis, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 08:00 - 17:00 WIB sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
         "address": "Jl. Roda Pulo Geulis, Babakan Pasar, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16126",
-        "rating": 4.4,
+        "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/kampung-pulo-geulis-1.jpg",
+        "image": "/images/spots/1795960278_6b0c2dd6694a7_pulo-geulis-2.jpg",
         "gallery": [
-            "/images/spots/kampung-pulo-geulis-1.jpg",
-            "/images/spots/kampung-pulo-geulis-3.jpg",
-            "/images/spots/kampung-pulo-geulis-2.jpg"
+            "/images/spots/1795960278_6b0c2dd6694a7_pulo-geulis-2.jpg",
+            "/images/spots/1795960278_6b0c2dd669a90_pulo-geulis-1.jpg",
+            "/images/spots/1795960278_6b0c2dd669fab_pulo-geulis.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -1017,16 +964,16 @@
         "name": "Kampung Labirin",
         "category": "Edukasi & Budaya",
         "description": "Kampung wisata dengan lorong-lorong sempit dan mural di Kota Bogor.",
-        "detailedDescription": "Kampung wisata perkotaan dengan gang permukiman, atraksi komunitas, permainan tradisional, dan aktivitas budaya warga.\n\nTerletak strategis di Jl. Kebun Jukut, Babakan Pasar, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16126, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 10:00 (Sabtu-Minggu) - 15:00 (Sabtu-Minggu); Tutup (Senin-Jumat).",
+        "detailedDescription": "Kampung wisata perkotaan dengan gang permukiman, atraksi komunitas, permainan tradisional, dan aktivitas budaya warga.\r\n\r\nTerletak strategis di Jl. Kebun Jukut, Babakan Pasar, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16126, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 10:00 (Sabtu-Minggu) - 15:00 (Sabtu-Minggu); Tutup (Senin-Jumat).",
         "address": "Jl. Kebun Jukut, Babakan Pasar, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16126",
         "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/kampung-labirin-1.jpg",
+        "image": "/images/spots/1795960452_6b0c2e849a52d_kampung-labirin-3.jpg",
         "gallery": [
-            "/images/spots/kampung-labirin-1.jpg",
-            "/images/spots/kampung-labirin-2.jpg",
-            "/images/spots/kampung-labirin-3.jpg"
+            "/images/spots/1795960452_6b0c2e849a52d_kampung-labirin-3.jpg",
+            "/images/spots/1795960452_6b0c2e849aae6_unnamed-1.jpg",
+            "/images/spots/1795960452_6b0c2e849b09d_unnamed-2.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -1040,16 +987,16 @@
         "name": "Kampung Batik Cibuluh",
         "category": "Edukasi & Budaya",
         "description": "Kampung pengrajin batik khas Bogor di Cibuluh; pengunjung dapat melihat proses pembuatan batik.",
-        "detailedDescription": "Kampung wisata edukasi batik yang mengembangkan batik cap dan tulis serta aktivitas belajar membatik dan ekonomi kreatif warga.\n\nTerletak strategis di Jl. Neglasari I, Cibuluh, Kecamatan Bogor Utara, Kota Bogor, Jawa Barat 16151, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 09:00 (Senin-Jumat) - 15:00 (Senin-Jumat); Tutup (Sabtu-Minggu).",
+        "detailedDescription": "Kampung wisata edukasi batik yang mengembangkan batik cap dan tulis serta aktivitas belajar membatik dan ekonomi kreatif warga.\r\n\r\nTerletak strategis di Jl. Neglasari I, Cibuluh, Kecamatan Bogor Utara, Kota Bogor, Jawa Barat 16151, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 09:00 (Senin-Jumat) - 15:00 (Senin-Jumat); Tutup (Sabtu-Minggu).",
         "address": "Jl. Neglasari I, Cibuluh, Kecamatan Bogor Utara, Kota Bogor, Jawa Barat 16151",
         "rating": 4.5,
-        "operationalHours": "08.00 - 17.00 WIB",
-        "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/kampung-batik-cibuluh-1.jpg",
+        "operationalHours": "08:00 - 17:00",
+        "ticketPrice": "Rp50,0000",
+        "image": "/images/spots/1795939964_6b0bde7c17796_tempimageoxpegi-62b9c635533a0d7de965e4e2.jpg",
         "gallery": [
-            "/images/spots/kampung-batik-cibuluh-1.jpg",
-            "/images/spots/kampung-batik-cibuluh-3.jpg",
-            "/images/spots/kampung-batik-cibuluh-2.jpg"
+            "/images/spots/1795939964_6b0bde7c17796_tempimageoxpegi-62b9c635533a0d7de965e4e2.jpg",
+            "/images/spots/1795939964_6b0bde7c181ec_img-20190824-wa0026.jpg",
+            "/images/spots/1795939964_6b0bde7c18838_99102-1024x770.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -1061,18 +1008,18 @@
         "id": 57,
         "slug": "the-jungle-waterpark-bogor",
         "name": "The Jungle Waterpark Bogor",
-        "category": "Alam & Curug",
+        "category": "Rekreasi & Wahana",
         "description": "Taman rekreasi air dengan kolam renang, seluncuran, dan wahana air untuk keluarga di Bogor.",
-        "detailedDescription": "Taman rekreasi air keluarga di kawasan Bogor Nirwana Residence.\n\nTerletak strategis di Jl. Bogor Nirwana Boulevard, Perumahan Bogor Nirwana Residence, Mulyaharja, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16132, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 09:00 (Setiap hari) - 17:00 (Setiap hari).",
+        "detailedDescription": "Taman rekreasi air keluarga di kawasan Bogor Nirwana Residence.\r\n\r\nTerletak strategis di Jl. Bogor Nirwana Boulevard, Perumahan Bogor Nirwana Residence, Mulyaharja, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16132, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 09:00 (Setiap hari) - 17:00 (Setiap hari).",
         "address": "Jl. Bogor Nirwana Boulevard, Perumahan Bogor Nirwana Residence, Mulyaharja, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16132",
-        "rating": 4.6,
-        "operationalHours": "08.00 - 17.00 WIB",
+        "rating": 4.5,
+        "operationalHours": "08:00 - 17:00",
         "ticketPrice": "Rp85.000 weekday; Rp100.000 weekend/libur nasional (harga normal pada FAQ; promo dapat berubah)",
-        "image": "/images/spots/the-jungle-waterpark-bogor-1.jpg",
+        "image": "/images/spots/1795939115_6b0bdb2b592f1_unnamed-83.webp",
         "gallery": [
-            "/images/spots/the-jungle-waterpark-bogor-1.jpg",
-            "/images/spots/the-jungle-waterpark-bogor-3.jpg",
-            "/images/spots/the-jungle-waterpark-bogor-2.jpg"
+            "/images/spots/1795939115_6b0bdb2b592f1_unnamed-83.webp",
+            "/images/spots/1795939115_6b0bdb2b599a2_unnamed-81.webp",
+            "/images/spots/1795939115_6b0bdb2b5a7cb_unnamed-82.webp"
         ],
         "isPopular": false,
         "coordinates": {
@@ -1084,18 +1031,19 @@
         "id": 58,
         "slug": "jbound",
         "name": "JBound",
-        "category": "Alam & Curug",
+        "category": "Rekreasi & Wahana",
         "description": "Tempat rekreasi dan olahraga di Kota Bogor.",
-        "detailedDescription": "JBound merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Bogor Nirwana Residence, Kecamatan Bogor Selatan., Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Bogor Nirwana Residence, Ranggamekar, Kecamatan Bogor Selatan., Kota Bogor, Jawa Barat 16135, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 08:30 (Senin-Jumat); 08:00 (Sabtu-Minggu) - 17:00.",
+        "detailedDescription": "JBound merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Bogor Nirwana Residence, Kecamatan Bogor Selatan., Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Bogor Nirwana Residence, Ranggamekar, Kecamatan Bogor Selatan., Kota Bogor, Jawa Barat 16135, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 08:30 (Senin-Jumat); 08:00 (Sabtu-Minggu) - 17:00.",
         "address": "Jl. Bogor Nirwana Residence, Ranggamekar, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16135",
         "rating": 4.5,
-        "operationalHours": "08.00 - 17.00 WIB",
+        "operationalHours": "08:00 - 17:00",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/jbound-1.jpg",
+        "image": "/images/spots/1795939233_6b0bdba16dd1f_unnamed-85.webp",
         "gallery": [
-            "/images/spots/jbound-1.jpg",
-            "/images/spots/jbound-gallery-3.jpg",
-            "/images/spots/jbound-gallery-1.jpg"
+            "/images/spots/1795939233_6b0bdba16dd1f_unnamed-85.webp",
+            "/images/spots/1795939233_6b0bdba16e631_unnamed-86.webp",
+            "/images/spots/1795939233_6b0bdba16ed82_unnamed-87.webp",
+            "/images/spots/1795939233_6b0bdba16fab0_unnamed-84.webp"
         ],
         "isPopular": false,
         "coordinates": {
@@ -1107,17 +1055,17 @@
         "id": 59,
         "slug": "kampoeng-air-katulampa",
         "name": "Kampoeng Air Katulampa",
-        "category": "Alam & Curug",
+        "category": "Rekreasi & Wahana",
         "description": "Kawasan wisata air di Bendungan Katulampa di Sungai Ciliwung yang juga menjadi pos pemantau debit air.",
         "detailedDescription": "Kampoeng Air Katulampa merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Bendung, Kecamatan Bogor Timur., Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Katulampa Raya No.45, Katulampa, Kecamatan Bogor Timur., Kota Bogor, Jawa Barat 16144, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 8:00 - 18:00.",
         "address": "Jl. Katulampa Raya No.45, Katulampa, Kecamatan Bogor Timur, Kota Bogor, Jawa Barat 16144",
         "rating": 4.5,
         "operationalHours": "08.00 - 18.00 WIB",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/wm-kampoeng-air-katulampa-ec01c44f22.jpg",
+        "image": "/images/spots/kampoeng-air-katulampa-1.jpg",
         "gallery": [
-            "/images/spots/wm-kampoeng-air-katulampa-ec01c44f22.jpg",
             "/images/spots/kampoeng-air-katulampa-1.jpg",
+            "/images/spots/kampoeng-air-katulampa-2.jpg",
             "/images/spots/kampoeng-air-katulampa-3.jpg"
         ],
         "isPopular": false,
@@ -1130,17 +1078,17 @@
         "id": 60,
         "slug": "sport-club-danau-bogor-raya",
         "name": "Sport Club Danau Bogor Raya",
-        "category": "Alam & Curug",
+        "category": "Rekreasi & Wahana",
         "description": "Klub olahraga dan rekreasi di sekitar Danau Bogor Raya.",
         "detailedDescription": "Malvino Fajaro (lahir 12 Agustus 1982) adalah salah seorang aktor berkebangsaan Indonesia. Putra pasangan Johnny Lintau dan Indry Olivia ini sewaktu kecil pernah menghias layar kaca dalam sebuah iklan produk makanan cepat saji di Televisi sekitar tahun 1995. Malvino telah membintangi lebih Dari 20 product untuk iklan televisi ( TVC - Main Talent ), Puluhan Judul FTV serta Sinetron TV, Belasan Judul acara TV sebagai Presenternya.\n\nSport Club Danau Bogor Raya berlokasi di Jl. Danau Bogor Raya Blok AI, Kecamatan Bogor Timur, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 6:00 - 21:00 sebagai bagian dari rute jelajah alam & curug di Kota Bogor.",
         "address": "Jl. Danau Bogor Raya Blok AI, Katulampa, Kecamatan Bogor Timur, Kota Bogor, Jawa Barat 16144",
         "rating": 4.5,
         "operationalHours": "06.00 - 21.00 WIB",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/sport-club-danau-bogor-raya-2.jpg",
+        "image": "/images/spots/sport-club-danau-bogor-raya-1.jpg",
         "gallery": [
-            "/images/spots/sport-club-danau-bogor-raya-2.jpg",
             "/images/spots/sport-club-danau-bogor-raya-1.jpg",
+            "/images/spots/sport-club-danau-bogor-raya-2.jpg",
             "/images/spots/sport-club-danau-bogor-raya-3.jpg"
         ],
         "isPopular": false,
@@ -1153,18 +1101,18 @@
         "id": 61,
         "slug": "kolam-renang-monte-carlo",
         "name": "Kolam Renang Monte Carlo",
-        "category": "Alam & Curug",
+        "category": "Rekreasi & Wahana",
         "description": "Kolam renang umum di Kota Bogor.",
-        "detailedDescription": "Kolam Renang Monte Carlo merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Tarumanegara I, Kecamatan Bogor Selatan, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Tarumanegara I, Cipaku, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16133, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 7:00 - 19:00 (Senin-Jumat, Minggu); 21:00 (Sabtu).",
+        "detailedDescription": "Kolam Renang Monte Carlo merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Tarumanegara I, Kecamatan Bogor Selatan, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Tarumanegara I, Cipaku, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16133, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 7:00 - 19:00 (Senin-Jumat, Minggu); 21:00 (Sabtu).",
         "address": "Jl. Tarumanegara I, Cipaku, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16133",
-        "rating": 4.4,
-        "operationalHours": "07.00 - 21.00 WIB",
+        "rating": 4.5,
+        "operationalHours": "07:00 - 21:00",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/kolam-renang-monte-carlo-2.jpg",
+        "image": "/images/spots/1795939419_6b0bdc5ba928b_unnamed-89.webp",
         "gallery": [
-            "/images/spots/kolam-renang-monte-carlo-2.jpg",
-            "/images/spots/kolam-renang-monte-carlo-3.jpg",
-            "/images/spots/kolam-renang-monte-carlo-1.jpg"
+            "/images/spots/1795939419_6b0bdc5ba928b_unnamed-89.webp",
+            "/images/spots/1795939419_6b0bdc5ba9a4e_unnamed-90.webp",
+            "/images/spots/1795939419_6b0bdc5baa151_unnamed-88.webp"
         ],
         "isPopular": false,
         "coordinates": {
@@ -1176,18 +1124,18 @@
         "id": 62,
         "slug": "sagara-swimming-pool",
         "name": "Sagara Swimming Pool",
-        "category": "Alam & Curug",
+        "category": "Rekreasi & Wahana",
         "description": "Kolam renang untuk keluarga dan umum di Kota Bogor.",
-        "detailedDescription": "Sagara Swimming Pool merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Pamoyanan No.232, Kecamatan Bogor Selatan, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Pamoyanan No.232, Ranggamekar, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16136, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 6:00 - 19:00.",
+        "detailedDescription": "Sagara Swimming Pool merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Pamoyanan No.232, Kecamatan Bogor Selatan, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Pamoyanan No.232, Ranggamekar, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16136, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 6:00 - 19:00.",
         "address": "Jl. Pamoyanan No.232, Ranggamekar, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16136",
-        "rating": 4.4,
-        "operationalHours": "06.00 - 19.00 WIB",
+        "rating": 4.5,
+        "operationalHours": "06:00 - 19:00",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/sagara-swimming-pool-2.jpg",
+        "image": "/images/spots/1795939504_6b0bdcb01a9a4_unnamed-91.webp",
         "gallery": [
-            "/images/spots/sagara-swimming-pool-2.jpg",
-            "/images/spots/sagara-swimming-pool-1.jpg",
-            "/images/spots/sagara-swimming-pool-3.jpg"
+            "/images/spots/1795939504_6b0bdcb01a9a4_unnamed-91.webp",
+            "/images/spots/1795939504_6b0bdcb01b022_unnamed-92.webp",
+            "/images/spots/1795939504_6b0bdcb01b5c9_unnamed-93.webp"
         ],
         "isPopular": false,
         "coordinates": {
@@ -1196,44 +1144,21 @@
         }
     },
     {
-        "id": 64,
-        "slug": "bogor-green-forest",
-        "name": "Bogor Green Forest",
-        "category": "Alam & Curug",
-        "description": "Kawasan wisata alam bernuansa hutan di Bogor dengan area bermain dan bersantai.",
-        "detailedDescription": "Bogor Green Forest merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Raya Gunung Gadung, Kecamatan Bogor Selatan., Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. RE. Soemantadiredja No.99, Pamoyanan, Kecamatan Bogor Selatan., Kota Bogor, Jawa Barat 16136, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 08:00 - 17:00 WIB.",
-        "address": "Jl. RE. Soemantadiredja No.99, Pamoyanan, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16136",
-        "rating": 4.6,
-        "operationalHours": "24 Jam",
-        "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/bogor-green-forest-hq-1.jpg",
-        "gallery": [
-            "/images/spots/bogor-green-forest-hq-1.jpg",
-            "/images/spots/bogor-green-forest-2.jpg",
-            "/images/spots/bogor-green-forest-1.jpg"
-        ],
-        "isPopular": false,
-        "coordinates": {
-            "lat": -6.6494907,
-            "lng": 106.806108
-        }
-    },
-    {
         "id": 66,
         "slug": "bogor-golf-club",
-        "name": "Bogor Golf Club",
-        "category": "Alam & Curug",
+        "name": "RSJMM Heritage Golf Field (HGF)",
+        "category": "Rekreasi & Wahana",
         "description": "Bogor Golf Club merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Dr. Sumeru, Kecamatan Bogor Barat, Kota Bogor dengan pepohonan teduh serta udara sejuk.",
-        "detailedDescription": "Bogor Golf Club merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Dr. Sumeru, Kecamatan Bogor Barat, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Dr. Sumeru, Menteng, Kecamatan Bogor Barat, Kota Bogor, Jawa Barat 16111, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 6:00 - 17:00.",
+        "detailedDescription": "Bogor Golf Club merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Dr. Sumeru, Kecamatan Bogor Barat, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Dr. Sumeru, Menteng, Kecamatan Bogor Barat, Kota Bogor, Jawa Barat 16111, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 6:00 - 17:00.",
         "address": "Jl. Dr. Sumeru, Menteng, Kecamatan Bogor Barat, Kota Bogor, Jawa Barat 16111",
-        "rating": 4.6,
-        "operationalHours": "6:00 - 17:00",
-        "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/bogor-golf-club-hq-3.jpg",
+        "rating": 4.5,
+        "operationalHours": "05:00 - 22:00",
+        "ticketPrice": "170.000 (hari biasa)-290.000 (weekend)",
+        "image": "/images/spots/1795728244_6b08a37465e22_unnamed-2.jpg",
         "gallery": [
-            "/images/spots/bogor-golf-club-hq-3.jpg",
-            "/images/spots/bogor-golf-club-hq-1.jpg",
-            "/images/spots/bogor-golf-club-hq-2.jpg"
+            "/images/spots/1795728244_6b08a37465e22_unnamed-2.jpg",
+            "/images/spots/1795728244_6b08a374678e3_unnamed-3.jpg",
+            "/images/spots/1795728244_6b08a374680ef_unnamed-4.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -1245,18 +1170,19 @@
         "id": 67,
         "slug": "rancamaya-country-club",
         "name": "Rancamaya Country Club",
-        "category": "Alam & Curug",
+        "category": "Rekreasi & Wahana",
         "description": "Rancamaya Country Club merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Rancamaya Utama, Kecamatan Bogor Selatan, Kota Bogor dengan pepohonan teduh serta udara sejuk.",
-        "detailedDescription": "Rancamaya Country Club merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Rancamaya Utama, Kecamatan Bogor Selatan, Kota Bogor dengan pepohonan teduh serta udara sejuk.\n\nTerletak strategis di Jl. Rancamaya Utama, Rancamaya, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16139, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 5:45 - 18:00.",
+        "detailedDescription": "Rancamaya Country Club merupakan ruang terbuka hijau dan destinasi rekreasi keluarga di Jl. Rancamaya Utama, Kecamatan Bogor Selatan, Kota Bogor dengan pepohonan teduh serta udara sejuk.\r\n\r\nTerletak strategis di Jl. Rancamaya Utama, Rancamaya, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16139, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 5:45 - 18:00.",
         "address": "Jl. Rancamaya Utama, Rancamaya, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16139",
-        "rating": 4.7,
-        "operationalHours": "5:45 - 18:00",
+        "rating": 4.5,
+        "operationalHours": "05:45 - 18:00",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/rancamaya-country-club-hq-2.jpg",
+        "image": "/images/spots/1795932904_6b0bc2e8ef9df_unnamed-80.webp",
         "gallery": [
-            "/images/spots/rancamaya-country-club-hq-2.jpg",
-            "/images/spots/rancamaya-country-club-hq-1.jpg",
-            "/images/spots/wm-rancamaya-country-club-ec6820866b.jpg"
+            "/images/spots/1795932904_6b0bc2e8ef9df_unnamed-80.webp",
+            "/images/spots/1795932904_6b0bc2e8f019d_unnamed-79.webp",
+            "/images/spots/1795932904_6b0bc2e8f0f78_unnamed-78.webp",
+            "/images/spots/1795932904_6b0bc2e8f18c3_unnamed-77.webp"
         ],
         "isPopular": false,
         "coordinates": {
@@ -1275,11 +1201,11 @@
         "rating": 4.5,
         "operationalHours": "07.30 - 16.30 WIB",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/wm-balai-penelitian-taman-rempa-31d25b4eed.jpg",
+        "image": "/images/spots/balai-penelitian-taman-rempah-dan-obat-1.jpg",
         "gallery": [
-            "/images/spots/wm-balai-penelitian-taman-rempa-31d25b4eed.jpg",
-            "/images/spots/wm-balai-penelitian-taman-rempa-30670b8f25.jpg",
-            "/images/spots/balai-penelitian-taman-rempah-dan-obat-1.jpg"
+            "/images/spots/balai-penelitian-taman-rempah-dan-obat-1.jpg",
+            "/images/spots/balai-penelitian-taman-rempah-dan-obat-2.jpg",
+            "/images/spots/balai-penelitian-taman-rempah-dan-obat-3.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -1295,7 +1221,7 @@
         "description": "Kebun percobaan pertanian (BRIN/Kementan) di Cimanggu untuk penelitian dan edukasi tanaman.",
         "detailedDescription": "Kebun percobaan/area edukasi pertanian; perlu konfirmasi apakah dibuka untuk kunjungan wisata.\n\nTerletak strategis di Jl. Tentara Pelajar No.3, Menteng, Kecamatan Bogor Barat, Kota Bogor, Jawa Barat 16111, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 24 jam.",
         "address": "Jl. Tentara Pelajar No.3, Menteng, Kecamatan Bogor Barat, Kota Bogor, Jawa Barat 16111",
-        "rating": 4.4,
+        "rating": 4.5,
         "operationalHours": "07.30 - 16.00 WIB",
         "ticketPrice": "Gratis / Tiket kawasan",
         "image": "/images/spots/kebun-percobaan-cimanggu-1.jpg",
@@ -1321,11 +1247,11 @@
         "rating": 4.5,
         "operationalHours": "08.00 - 17.00 WIB",
         "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/inti-agro-wisata-edukatif-bogor-3.jpg",
+        "image": "/images/spots/inti-agro-wisata-edukatif-bogor-1.jpg",
         "gallery": [
-            "/images/spots/inti-agro-wisata-edukatif-bogor-3.jpg",
             "/images/spots/inti-agro-wisata-edukatif-bogor-1.jpg",
-            "/images/spots/inti-agro-wisata-edukatif-bogor-2.jpg"
+            "/images/spots/inti-agro-wisata-edukatif-bogor-2.jpg",
+            "/images/spots/inti-agro-wisata-edukatif-bogor-3.jpg"
         ],
         "isPopular": false,
         "coordinates": {
@@ -1334,279 +1260,124 @@
         }
     },
     {
-        "id": 71,
-        "slug": "botani-square",
-        "name": "Botani Square",
-        "category": "Kuliner",
-        "description": "Pusat perbelanjaan di Jl. Raya Pajajaran dengan toko, restoran, dan bioskop.",
-        "detailedDescription": "Botani Square (Aksara Sunda Baku: ᮘᮧᮒᮔᮤ ᮞᮨᮊᮥᮆᮁ) adalah pusat perbelanjaan atau mal terbesar dan terkemuka di Kota Bogor. Botani Square menawarkan konsep baru kepada pengunjung, yaitu menggunakan sistem square dan merupakan pertama di Kota Bogor. Mal ini dibuka sejak pertengahan 2006 dan memiliki luas sekitar 42.\n\nBotani Square berlokasi di Jl. Raya Pajajaran No.40, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 10:00 - 22:00 sebagai bagian dari rute jelajah kuliner di Kota Bogor.",
-        "address": "Jl. Raya Pajajaran No.40, Tegallega, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16129",
-        "rating": 4.7,
-        "operationalHours": "10.00 - 22.00 WIB",
-        "ticketPrice": "Gratis",
-        "image": "/images/spots/wm-botani-square-8f4aa39a25.jpg",
-        "gallery": [
-            "/images/spots/wm-botani-square-8f4aa39a25.jpg",
-            "/images/spots/wm-botani-square-09f8f91301.jpg",
-            "/images/spots/botani-square-2.jpg"
-        ],
-        "isPopular": false,
-        "coordinates": {
-            "lat": -6.6015649,
-            "lng": 106.8070461
-        }
-    },
-    {
-        "id": 72,
-        "slug": "bogor-trade-mall-btm",
-        "name": "Bogor Trade Mall (BTM)",
-        "category": "Kuliner",
-        "description": "Pusat perbelanjaan di pusat Kota Bogor dengan banyak tenant ritel dan kuliner.",
-        "detailedDescription": "Bogor Trade Mall (BTM) merupakan pusat kuliner dan perbelanjaan warga di Jl. Ir. H. Juanda No.68, Kecamatan Bogor Tengah, Kota Bogor yang ramai dikunjungi untuk menikmati sajian khas daerah.\n\nTerletak strategis di Jl. Ir. H. Juanda No.68, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 9:00 - 21:00.",
-        "address": "Jl. Ir. H. Juanda No.68, Paledang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16122",
-        "rating": 4.4,
-        "operationalHours": "09.00 - 21.00 WIB",
-        "ticketPrice": "Gratis",
-        "image": "/images/spots/wm-bogor-trade-mall-btm-217dd82de5.jpg",
-        "gallery": [
-            "/images/spots/wm-bogor-trade-mall-btm-217dd82de5.jpg",
-            "/images/spots/wm-bogor-trade-mall-btm-d86121c1e8.jpg",
-            "/images/spots/wm-bogor-trade-mall-btm-c161430947.jpg"
-        ],
-        "isPopular": false,
-        "coordinates": {
-            "lat": -6.6050687,
-            "lng": 106.7952921
-        }
-    },
-    {
         "id": 73,
         "slug": "bogor-junction",
-        "name": "Bogor Junction",
+        "name": "Bumi Semboja",
         "category": "Kuliner",
-        "description": "Pusat gaya hidup dan kuliner di Kota Bogor.",
-        "detailedDescription": "Bogor Junction merupakan pusat kuliner dan perbelanjaan warga di Jl. Sawo Jajar, Kecamatan Bogor Tengah, Kota Bogor yang ramai dikunjungi untuk menikmati sajian khas daerah.\n\nTerletak strategis di Jl. Jend. Sudirman No.11, Pabaton, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16121, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 8:00 - 21:30.",
-        "address": "Jl. Jend. Sudirman No.11, Pabaton, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16121",
-        "rating": 4.4,
-        "operationalHours": "08.00 - 21.30 WIB",
-        "ticketPrice": "Gratis",
-        "image": "/images/spots/wm-bogor-junction-2dcdfa4073.jpg",
+        "description": "Bumi Semboja adalah restoran bernuansa rumah klasik yang asri dan tenang di kawasan Kebon Kelapa, Bogor Tengah, yang menyajikan aneka masakan rumahan Nusantara dan kudapan tradisional.",
+        "detailedDescription": "Bumi Semboja merupakan destinasi kuliner hidden gem yang berlokasi di area pemukiman tenang Jl. Semboja No. 10, Kebon Kelapa, tidak jauh dari kawasan pusat kota dan Stasiun Bogor. Mengusung konsep rumah kolonial-tropis dengan halaman pepohonan rindang dan tata ruang vintage yang hangat, restoran ini menghadirkan suasana bersantap yang intim dan nyaman.\r\n\r\nMenu yang disajikan berfokus pada hidangan rumahan khas Nusantara dan peranakan dengan cita rasa autentik, mulai dari nasi goreng kampung, rawon, garang asem, aneka olahan ayam dan ikan, hingga pilihan kopi serta kue tradisional untuk teman bersantai sore.\r\n\r\nCocok untuk makan siang tenang bersama keluarga maupun pertemuan santai jauh dari kebisingan jalan raya utama. Restoran ini buka setiap Selasa–Minggu pukul 07.30–21.00 WIB (Senin tutup).",
+        "address": "Jl. Semboja No.10, RT.02/RW.08, Kb. Klp., Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16125",
+        "rating": 4.9,
+        "operationalHours": "Selasa - Minggu · 07:30 - 21:00",
+        "ticketPrice": "Rp 50.000-75.000/porsi",
+        "image": "/images/spots/1795929594_6b0bb5fa36b53_unnamed-47.webp",
         "gallery": [
-            "/images/spots/wm-bogor-junction-2dcdfa4073.jpg",
-            "/images/spots/wm-bogor-junction-69e51a1dbd.jpg",
-            "/images/spots/wm-bogor-junction-16418207ff.jpg"
+            "/images/spots/1795929594_6b0bb5fa36b53_unnamed-47.webp",
+            "/images/spots/1795929594_6b0bb5fa371a2_unnamed-48.webp",
+            "/images/spots/1795929594_6b0bb5fa3776a_unnamed-49.webp",
+            "/images/spots/1795929594_6b0bb5fa381f5_unnamed-50.webp"
         ],
         "isPopular": false,
         "coordinates": {
-            "lat": -6.58892,
-            "lng": 106.79634
-        }
-    },
-    {
-        "id": 74,
-        "slug": "plaza-indah-bogor",
-        "name": "Plaza Indah Bogor",
-        "category": "Kuliner",
-        "description": "Pusat perbelanjaan di pusat Kota Bogor dengan toko dan area makan.",
-        "detailedDescription": "Lippo Plaza Ekalokasari Bogor (sebelumnya bernama Lippo Plaza Bogor dan Ekalokasari Plaza atau disingkat Elok Plaza) (Aksara Sunda Baku: ᮜᮤᮕ᮪ᮕᮧ ᮕᮣᮐ ᮘᮧᮌᮧᮁ) adalah salah satu pusat perbelanjaan atau mal terkemuka di Kota Bogor. Mal ini terdapat di kawasan Sukasari, Bogor Timur, Bogor. Mal ini bersebelahan dengan toko oleh-oleh khas Bogor Roti Unyil Venus yang berlokasi di Ruko V-Point Pajajaran.\n\nPlaza Indah Bogor berlokasi di Jl. KH. Sholeh Iskandar, Kecamatan Tanah Sareal, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 9:00 - 21:00 sebagai bagian dari rute jelajah kuliner di Kota Bogor.",
-        "address": "Jl. KH. Sholeh Iskandar, Kedungbadak, Kecamatan Tanah Sareal, Kota Bogor, Jawa Barat 16164",
-        "rating": 4.4,
-        "operationalHours": "09.00 - 21.00 WIB",
-        "ticketPrice": "Gratis",
-        "image": "/images/spots/plaza-indah-bogor-3.jpg",
-        "gallery": [
-            "/images/spots/plaza-indah-bogor-3.jpg",
-            "/images/spots/plaza-indah-bogor-1.jpg",
-            "/images/spots/plaza-indah-bogor-2.jpg"
-        ],
-        "isPopular": false,
-        "coordinates": {
-            "lat": -6.5616274,
-            "lng": 106.7907867
-        }
-    },
-    {
-        "id": 75,
-        "slug": "lippo-plaza-ekalokasari",
-        "name": "Lippo Plaza Ekalokasari",
-        "category": "Kuliner",
-        "description": "Pusat perbelanjaan di kawasan Ekalokasari dengan restoran, toko, dan area bermain anak.",
-        "detailedDescription": "Lippo Plaza Ekalokasari merupakan pusat kuliner dan perbelanjaan warga di Jl. Raya Bogor - Sukabumi, Kecamatan Bogor Timur., Kota Bogor yang ramai dikunjungi untuk menikmati sajian khas daerah.\n\nTerletak strategis di Jl. Siliwangi No.123, Sukasari, Kecamatan Bogor Timur., Kota Bogor, Jawa Barat 16142, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 10:00 - 21:00 (Senin-Jumat); 22:00 (Sabtu-Minggu).",
-        "address": "Jl. Siliwangi No.123, Sukasari, Kecamatan Bogor Timur, Kota Bogor, Jawa Barat 16142",
-        "rating": 4.5,
-        "operationalHours": "10.00 - 22.00 WIB",
-        "ticketPrice": "Gratis",
-        "image": "/images/spots/wm-lippo-plaza-ekalokasari-0a57230923.jpg",
-        "gallery": [
-            "/images/spots/wm-lippo-plaza-ekalokasari-0a57230923.jpg",
-            "/images/spots/lippo-plaza-ekalokasari-2.jpg",
-            "/images/spots/lippo-plaza-ekalokasari-1.jpg"
-        ],
-        "isPopular": false,
-        "coordinates": {
-            "lat": -6.6216357,
-            "lng": 106.8170643
-        }
-    },
-    {
-        "id": 76,
-        "slug": "pangrango-plaza",
-        "name": "Pangrango Plaza",
-        "category": "Kuliner",
-        "description": "Pangrango Plaza merupakan pusat kuliner dan perbelanjaan warga di Jl. Raya Pajajaran No.25, Kecamatan Bogor Tengah, Kota Bogor yang ramai dikunjungi untuk menikmati sajian khas daerah.",
-        "detailedDescription": "Pangrango Plaza merupakan pusat kuliner dan perbelanjaan warga di Jl. Raya Pajajaran No.25, Kecamatan Bogor Tengah, Kota Bogor yang ramai dikunjungi untuk menikmati sajian khas daerah.\n\nTerletak strategis di Jl. Raya Pajajaran No.25, Babakan, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16128, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 10:00 - 22:00.",
-        "address": "Jl. Raya Pajajaran No.25, Babakan, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16128",
-        "rating": 4.3,
-        "operationalHours": "10:00 - 22:00",
-        "ticketPrice": "Gratis",
-        "image": "/images/spots/pangrango-plaza-hq-1.jpg",
-        "gallery": [
-            "/images/spots/pangrango-plaza-hq-1.jpg",
-            "/images/spots/pangrango-plaza-hq-3.jpg",
-            "/images/spots/pangrango-plaza-hq-2.jpg"
-        ],
-        "isPopular": false,
-        "coordinates": {
-            "lat": -6.5954656,
-            "lng": 106.8057665
+            "lat": -6.59315,
+            "lng": 106.78762
         }
     },
     {
         "id": 77,
         "slug": "pusat-grosir-bogor",
-        "name": "Pusat Grosir Bogor",
+        "name": "Bumi Aki",
         "category": "Kuliner",
-        "description": "Pusat grosir pakaian dan barang di Kota Bogor.",
-        "detailedDescription": "Pusat Grosir Bogor merupakan pusat kuliner dan perbelanjaan warga di Jl. Merdeka No.110, Kecamatan Bogor Tengah, Kota Bogor yang ramai dikunjungi untuk menikmati sajian khas daerah.\n\nTerletak strategis di Jl. Merdeka No.110, Ciwaringin, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16124, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 9:00 - 20:00.",
-        "address": "Jl. Merdeka No.110, Ciwaringin, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16124",
-        "rating": 4.3,
-        "operationalHours": "09.00 - 20.00 WIB",
-        "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/pusat-grosir-bogor-hq-1.jpg",
+        "description": "Bumi Aki adalah restoran keluarga bernuansa alam yang nyaman dan luas di kawasan Pajajaran, Bogor Utara, yang menyajikan beragam hidangan khas Sunda legendaris seperti sate kambing, nasi liwet, dan gurame.",
+        "detailedDescription": "Bumi Aki merupakan salah satu restoran keluarga legendaris dan favorit di Kota Bogor yang berlokasi strategis di Jl. Raya Pajajaran No. 51, Bantarjati, Bogor Utara. Restoran ini menawarkan suasana bersantap yang hangat dengan sentuhan arsitektur tradisional bernuansa alam yang luas, asri, dan ramah keluarga.\r\n\r\nMenyajikan beragam hidangan autentik khas Sunda dan Nusantara, menu andalan yang paling diminati di tempat ini antara lain sate kambing, gulai kambing, nasi liwet, gurame bakar, sop buntut, serta aneka olahan sambal dan lalapan segar. Tersedia pula pilihan hidangan ramah vegetarian untuk melengkapi variasi sajian.\r\n\r\nDilengkapi dengan fasilitas ruang makan privat (private dining room), area bermain anak, serta area parkir yang luas, Bumi Aki sangat ideal untuk acara makan bersama keluarga besar maupun jamuan khusus. Restoran ini buka setiap Senin–Jumat dan Minggu pukul 07.00–22.00 WIB, serta Sabtu pukul 07.00–23.00 WIB.",
+        "address": "Jl. Raya Pajajaran No.51, RT.04/RW.13, Bantarjati, Kec. Bogor Utara, Kota Bogor, Jawa Barat 16153",
+        "rating": 4.7,
+        "operationalHours": "07:00 - 23:00",
+        "ticketPrice": "Rp 25.000-225.000/porsi",
+        "image": "/images/spots/1795928881_6b0bb3316fd67_unnamed-45.webp",
         "gallery": [
-            "/images/spots/pusat-grosir-bogor-hq-1.jpg",
-            "/images/spots/pusat-grosir-bogor-1.jpg",
-            "/images/spots/pusat-grosir-bogor-2.jpg"
+            "/images/spots/1795928881_6b0bb3316fd67_unnamed-45.webp",
+            "/images/spots/1795928881_6b0bb3317055f_unnamed-44.webp",
+            "/images/spots/1795928881_6b0bb33170b48_unnamed-46.webp",
+            "/images/spots/1795928881_6b0bb331710be_unnamed-43.webp",
+            "/images/spots/1795928881_6b0bb33171a4e_unnamed-42.webp"
         ],
         "isPopular": false,
         "coordinates": {
-            "lat": -6.5930014,
-            "lng": 106.7874872
+            "lat": -6.57845,
+            "lng": 106.80753
         }
     },
     {
         "id": 78,
         "slug": "pasar-kebon-kembang",
-        "name": "Pasar Kebon Kembang",
+        "name": "De' Leuit Jambal Rice Sensation",
         "category": "Kuliner",
-        "description": "Pasar tradisional besar di pusat Kota Bogor; menjual sayur, bahan makanan, dan kebutuhan harian.",
-        "detailedDescription": "Pasar Kebon Kembang merupakan pusat kuliner dan perbelanjaan warga di Jl. Pengadilan, Kecamatan Bogor Tengah, Kota Bogor yang ramai dikunjungi untuk menikmati sajian khas daerah.\n\nTerletak strategis di Jl. Dewi Sartika No.92, Cibogor, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16124, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 05:00 - 17:00 WIB.",
-        "address": "Jl. Dewi Sartika No.92, Cibogor, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16124",
-        "rating": 4.4,
-        "operationalHours": "07.00 - 17.00 WIB",
-        "ticketPrice": "Gratis",
-        "image": "/images/spots/wm-pasar-kebon-kembang-edda5e0e81.jpg",
+        "description": "De' Leuit Jambal Rice Sensation adalah restoran keluarga legendaris di kawasan Baranangsiang, Bogor Timur, yang terkenal dengan hidangan khas Nasi Jambal hangat berbalut daun pisang serta aneka masakan Sunda dan Nusantara.",
+        "detailedDescription": "De' Leuit Jambal Rice Sensation merupakan salah satu ikon kuliner keluarga di Kota Bogor yang berlokasi strategis di Jl. Pakuan, Baranangsiang, dekat area kampus IPB Baranangsiang dan akses Tol Jagorawi. Restoran ini menawarkan suasana makan yang luas, nyaman, dan ramah keluarga dengan pilihan area indoor, outdoor, serta fasilitas area bermain anak (kids' play area).\r\n\r\nSesuai namanya, menu andalan utama di tempat ini adalah Nasi Jambal—nasi pulen gurih dengan potongan ikan asin jambal roti yang disajikan hangat di atas daun pisang lengkap dengan pilihan lauk pendamping seperti ayam goreng lengkuas, empal gentong, tumis jambal, tahu tempe, lalapan segar, dan aneka sambal khas. Selain hidangan Sunda, tersedia pula variasi menu Nusantara dan pan-Asian hingga menu khusus anak.\r\n\r\nSangat cocok untuk acara makan bersama keluarga besar maupun jamuan rombongan. Restoran ini buka setiap Senin–Jumat pukul 10.00–21.00 WIB dan Sabtu–Minggu pukul 10.00–21.15 WIB.",
+        "address": "Jl. Pakuan Jl. Ciheuleut No.3, RT.04/RW.11, Baranangsiang, Kec. Bogor Tim., Kota Bogor, Jawa Barat 16143",
+        "rating": 4.2,
+        "operationalHours": "10:00 - 21:30",
+        "ticketPrice": "Rp 50.000-150.000/porsi",
+        "image": "/images/spots/1795928413_6b0bb15db012c_unnamed-38.webp",
         "gallery": [
-            "/images/spots/wm-pasar-kebon-kembang-edda5e0e81.jpg",
-            "/images/spots/wm-pasar-kebon-kembang-e86358ad08.jpg",
-            "/images/spots/wm-pasar-kebon-kembang-5e4dc7088b.jpg"
+            "/images/spots/1795928413_6b0bb15db012c_unnamed-38.webp",
+            "/images/spots/1795928413_6b0bb15db0b28_unnamed-40.webp",
+            "/images/spots/1795928413_6b0bb15dbed56_unnamed-39.webp",
+            "/images/spots/1795928413_6b0bb15dbf4ea_unnamed-41.webp",
+            "/images/spots/1795928413_6b0bb15dc003c_unnamed-36.webp"
         ],
         "isPopular": false,
         "coordinates": {
-            "lat": -6.5923871,
-            "lng": 106.7920386
+            "lat": -6.592387,
+            "lng": 106.81421
         }
     },
     {
         "id": 79,
         "slug": "pasar-anyar",
-        "name": "Pasar Anyar",
+        "name": "Kluwih Sunda Authentic",
         "category": "Kuliner",
-        "description": "Pasar tradisional di kawasan Suryakencana, Bogor, dekat kuliner khas Bogor.",
-        "detailedDescription": "Pasar Anyar merupakan pusat kuliner dan perbelanjaan warga di Jl. Dewi Sartika, Kecamatan Bogor Tengah, Kota Bogor yang ramai dikunjungi untuk menikmati sajian khas daerah.\n\nTerletak strategis di Jl. Dewi Sartika, Cibogor, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16121, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 9:00 - 15:30.",
-        "address": "Jl. Dewi Sartika, Cibogor, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16121",
-        "rating": 4.3,
-        "operationalHours": "03.00 - 17.00 WIB",
-        "ticketPrice": "Gratis",
-        "image": "/images/spots/pasar-anyar-3.jpg",
+        "description": "Kluwih Sunda Authentic adalah restoran keluarga populer di kawasan Baranangsiang, Bogor Timur, yang menyajikan hidangan khas Sunda autentik dalam suasana modern, terang, dan asri bernuansa teras tropis.",
+        "detailedDescription": "Kluwih Sunda Authentic merupakan salah satu destinasi kuliner keluarga favorit di Kota Bogor yang berlokasi strategis di Jl. Bina Marga No. 12, Baranangsiang, tidak jauh dari akses keluar Tol Jagorawi. Restoran ini mengusung konsep arsitektur modern tropis dengan area ruang makan yang luas, pencahayaan alami yang terang, serta pilihan area outdoor yang nyaman.\r\n\r\nMenyajikan beragam hidangan tradisional khas Sunda dengan cita rasa autentik, menu andalan di tempat ini meliputi nasi liwet, gurame cobek, ayam bakakak, sate maranggi, karedok, hingga berbagai pilihan sambal dadak dan lalapan segar. Sajian dihidangkan dengan porsi yang pas untuk santap bersama keluarga maupun rombongan.\r\n\r\nDilengkapi dengan fasilitas ruang makan privat (private dining room) dan area parkir yang memadai, Kluwih Sunda Authentic buka setiap Senin–Jumat pukul 11.00–21.00 WIB dan Sabtu–Minggu pukul 10.00–21.00 WIB.",
+        "address": "Jl. Bina Marga No.12, RT.04/RW.11, Baranangsiang, Kec. Bogor Tim., Kota Bogor, Jawa Barat 16143",
+        "rating": 4.5,
+        "operationalHours": "11:00 - 21:00",
+        "ticketPrice": "Rp 50.000-100.000/porsi",
+        "image": "/images/spots/1795927853_6b0baf2d9fd2e_unnamed-34.webp",
         "gallery": [
-            "/images/spots/pasar-anyar-3.jpg",
-            "/images/spots/pasar-anyar-2.jpg",
-            "/images/spots/pasar-anyar-1.jpg"
+            "/images/spots/1795927853_6b0baf2d9fd2e_unnamed-34.webp",
+            "/images/spots/1795927853_6b0baf2da044f_unnamed-33.webp",
+            "/images/spots/1795927853_6b0baf2da09f8_unnamed-32.webp",
+            "/images/spots/1795927853_6b0baf2da10bc_unnamed-31.webp"
         ],
         "isPopular": false,
         "coordinates": {
-            "lat": -6.591775,
-            "lng": 106.7925075
+            "lat": -6.60521,
+            "lng": 106.81242
         }
     },
     {
         "id": 80,
         "slug": "pasar-bogor",
-        "name": "Pasar Bogor",
+        "name": "Laksa Aut Khas Bogor \"Mang Wahyu\"",
         "category": "Kuliner",
-        "description": "Pasar Bogor merupakan pusat kuliner dan perbelanjaan warga di Jl. Suryakencana No.3, Kecamatan Bogor Tengah, Kota Bogor yang ramai dikunjungi untuk menikmati sajian khas daerah.",
-        "detailedDescription": "Pasar Bogor merupakan pusat kuliner dan perbelanjaan warga di Jl. Suryakencana No.3, Kecamatan Bogor Tengah, Kota Bogor yang ramai dikunjungi untuk menikmati sajian khas daerah.\n\nTerletak strategis di Jl. Suryakencana No.3, Babakan Pasar, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16126, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 7:00 - 17:00.",
-        "address": "Jl. Suryakencana No.3, Babakan Pasar, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16126",
-        "rating": 4.3,
-        "operationalHours": "7:00 - 17:00",
-        "ticketPrice": "Gratis",
-        "image": "/images/spots/pasar-bogor-hq-3.jpg",
+        "description": "Laksa Aut Khas Bogor \"Mang Wahyu\" adalah kuliner legendaris di kawasan Gang Aut, Suryakencana, yang menyajikan seporsi laksa berkuah kuning kental dan gurih racikan turun-temurun sejak era 1950-an.",
+        "detailedDescription": "Laksa Aut Khas Bogor \"Mang Wahyu\" merupakan salah satu destinasi kuliner legendaris di kawasan pecinan Jl. Suryakencana, tepatnya di Gang Aut, Kota Bogor. Dijajakan lintas generasi sejak tahun 1950-an, hidangan laksa di kedai ini mempertahankan resep otentik dan cara memasak tradisional menggunakan arang kayu untuk menjaga kekhasan aroma dan cita rasanya.\r\n\r\nSeporsi laksa disajikan dengan isian lengkap berupa ketupat, bihun, tauge, telur rebus, oncom merah, daun kemangi, serta taburan serundeng kelapa yang menyatu dengan kuah santan kuning kental dan gurih. Pengunjung juga dapat menambahkan pelengkap seperti kerupuk mie atau rempeyek untuk menambah tekstur renyah.\r\n\r\nCocok dikunjungi sebagai menu sarapan maupun makan siang santai di tepi jalan kawasan Gang Aut yang rindang. Kedai ini buka setiap hari mulai pukul 07.00 hingga 14.15 WIB dengan harga yang ramah di kantong.",
+        "address": "Jl. Suryakencana Gg. Aut, RT.01/RW.05, Gudang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16131",
+        "rating": 4.6,
+        "operationalHours": "07:00 - 14:15",
+        "ticketPrice": "Rp 1-25.000",
+        "image": "/images/spots/1795927524_6b0bade4eaca1_unnamed-28.webp",
         "gallery": [
-            "/images/spots/pasar-bogor-hq-3.jpg",
-            "/images/spots/pasar-bogor-hq-2.jpg",
-            "/images/spots/pasar-bogor-hq-1.jpg"
+            "/images/spots/1795927524_6b0bade4eaca1_unnamed-28.webp",
+            "/images/spots/1795927524_6b0bade4eba54_unnamed-29.webp",
+            "/images/spots/1795927524_6b0bade4ec070_unnamed-30.webp"
         ],
         "isPopular": false,
         "coordinates": {
-            "lat": -6.6037832,
-            "lng": 106.799882
-        }
-    },
-    {
-        "id": 81,
-        "slug": "pasar-sukasari",
-        "name": "Pasar Sukasari",
-        "category": "Kuliner",
-        "description": "Pasar tradisional di Kelurahan Sukasari, Kota Bogor.",
-        "detailedDescription": "Pasar Sukasari merupakan pusat kuliner dan perbelanjaan warga di Jl. Siliwangi, Kecamatan Bogor Timur., Kota Bogor yang ramai dikunjungi untuk menikmati sajian khas daerah.\n\nTerletak strategis di Jl. Siliwangi No.35, Sukasari, Kecamatan Bogor Timur., Kota Bogor, Jawa Barat 16133, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 7:00 - 18:00.",
-        "address": "Jl. Siliwangi No.35, Sukasari, Kecamatan Bogor Timur, Kota Bogor, Jawa Barat 16133",
-        "rating": 4.4,
-        "operationalHours": "07.00 - 18.00 WIB",
-        "ticketPrice": "Gratis",
-        "image": "/images/spots/wm-pasar-sukasari-e361ff9745.jpg",
-        "gallery": [
-            "/images/spots/wm-pasar-sukasari-e361ff9745.jpg",
-            "/images/spots/wm-pasar-sukasari-70971ae444.jpg",
-            "/images/spots/wm-pasar-sukasari-bc467a1baf.jpg"
-        ],
-        "isPopular": false,
-        "coordinates": {
-            "lat": -6.6184002,
-            "lng": 106.8128572
-        }
-    },
-    {
-        "id": 83,
-        "slug": "tugu-narkoba",
-        "name": "Tugu Narkoba",
-        "category": "Edukasi & Budaya",
-        "description": "Monumen anti-narkoba di Kota Bogor.",
-        "detailedDescription": "Tugu Narkoba adalah kawasan cagar budaya dan wisata edukasi di Jl. Sholeh Iskandar, Kecamatan Bogor Utara, Kota Bogor yang menyimpan nilai sejarah penting perkembangan kota.\n\nTerletak strategis di Jl. KS Tubun No.3208, Kedunghalang, Kecamatan Bogor Utara, Kota Bogor, Jawa Barat 16151, destinasi ini mudah dijangkau dari pusat Kota Bogor dan terbuka bagi pengunjung pada pukul 24 jam.",
-        "address": "Jl. KS Tubun No.3208, Kedunghalang, Kecamatan Bogor Utara, Kota Bogor, Jawa Barat 16151",
-        "rating": 4.2,
-        "operationalHours": "24 Jam",
-        "ticketPrice": "Gratis",
-        "image": "/images/spots/tugu-narkoba-2.jpg",
-        "gallery": [
-            "/images/spots/tugu-narkoba-2.jpg",
-            "/images/spots/tugu-narkoba-3.jpg",
-            "/images/spots/tugu-narkoba-1.jpg"
-        ],
-        "isPopular": false,
-        "coordinates": {
-            "lat": -6.5635858,
-            "lng": 106.8105408
+            "lat": -6.61058,
+            "lng": 106.80442
         }
     },
     {
@@ -1638,15 +1409,15 @@
         "name": "Lawang Salapan",
         "category": "Edukasi & Budaya",
         "description": "Bangunan gerbang bersejarah dengan sembilan pintu di kawasan Suryakencana, Bogor.",
-        "detailedDescription": "Tepas Lawang Salapan Dasakerta adalah salah satu ikon kota Bogor. Tepas Lawang Salapan atau yang disebut juga berandanya kota Bogor terletak di sebelah Tugu Kujang di pusat kota Bogor. Bangunan ini diresmikan pada tahun 2016.\n\nLawang Salapan berlokasi di Jl. Otto Iskandardinata, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 24 Jam sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
+        "detailedDescription": "Tepas Lawang Salapan Dasakerta adalah salah satu ikon kota Bogor. Tepas Lawang Salapan atau yang disebut juga berandanya kota Bogor terletak di sebelah Tugu Kujang di pusat kota Bogor. Bangunan ini diresmikan pada tahun 2016.\r\n\r\nLawang Salapan berlokasi di Jl. Otto Iskandardinata, Kecamatan Bogor Tengah, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 24 Jam sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
         "address": "Jl. Otto Iskandardinata, Tegallega, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16129",
-        "rating": 4.6,
+        "rating": 4.5,
         "operationalHours": "24 Jam",
         "ticketPrice": "Gratis",
-        "image": "/images/spots/lawang-salapan-1.jpg",
+        "image": "/images/spots/1795728875_6b08a5ebd2db2_istockphoto-1289402084-170667a.jpg",
         "gallery": [
-            "/images/spots/lawang-salapan-1.jpg",
-            "/images/spots/wm-lawang-salapan-3484363c47.jpg",
+            "/images/spots/1795728875_6b08a5ebd2db2_istockphoto-1289402084-170667a.jpg",
+            "/images/spots/1795728875_6b08a5ebd3228_25720-lawang-salapan.jpg",
             "/images/spots/1795728875_6b08a5ebd369f_pemasangan-bendera-merah-putih-di-lawang-salapan-kota-bogor-220807131808-986.jpg"
         ],
         "isPopular": false,
@@ -1656,26 +1427,242 @@
         }
     },
     {
-        "id": 86,
-        "slug": "lapangan-gor-pajajaran",
-        "name": "Lapangan GOR Pajajaran",
-        "category": "Edukasi & Budaya",
-        "description": "Lapangan olahraga dan GOR di Jl. Pajajaran, Kota Bogor.",
-        "detailedDescription": "Stadion Pajajaran adalah sebuah stadion sepak bola di Kota Bogor, Jawa Barat, yang juga merupakan markas klub sepak bola PSB Bogor. Stadion Pajajaran memiliki kapasitas 15. 000 tempat duduk.\n\nLapangan GOR Pajajaran berlokasi di Jl. Kesehatan No.6, Kecamatan Tanah Sareal, Kota Bogor. Pengunjung dapat mengakses kawasan ini pada jam operasional 7:00 - 24:00:00 sebagai bagian dari rute jelajah edukasi & budaya di Kota Bogor.",
-        "address": "Jl. A. Yani, Tanah Sareal, Kecamatan Tanah Sareal, Kota Bogor, Jawa Barat 16161",
-        "rating": 4.5,
-        "operationalHours": "07.00 - 24.00 WIB",
-        "ticketPrice": "Gratis / Tiket kawasan",
-        "image": "/images/spots/wm-lapangan-gor-pajajaran-fe9ae514e8.jpg",
+        "id": 91,
+        "slug": "kandang-ingkung-limasan-bogor-resto-kopi-jogja",
+        "name": "Kandang Ingkung Limasan Bogor Resto & Kopi Jogja",
+        "category": "Kuliner",
+        "description": "Kandang Ingkung Limasan Bogor adalah restoran bernuansa rumah joglo klasik khas Yogyakarta di kawasan Cibadak, Tanah Sareal, yang terkenal dengan hidangan ayam ingkung gurih dan kopi tubruk.",
+        "detailedDescription": "Kandang Ingkung Limasan Bogor Resto & Kopi Jogja menghadirkan atmosfer pedesaan Jawa yang kental di kawasan Cibadak, Tanah Sareal. Bangunan utamanya menggunakan arsitektur kayu limasan dan pendopo joglo terbuka yang dikelilingi taman hijau asri, memberikan pengalaman bersantap yang hangat dan menenangkan.\r\n\r\nHidangan andalan utamanya adalah Ayam Ingkung—ayam kampung utuh yang dimasak perlahan dengan santan dan bumbu rempah khas Jawa hingga dagingnya sangat empuk dan gurih, disajikan bersama nasi gurih, urap sayur, lalapan, serta sambal bawang dan sambal terasi. Tersedia pula menu pendamping seperti garang asem, tempe mendoan, pisang goreng, dan aneka wedang serta kopi khas Jogja.\r\n\r\nDilengkapi dengan area duduk luas yang ramah keluarga dan anak-anak, restoran ini buka setiap hari pukul 10.00–21.00 WIB.",
+        "address": "Jl. Randu, Jl. Seremped Barat No.2 No.01A, RT.01/RW.04, Cibadak, Tanah Sareal, Kota Bogor, Jawa Barat 16166",
+        "rating": 4.9,
+        "operationalHours": "10:00 - 21:00",
+        "ticketPrice": "Rp 50.000-75.000/porsi",
+        "image": "/images/spots/1795929916_6b0bb73ca726f_unnamed-51.webp",
         "gallery": [
-            "/images/spots/wm-lapangan-gor-pajajaran-fe9ae514e8.jpg",
-            "/images/spots/lapangan-gor-pajajaran-2.jpg",
-            "/images/spots/lapangan-gor-pajajaran-3.jpg"
+            "/images/spots/1795929916_6b0bb73ca726f_unnamed-51.webp",
+            "/images/spots/1795929916_6b0bb73ca7979_unnamed-52.webp",
+            "/images/spots/1795929916_6b0bb73ca7f28_unnamed-53.webp",
+            "/images/spots/1795929916_6b0bb73ca867d_unnamed-54.webp",
+            "/images/spots/1795929916_6b0bb73ca8dcb_unnamed-55.webp"
         ],
         "isPopular": false,
         "coordinates": {
-            "lat": -6.5773404,
-            "lng": 106.7987441
+            "lat": -6.54618,
+            "lng": 106.78529
+        }
+    },
+    {
+        "id": 92,
+        "slug": "sedjuk-bakmi-kopi-bogor",
+        "name": "SEDJUK BAKMI & KOPI BOGOR",
+        "category": "Kuliner",
+        "description": "Sedjuk Bakmi & Kopi Bogor adalah kedai bakmi dan kopi berkonsep taman terbuka yang teduh dan tersembunyi di kawasan Cibuluh, Bogor Utara.",
+        "detailedDescription": "Sedjuk Bakmi & Kopi Bogor merupakan salah satu spot kuliner hidden gem favorit di kawasan Bogor Utara yang berlokasi di area pemukiman Cibuluh. Tempat ini menawarkan konsep makan di ruang terbuka (outdoor garden) di bawah naungan pepohonan rindang yang membuat suasananya terasa sejuk dan santai sepanjang hari.\r\n\r\nMenu andalannya adalah bakmi ayam oven dengan berbagai pilihan topping kekinian seperti bakmi ayam oven sambal matah, bakmi ayam oven original, bakmi sei sapi, serta pendamping bakso goreng dan pangsit rebus. Selain bakmi, tersedia pula aneka minuman kopi susu dan minuman segar sebagai teman bersantai.\r\n\r\nCocok untuk sarapan santai, makan siang, maupun nongkrong sore bersama teman dan keluarga. Kedai ini buka setiap hari pukul 08.00–21.00 WIB.",
+        "address": "RT.02/RW.01, Cibuluh, Kec. Bogor Utara, Kota Bogor, Jawa Barat 16151",
+        "rating": 4.8,
+        "operationalHours": "08:00 - 21:00",
+        "ticketPrice": "Rp 50.000-70.000/porsi",
+        "image": "/images/spots/1795930156_6b0bb82cdf7b8_unnamed-57.webp",
+        "gallery": [
+            "/images/spots/1795930156_6b0bb82cdf7b8_unnamed-57.webp",
+            "/images/spots/1795930156_6b0bb82ce008b_unnamed-58.webp",
+            "/images/spots/1795930156_6b0bb82ce07e5_unnamed-59.webp",
+            "/images/spots/1795930156_6b0bb82ce0e7c_unnamed-60.webp"
+        ],
+        "isPopular": false,
+        "coordinates": {
+            "lat": -6.56534,
+            "lng": 106.81432
+        }
+    },
+    {
+        "id": 93,
+        "slug": "ngohiang-khas-bogor-gedung-dalam-154",
+        "name": "Ngohiang Khas Bogor Gedung Dalam 154",
+        "category": "Kuliner",
+        "description": "Ngohiang Khas Bogor Gedung Dalam 154 adalah kedai kuliner peranakan legendaris di Jl. Suryakencana yang menyajikan olahan daging gulung berbumbu rempah ngohiang dengan saus kacang asam manis khas.",
+        "detailedDescription": "Ngohiang Khas Bogor Gedung Dalam 154 merupakan ikon kuliner peranakan Tionghoa-Bogor yang telah melegenda di kawasan Jl. Suryakencana, Gudang, Bogor Tengah. Kedai ini terkenal mempertahankan resep otentik warisan keluarga dengan suasana tempat makan yang klasik dan bersahaja.\r\n\r\nSeporsi hidangan utamanya berisi potongan ngohiang daging goreng yang renyah di luar dan lembut di dalam, tahu goreng, kentang rebus, serta irisan acar lobak segar yang kemudian disiram kuah saus kental beraroma kacang dengan perpaduan rasa asam, manis, dan sedikit pedas.\r\n\r\nMenjadi destinasi wajib bagi pencinta kuliner nostalgia di pusat Kota Bogor. Kedai ini buka setiap hari pukul 09.00–18.00 WIB.",
+        "address": "Jl. Suryakencana No.154, RT.01/RW.10, Gudang, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16123",
+        "rating": 4.4,
+        "operationalHours": "09:00 - 18:00",
+        "ticketPrice": "Rp 25.000-50.000/porsi",
+        "image": "/images/spots/1795930622_6b0bb9fe579f2_unnamed-61.webp",
+        "gallery": [
+            "/images/spots/1795930622_6b0bb9fe579f2_unnamed-61.webp",
+            "/images/spots/1795930622_6b0bb9fe583f1_unnamed-62.webp",
+            "/images/spots/1795930622_6b0bb9fe58b1d_unnamed-63.webp",
+            "/images/spots/1795930622_6b0bb9fe5914a_unnamed-64.webp"
+        ],
+        "isPopular": false,
+        "coordinates": {
+            "lat": -6.60612,
+            "lng": 106.80128
+        }
+    },
+    {
+        "id": 94,
+        "slug": "ayam-goreng-warung-doyong-1",
+        "name": "Ayam Goreng Warung Doyong 1 ®",
+        "category": "Kuliner",
+        "description": "Ayam Goreng Warung Doyong 1 adalah kedai kuliner legendaris di kawasan Bondongan, Bogor Selatan, yang menyajikan ayam goreng kampung empuk dengan bumbu meresap dan sambal pedas khas masakan rumahan.",
+        "detailedDescription": "Ayam Goreng Warung Doyong 1 merupakan salah satu destinasi kuliner legendaris dan hidden gem di Kota Bogor yang telah eksis lintas generasi di kawasan Jl. Pahlawan, Bondongan. Meski tampil dengan bangunan warung yang sederhana, cita rasa ayam kampung gorengnya tetap menjadi buruan warga lokal maupun wisatawan berkat proses pengolahan tradisional menggunakan tungku kayu bakar.\r\n\r\nMenu andalan di tempat ini adalah ayam goreng kampung yang dibumbui rempah khas hingga meresap ke tulang, disajikan hangat bersama sambal terasi pedas yang menggugah selera. Pengunjung juga dapat memesan lauk pendamping klasik seperti tahu goreng, tempe, sayur asem segar, petai goreng, hingga lalapan mentah.\r\n\r\nKarena porsinya terbatas dan selalu ramai sejak pagi, pengunjung disarankan datang lebih awal sebelum kehabisan. Kedai ini buka setiap Selasa–Minggu pukul 08.00–14.00 WIB (Senin tutup).",
+        "address": "Jl. Pahlawan No.43, RT.02/RW.08, Bondongan, Kec. Bogor Sel., Kota Bogor, Jawa Barat 16132",
+        "rating": 4.6,
+        "operationalHours": "Selasa, Rabu, Kamis, Jumat, Sabtu, Minggu · 08:00 - 14:00",
+        "ticketPrice": "Rp25.000-50.000/porsi",
+        "image": "/images/spots/1795930911_6b0bbb1f58a57_unnamed-65.jpg",
+        "gallery": [
+            "/images/spots/1795930911_6b0bbb1f58a57_unnamed-65.jpg",
+            "/images/spots/1795930911_6b0bbb1f5914a_unnamed-66.jpg",
+            "/images/spots/1795930911_6b0bbb1f59b84_unnamed-67.jpg",
+            "/images/spots/1795930911_6b0bbb1f5a2d1_unnamed-68.jpg"
+        ],
+        "isPopular": true,
+        "coordinates": {
+            "lat": -6.61524,
+            "lng": 106.80168
+        }
+    },
+    {
+        "id": 95,
+        "slug": "waroeng-taman",
+        "name": "Waroeng Taman",
+        "category": "Kuliner",
+        "description": "Waroeng Taman adalah pusat kuliner berkonsep pujasera semi-terbuka yang populer di kawasan Taman Kencana, Bogor Tengah, yang menghadirkan beragam pilihan hidangan Nusantara hingga jajanan khas dalam suasana teduh di bawah pepohonan rindang.",
+        "detailedDescription": "Waroeng Taman merupakan salah satu destinasi kuliner favorit dan legendaris di kawasan Taman Kencana, tepatnya di Pusat Niaga Taman Kencana, Jl. Ceremai Ujung, Babakan, Bogor Tengah. Mengusung konsep pujasera (food court) bernuansa taman semi-outdoor yang dikelilingi pepohonan rindang, tempat ini menawarkan suasana bersantap yang santai, sejuk, dan ramah untuk semua kalangan.\r\n\r\nPengunjung dapat memilih puluhan variasi menu dari berbagai tenan kuliner dalam satu lokasi, mulai dari hidangan khas Nusantara seperti soto mie, nasi goreng, ayam bakar, pempek, bakmi, hingga aneka camilan tradisional, western, dan minuman segar.\r\n\r\nDilengkapi dengan area duduk outdoor yang luas, menu ramah anak (kids' menu), serta akses Wi-Fi gratis, Waroeng Taman sangat cocok menjadi pilihan untuk makan siang bersama keluarga maupun tempat nongkrong santai di pusat Kota Bogor. Buka setiap hari hingga pukul 22.00 WIB.",
+        "address": "Pusat Niaga Taman Kencana Jalan Ceremai Ujung Babakan No. 1, RT.01/RW.01, Sempur, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16129",
+        "rating": 4.4,
+        "operationalHours": "10:00 - 22:00",
+        "ticketPrice": "Rp25.000-50.000/porsi",
+        "image": "/images/spots/1795931603_6b0bbdd3e3137_unnamed-69.webp",
+        "gallery": [
+            "/images/spots/1795931603_6b0bbdd3e3137_unnamed-69.webp",
+            "/images/spots/1795931603_6b0bbdd3e399c_unnamed-70.webp",
+            "/images/spots/1795931603_6b0bbdd3e3f8d_unnamed-71.webp"
+        ],
+        "isPopular": false,
+        "coordinates": {
+            "lat": -6.58802,
+            "lng": 106.80123
+        }
+    },
+    {
+        "id": 96,
+        "slug": "gurih-7-bogor-indonesia",
+        "name": "Gurih 7 Bogor Indonesia",
+        "category": "Kuliner",
+        "description": "Gurih 7 Bogor Indonesia adalah restoran keluarga bernuansa saung bambu di atas kolam ikan dan air terjun buatan di kawasan Pajajaran, Bogor Utara, yang menyajikan beragam hidangan khas Sunda autentik.",
+        "detailedDescription": "Gurih 7 Bogor Indonesia merupakan salah satu restoran keluarga ikonik di Kota Bogor yang berlokasi strategis di Jl. Raya Pajajaran No. 102, Bantarjati, Bogor Utara. Restoran ini menghadirkan pengalaman bersantap lesehan di deretan saung bambu tradisional yang berdiri di atas kolam ikan luas dengan gemericik air terjun buatan yang sejuk dan asri.   Menyajikan aneka hidangan khas Sunda dan Nusantara dengan cita rasa autentik, menu andalan yang paling diminati di tempat ini meliputi gurame goreng kipas, gurame cobek, nasi liwet kastrol, ayam bakar bakakak, karedok, tumis genjer, hingga beragam pilihan sambal dadak dan lalapan segar.Dilengkapi dengan area bermain anak, fasilitas mushola, serta area parkir yang luas, Gurih 7 sangat ideal untuk acara makan bersama keluarga besar maupun jamuan rombongan. Restoran ini buka setiap Minggu–Kamis pukul 09.00–21.00 WIB serta Jumat–Sabtu pukul 09.00–22.00 WIB.",
+        "address": "Jl. Raya Pajajaran No.102, RT.03/RW.12, Bantarjati, Kec. Bogor Utara, Kota Bogor, Jawa Barat 16153",
+        "rating": 4.7,
+        "operationalHours": "09:00 - 22:00",
+        "ticketPrice": "Rp50.000-175.000/porsi",
+        "image": "/images/spots/1795932320_6b0bc0a0e89ca_unnamed-74.webp",
+        "gallery": [
+            "/images/spots/1795932320_6b0bc0a0e89ca_unnamed-74.webp",
+            "/images/spots/1795932320_6b0bc0a0e92e5_unnamed-76.webp",
+            "/images/spots/1795932320_6b0bc0a0e9a0c_unnamed-72.webp",
+            "/images/spots/1795932320_6b0bc0a0ea331_unnamed-73.webp",
+            "/images/spots/1795932320_6b0bc0a0eaa42_unnamed-75.webp"
+        ],
+        "isPopular": true,
+        "coordinates": {
+            "lat": -6.57361,
+            "lng": 106.8075
+        }
+    },
+    {
+        "id": 97,
+        "slug": "saung-pak-ewok",
+        "name": "Saung Pak Ewok",
+        "category": "Kuliner",
+        "description": "Saung Pak Ewok adalah rumah makan berkonsep saung bambu asri di kawasan Tegallega, Bogor Tengah, yang terkenal dengan hidangan sop buah legendaris, ayam penyet, siomay, dan beragam kuliner khas Nusantara.",
+        "detailedDescription": "Saung Pak Ewok merupakan salah satu ikon kuliner legendaris Kota Bogor yang berlokasi strategis di Jl. Prof. DR. H. Andi Hakim Nasoetion (kawasan Taman Koleksi / Tegallega), Bogor Tengah, tepat di seberang kampus IPB Baranangsiang. Tempat makan ini mengusung konsep saung bambu terbuka dan area makan outdoor yang dikelilingi pepohonan rindang, menghadirkan suasana santai dan sejuk untuk bersantap.   Dikenal luas sebagai pelopor sop buah segar di Bogor, Saung Pak Ewok juga menyajikan beragam menu makanan berat dan kudapan favorit seperti ayam penyet sambal pedas, batagor, siomay bumbu kacang, empek-empek, nasi goreng, hingga aneka olahan mi dan minuman segar.Dilengkapi dengan area duduk outdoor yang luas serta menu ramah anak (kids' menu), Saung Pak Ewok menjadi destinasi favorit mahasiswa, wisatawan, maupun keluarga. Buka setiap hari mulai pukul 10.00 hingga 22.00 WIB.",
+        "address": "Jl. Prof. DR. H. Andi Hakim Nasoetion, RT.02/RW.05, Tegallega, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16129",
+        "rating": 4.5,
+        "operationalHours": "10:00 - 22:00",
+        "ticketPrice": "Rp50.000-75.000/Porsi",
+        "image": "/images/spots/1795940765_6b0be19d4b25b_unnamed-96.webp",
+        "gallery": [
+            "/images/spots/1795940765_6b0be19d4b25b_unnamed-96.webp",
+            "/images/spots/1795940765_6b0be19d4bd10_unnamed-97.webp",
+            "/images/spots/1795940765_6b0be19d4c586_unnamed-98.webp",
+            "/images/spots/1795940765_6b0be19d4cc01_unnamed-99.webp"
+        ],
+        "isPopular": true,
+        "coordinates": {
+            "lat": -6.59732,
+            "lng": 106.80586
+        }
+    },
+    {
+        "id": 98,
+        "slug": "saung-kiray",
+        "name": "Saung Kiray",
+        "category": "Kuliner",
+        "description": "Saung Kiray adalah rumah makan khas Sunda bernuansa saung asri di kawasan Baranangsiang, Bogor Timur, yang terkenal dengan hidangan sate maranggi, sate merah, dan nasi tutug oncom dengan harga terjangkau.",
+        "detailedDescription": "Saung Kiray merupakan salah satu destinasi kuliner favorit di Kota Bogor yang berlokasi strategis di Jl. Bina Marga No. 13, Baranangsiang, Bogor Timur, dekat dengan akses Tol Jagorawi dan deretan kuliner populer lainnya. Mengusung konsep rumah makan bernuansa saung tradisional yang nyaman, tempat ini cocok untuk santap siang santai bersama keluarga maupun teman.\r\n\r\nSesuai namanya, menu andalan utama di tempat ini adalah Sate Maranggi dengan bumbu kecap rempah yang meresap, Sate Merah dengan cita rasa pedas manis gurih, serta Nasi Tutug Oncom hangat lengkap dengan lauk pendamping khas Sunda seperti ayam goreng, tahu tempe, lalapan segar, dan aneka sambal.\r\n\r\nDilengkapi dengan area duduk outdoor, menu ramah anak (kids' menu), serta fasilitas Wi-Fi gratis, Saung Kiray menawarkan cita rasa autentik dengan harga ramah di kantong. Buka setiap Selasa–Jumat dan Minggu pukul 11.00–20.00 WIB, serta Sabtu pukul 11.00–21.00 WIB (Senin tutup).",
+        "address": "Jl. Bina Marga No.13, RT.04/RW.11, Baranangsiang, Kec. Bogor Tim., Kota Bogor, Jawa Barat 16143",
+        "rating": 4.5,
+        "operationalHours": "Selasa, Rabu, Kamis, Jumat, Sabtu, Minggu · 11:00 - 21:00",
+        "ticketPrice": "Rp25.000-50.000/porsi",
+        "image": "/images/spots/1795941051_6b0be2bb07094_unnamed-100.webp",
+        "gallery": [
+            "/images/spots/1795941051_6b0be2bb07094_unnamed-100.webp",
+            "/images/spots/1795941051_6b0be2bb0791b_unnamed-2026-11-29t152742539.webp",
+            "/images/spots/1795941051_6b0be2bb08504_unnamed-2026-11-29t152757670.webp"
+        ],
+        "isPopular": true,
+        "coordinates": {
+            "lat": -6.60546,
+            "lng": 106.81265
+        }
+    },
+    {
+        "id": 99,
+        "slug": "warung-tepi-kereta",
+        "name": "Warung Tepi Kereta",
+        "category": "Kuliner",
+        "description": "Warung Tepi Kereta adalah kedai kopi dan tempat nongkrong semi-terbuka yang strategis di kawasan Alun-Alun dan Pintu 3 Stasiun Bogor, menawarkan suasana santai dengan pemandangan langsung lintasan kereta api.",
+        "detailedDescription": "Warung Tepi Kereta merupakan destinasi kuliner dan kedai kopi populer di pusat Kota Bogor yang berlokasi tepat di sisi timur Alun-Alun Kota Bogor, berdekatan dengan pintu masuk Stasiun Kereta Api Bogor (Entrance 3), Cibogor, Bogor Tengah. Mengusung konsep ruang semi-outdoor yang lapang dengan deretan kursi dan meja bergaya kasual, tempat ini menawarkan pengalaman bersantap santai sambil menyaksikan aktivitas kereta api yang melintas di sisinya.\r\n\r\nMenyajikan beragam pilihan minuman kopi, teh, dan minuman segar kekinian, kedai ini juga menyediakan aneka makanan ringan hingga hidangan pengganjal lapar seperti kentang goreng, pisang bakar, roti bakar, mi instan olahan, hingga nasi goreng dengan harga terjangkau.\r\n\r\nSangat strategis sebagai tempat singgah bagi wisatawan maupun komuter KRL yang baru tiba atau hendak berangkat dari Stasiun Bogor. Kedai ini buka setiap hari mulai pukul 06.00 hingga 22.00 WIB.",
+        "address": "Alun Alun Bogor, St. Bogor, Enterance 3, RT.04/RW.06, Cibogor, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat 16124",
+        "rating": 4.9,
+        "operationalHours": "06:00 - 22:00",
+        "ticketPrice": "Rp25.000-50.000/porsi",
+        "image": "/images/spots/1795961013_6b0c30b5026d4_unnamed-3.jpg",
+        "gallery": [
+            "/images/spots/1795961013_6b0c30b5026d4_unnamed-3.jpg",
+            "/images/spots/1795961013_6b0c30b5031aa_unnamed-4.webp",
+            "/images/spots/1795961013_6b0c30b503819_unnamed-5.jpg",
+            "/images/spots/1795961013_6b0c30b503f61_unnamed-6.jpg"
+        ],
+        "isPopular": true,
+        "coordinates": {
+            "lat": -6.59458,
+            "lng": 106.79012
+        }
+    },
+    {
+        "id": 100,
+        "slug": "kedai-soto-ibu-rahayu",
+        "name": "Kedai Soto Ibu Rahayu",
+        "category": "Kuliner",
+        "description": "Kedai Soto Ibu Rahayu adalah rumah makan soto legendaris berkonsep semi-terbuka yang luas dan bersih di kawasan Pajajaran Indah, Bogor Timur, yang terkenal dengan variasi kuah soto khas Bogor hingga pilihan soto Nusantara.",
+        "detailedDescription": "Kedai Soto Ibu Rahayu merupakan salah satu destinasi kuliner soto terpopuler di Kota Bogor yang berlokasi di Jl. Pajajaran Indah V No. 38, Baranangsiang, Bogor Timur. Mengusung konsep ruang makan semi-outdoor yang luas, bersih, dan bernuansa minimalis modern, tempat ini sangat nyaman untuk santap bersama keluarga maupun rombongan.   Keunggulan utama kedai ini adalah variasi kuah sotonya yang beragam, mulai dari soto kuning santan khas Bogor yang gurih, soto kuah bening segar, soto oseng, soto rica-rica pedas, hingga soto mie Bogor dengan isian daging sapi, kikil, paru, dan risol renyah. Tersedia pula menu pendamping seperti sop buntut, iga bakar, perkedel, emping, serta aneka minuman segar.Dilengkapi dengan fasilitas kursi tinggi untuk anak (high chairs) serta area duduk yang lega, Kedai Soto Ibu Rahayu melayani pengunjung setiap hari mulai pukul 07.00 hingga 22.00 WIB.",
+        "address": "Jl. Pajajaran Indah V No.38, RT.01/RW.11, Baranangsiang, Kec. Bogor Tim., Kota Bogor, Jawa Barat 16143",
+        "rating": 4.4,
+        "operationalHours": "07:00 - 22:00",
+        "ticketPrice": "Rp50.000-75.000/porsi",
+        "image": "/images/spots/1795961324_6b0c31ec2d1c5_unnamed-8.jpg",
+        "gallery": [
+            "/images/spots/1795961324_6b0c31ec2d1c5_unnamed-8.jpg",
+            "/images/spots/1795961324_6b0c31ec2d818_unnamed-7.jpg",
+            "/images/spots/1795961324_6b0c31ec2dd05_unnamed-9.jpg"
+        ],
+        "isPopular": false,
+        "coordinates": {
+            "lat": -6.60336,
+            "lng": 106.81414
         }
     }
 ]

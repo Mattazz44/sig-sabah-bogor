@@ -9,7 +9,7 @@ Aplikasi ini dibangun menggunakan **React 19 + Vite + Tailwind CSS + MapLibre GL
 ## Fitur Unggulan
 
 1. **Eksplorasi Peta 3D Interaktif & Marker Clustering (`Explore`)**
-   * Visualisasi peta MapLibre GL 3D dengan sebaran destinasi wisata Bogor berdasarkan 3 kategori: **Alam & Curug**, **Kuliner**, dan **Edukasi & Budaya**.
+   * Visualisasi peta MapLibre GL 3D dengan sebaran destinasi wisata Bogor berdasarkan 5 kategori: **Taman Kota**, **Kuliner**, **Edukasi & Budaya**, **Alam & Curug**, dan **Rekreasi & Wahana**.
    * Dilengkapi **Layer Batas Wilayah Kota Bogor (GeoJSON)**, **Marker Clustering** dinamis, *sonar pulse* hover sync, serta mini-card popup bergaya *Liquid Glass*.
    * Panel responsif adaptif: *Bottom Sheet* proporsional di mobile (`38vh` awal) dan *Floating Sidebar* di tablet/desktop.
 
@@ -88,12 +88,12 @@ GOOGLE_REDIRECT_URI=http://127.0.0.1:8001/api/auth/google/callback
 ```
 > **Catatan CORS & OAuth:** Nilai `FRONTEND_URL=http://localhost:5173` digunakan oleh `backend/config/cors.php` (dengan `supports_credentials: true`) dan whitelist redirect pada `GoogleAuthController`. Untuk multiple origin, pisahkan dengan koma (misal `http://localhost:5173,http://127.0.0.1:8001`). Untuk lingkungan *production*, pastikan `APP_DEBUG=false`, `APP_ENV=production`, dan `FRONTEND_URL` diisi domain produksi resmi.
 
-Buat application key, jalankan migrasi (dan seeder opsional), lalu nyalakan server Laravel di **port `8001`**:
+Buat application key, jalankan migrasi + seeder destinasi wisata & gambar kurasi (71 destinasi terbaru), lalu nyalakan server Laravel di **port `8001`**:
 ```bash
+# Setup pertama kali setelah git clone
 php artisan key:generate
-php artisan migrate
-# Opsional untuk mengisi data awal destinasi wisata & struktur contoh:
-php artisan db:seed
+php artisan migrate --seed
+php artisan spots:sync
 
 # Jalankan server backend pada port 8001 (menggunakan shortcut Composer)
 composer serve
@@ -101,6 +101,21 @@ composer serve
 # Atau menggunakan perintah Artisan secara eksplisit:
 php artisan serve --port=8001
 ```
+
+#### Sinkronisasi Data Wisata & Gambar Setelah `git pull`
+Seluruh data destinasi wisata terbaru disimpan di `backend/database/data/tourist_spots.geojson` dan `Front end/src/data/tourists.json`, sedangkan gambar wisata tersimpan langsung di `backend/public/images/` (sudah ikut ter-commit di Git). Setelah melakukan `git pull`, rekan tim cukup menjalankan **satu perintah** di folder `backend/`:
+```bash
+# Satu perintah sinkronisasi migrasi, data wisata terbaru, storage symlink, dan verifikasi gambar:
+php artisan spots:sync
+# (Atau shortcut: composer db-sync)
+
+# Alternatif manual yang setara:
+php artisan migrate && php artisan db:seed --class=TouristSpotSeeder && php artisan storage:link
+```
+> **Catatan Developer / Admin:** Jika Anda menambah atau mengedit destinasi wisata di database lokal, ekspor terlebih dahulu perubahannya sebelum `git commit` & `git push` dengan perintah:
+> ```bash
+> php artisan spots:export
+> ```
 
 Untuk menjalankan pengujian backend (termasuk *Security Hardening Tests*):
 ```bash

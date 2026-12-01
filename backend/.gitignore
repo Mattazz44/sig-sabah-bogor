@@ -25,3 +25,9 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Keep curated tourist images & seeder fixtures tracked in Git
+!/public/images/
+!/public/images/**
+!/database/data/
+!/database/data/**

@@ -13,3 +13,9 @@ auditor.md
 .agents/
 .claude/
 .cursor/
+
+# Curated tourist spot images & seeder fixtures (must remain tracked)
+!backend/public/images/
+!backend/public/images/**
+!backend/database/data/
+!backend/database/data/**
