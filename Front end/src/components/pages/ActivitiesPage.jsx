@@ -794,40 +794,37 @@ function ActivitiesPage({
               </h2>
 
               {currentFeed.length === 0 ? (
-                <div className="apple-glass-card rounded-3xl px-6 py-10 text-center">
-                  {subTab === 'Kamu' ? (
-                    <div className="mb-3.5 flex justify-center">
-                      <SabahMascot
-                        variant="confused"
-                        size="md"
-                        className="drop-shadow-[0_10px_22px_rgba(0,0,0,0.36)]"
-                      />
-                    </div>
-                  ) : (
-                    <div className="mx-auto mb-3.5 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/[0.14] bg-white/[0.06] text-[#E2D7B5]">
-                      <CompassIcon className="h-7 w-7" duotone />
-                    </div>
-                  )}
-                  <p className="text-[15px] font-bold text-[#EBF0EB]">
+                <div
+                  id="activities-feed-empty"
+                  className="apple-glass-card flex flex-col items-center justify-center rounded-3xl px-6 py-12 text-center sm:px-8"
+                >
+                  <div className="mb-4 flex justify-center">
+                    <SabahMascot
+                      variant={subTab === 'Kamu' ? 'confused' : 'taking-photo'}
+                      size="lg"
+                      animate
+                      className="sabah-mascot-float drop-shadow-[0_14px_28px_rgba(0,0,0,0.42)]"
+                    />
+                  </div>
+                  <h3 className="text-[17px] font-bold tracking-tight text-[#F5F2EB] sm:text-[18px]">
                     {subTab === 'Kamu'
                       ? t('activities.emptyYouTitle')
                       : t('activities.emptyCommunityTitle')}
-                  </p>
-                  <p className="mx-auto mt-1 max-w-sm text-[12.5px] leading-relaxed text-[#C8D3C8]">
+                  </h3>
+                  <p className="mx-auto mt-1.5 max-w-md text-[13px] leading-relaxed text-[#C8D3C8]">
                     {subTab === 'Kamu'
                       ? t('activities.emptyYouDesc')
                       : t('activities.emptyCommunityDesc')}
                   </p>
-                  {subTab === 'Kamu' && (
-                    <button
-                      type="button"
-                      onClick={handleCreatePostClick}
-                      className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#EBF0EB] px-5 py-2.5 text-[12.5px] font-bold text-[#161E16] shadow-sm transition-colors hover:bg-[#DCE4DC]"
-                    >
-                      <CameraIcon className="h-4 w-4" />
-                      <span>{t('activities.shareFirstPhoto')}</span>
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    id="btn-empty-activities-post"
+                    onClick={handleCreatePostClick}
+                    className="apple-retro-cta mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-semibold active:scale-[0.98]"
+                  >
+                    <CameraIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{t('activities.shareFirstPhoto')}</span>
+                  </button>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">

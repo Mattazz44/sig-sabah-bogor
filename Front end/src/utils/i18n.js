@@ -436,11 +436,12 @@ export const TRANSLATIONS = {
     'activities.loadErrorDesc': 'Periksa sambungan ke server backend lalu coba muat ulang.',
     'activities.myCountSuffix': 'aktivitas Anda bulan ini',
     'activities.communityCountSuffix': 'cerita perjalanan komunitas',
-    'activities.emptyYouTitle': 'Belum Ada Postingan Aktivitas',
-    'activities.emptyCommunityTitle': 'Belum Ada Postingan Komunitas',
+    'activities.emptyYouTitle': 'Belum ada cerita perjalanan nih!',
+    'activities.emptyCommunityTitle': 'Belum ada cerita perjalanan nih!',
     'activities.emptyYouDesc':
-      'Ketuk tombol + Post di atas untuk membagikan pengalaman wisata pertama Anda.',
-    'activities.emptyCommunityDesc': 'Belum ada kiriman perjalanan dari komunitas saat ini.',
+      'Yuk bagikan pengalaman wisatamu di Bogor lewat tombol + Post.',
+    'activities.emptyCommunityDesc':
+      'Jadilah yang pertama membagikan momen seru di Bogor lewat tombol + Post.',
     'activities.shareFirstPhoto': 'Bagikan Foto Pertama',
     'activities.viewProfileTitle': 'Lihat profil {name}',
     'activities.viewProfileTag': '(Lihat profil)',
@@ -1229,11 +1230,12 @@ export const TRANSLATIONS = {
     'activities.loadErrorDesc': 'Check your backend server connection and try reloading.',
     'activities.myCountSuffix': 'activities from you this month',
     'activities.communityCountSuffix': 'community travel stories',
-    'activities.emptyYouTitle': 'No Activity Posts Yet',
-    'activities.emptyCommunityTitle': 'No Community Posts Yet',
+    'activities.emptyYouTitle': 'No travel stories yet!',
+    'activities.emptyCommunityTitle': 'No travel stories yet!',
     'activities.emptyYouDesc':
-      'Tap the + Post button above to share your first travel story.',
-    'activities.emptyCommunityDesc': 'No travel stories from the community yet.',
+      'Share your first Bogor travel moment using the + Post button.',
+    'activities.emptyCommunityDesc':
+      'Be the first to share a fun Bogor travel moment using the + Post button.',
     'activities.shareFirstPhoto': 'Share First Photo',
     'activities.viewProfileTitle': 'View {name}\'s profile',
     'activities.viewProfileTag': '(View profile)',
