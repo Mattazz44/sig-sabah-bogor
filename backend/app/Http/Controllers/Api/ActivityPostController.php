@@ -4,23 +4,38 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\ActivityPost;
+use App\Models\PostComment;
+use App\Models\PostLike;
+use App\Models\SocialNotification;
 use App\Services\ImageCompressor;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
 class ActivityPostController extends Controller
 {
     /**
-     * Mengambil daftar postingan aktivitas untuk subtab 'Kamu' (terautentikasi) dan 'Komunitas'.
+     * Mengambil daftar postingan aktivitas untuk subtab 'Kamu' (terautentikasi) dan 'Komunitas'
+     * lengkap dengan counter likes, komentar, status liked, serta flag moderasi admin.
      */
     public function index(Request $request)
     {
         $tab = $request->query('tab', 'all'); // 'kamu' | 'komunitas' | 'all'
-        $query = ActivityPost::query()->orderBy('created_at', 'desc');
+        $authUser = $request->user('sanctum');
+        $isAdmin = (bool) ($authUser && $authUser->isAdmin());
+
+        $query = ActivityPost::query()
+            ->withCount(['likes', 'comments'])
+            ->orderByDesc('is_pinned')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id');
+
+        if (!$isAdmin) {
+            $query->where('is_hidden', false);
+        }
 
         if ($tab === 'kamu') {
-            $authUser = $request->user('sanctum');
             if (!$authUser) {
                 return response()->json([
                     'status' => 'error',
@@ -33,9 +48,30 @@ class ActivityPostController extends Controller
 
         $posts = $query->get();
 
+        $likedPostIds = [];
+        if ($authUser && $posts->isNotEmpty()) {
+            $likedPostIds = PostLike::query()
+                ->where('user_id', $authUser->id)
+                ->whereIn('post_id', $posts->pluck('id'))
+                ->pluck('post_id')
+                ->map(fn ($id) => (int) $id)
+                ->flip()
+                ->all();
+        }
+
+        $formatted = $posts->map(function (ActivityPost $post) use ($likedPostIds) {
+            return array_merge($post->toArray(), [
+                'likes_count' => (int) ($post->likes_count ?? 0),
+                'comments_count' => (int) ($post->comments_count ?? 0),
+                'is_liked' => isset($likedPostIds[(int) $post->id]),
+                'is_pinned' => (bool) $post->is_pinned,
+                'is_hidden' => (bool) $post->is_hidden,
+            ]);
+        })->values();
+
         return response()->json([
             'status' => 'success',
-            'data' => $posts,
+            'data' => $formatted,
         ]);
     }
 
@@ -101,7 +137,13 @@ class ActivityPostController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Postingan aktivitas berhasil dibuat',
-            'data' => $post,
+            'data' => array_merge($post->toArray(), [
+                'likes_count' => 0,
+                'comments_count' => 0,
+                'is_liked' => false,
+                'is_pinned' => false,
+                'is_hidden' => false,
+            ]),
         ], 201);
     }
 
@@ -152,7 +194,12 @@ class ActivityPostController extends Controller
             }
         }
 
-        $post->delete();
+        DB::transaction(function () use ($post): void {
+            SocialNotification::where('post_id', $post->id)->delete();
+            PostLike::where('post_id', $post->id)->delete();
+            PostComment::where('post_id', $post->id)->delete();
+            $post->delete();
+        });
 
         return response()->json([
             'status' => 'success',

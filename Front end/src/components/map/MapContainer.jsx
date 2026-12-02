@@ -582,11 +582,10 @@ function MapView({
         </div>
       )}
 
-      {/* Tombol Melayang "Akhiri Perjalanan" di atas Floating Dock */}
+      {/* Tombol Melayang "Akhiri Perjalanan" / "End Trip" dengan jarak lega ~18-20px di atas BottomNav pada semua ukuran layar */}
       {isVisible && isNavigationMode && hasDestination && (
         <div
-          style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 94px)' }}
-          className="pointer-events-none fixed inset-x-0 z-[1000] flex justify-center"
+          className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+92px)] z-[620] flex justify-center px-4 md:bottom-[calc(env(safe-area-inset-bottom,0px)+108px)] lg:bottom-[calc(env(safe-area-inset-bottom,0px)+114px)]"
         >
           <button
             type="button"

@@ -16,6 +16,13 @@ class ActivityPost extends Model
         'image',
         'title',
         'location',
+        'is_pinned',
+        'is_hidden',
+    ];
+
+    protected $casts = [
+        'is_pinned' => 'boolean',
+        'is_hidden' => 'boolean',
     ];
 
     /**
@@ -24,6 +31,21 @@ class ActivityPost extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function likes()
+    {
+        return $this->hasMany(PostLike::class, 'post_id');
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(PostComment::class, 'post_id');
+    }
+
+    public function notifications()
+    {
+        return $this->hasMany(SocialNotification::class, 'post_id');
     }
 
     /**

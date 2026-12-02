@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\ActivityPostController;
+use App\Http\Controllers\Api\ActivitySocialController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ForYouController;
 use App\Http\Controllers\Api\GoogleAuthController;
@@ -31,9 +32,17 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/custom-routes', [SavedActivityController::class, 'storeCustomRoute'])->middleware('throttle:30,1');
     Route::delete('/custom-routes/{slugOrId}', [SavedActivityController::class, 'destroyCustomRoute'])->middleware('throttle:30,1');
 
-    // Mutasi Aktivitas
+    // Mutasi Aktivitas & Interaksi Sosial (Like, Komentar, Notifikasi)
     Route::post('/activities', [ActivityPostController::class, 'store'])->middleware('throttle:30,1');
     Route::delete('/activities/{id}', [ActivityPostController::class, 'destroy'])->middleware('throttle:30,1');
+    Route::post('/activities/{id}/like', [ActivitySocialController::class, 'toggleLike'])->middleware('throttle:60,1');
+    Route::post('/activities/{id}/comments', [ActivitySocialController::class, 'storeComment'])->middleware('throttle:30,1');
+    Route::delete('/activities/{postId}/comments/{commentId}', [ActivitySocialController::class, 'destroyComment'])->middleware('throttle:30,1');
+
+    // Notifikasi Interaksi Sosial
+    Route::get('/notifications', [ActivitySocialController::class, 'notificationsIndex']);
+    Route::patch('/notifications/read-all', [ActivitySocialController::class, 'markAllNotificationsRead'])->middleware('throttle:30,1');
+    Route::patch('/notifications/{id}/read', [ActivitySocialController::class, 'markNotificationRead'])->middleware('throttle:60,1');
 });
 
 Route::get('/users/{usernameOrId}', [AuthController::class, 'userProfile']);
@@ -50,6 +59,7 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/tourists', [TouristSpotController::class, 'store']);
     Route::match(['put', 'patch', 'post'], '/tourists/{id}', [TouristSpotController::class, 'update']);
     Route::delete('/tourists/{id}', [TouristSpotController::class, 'destroy']);
+    Route::patch('/activities/{id}/moderate', [ActivitySocialController::class, 'moderatePost'])->middleware('throttle:30,1');
 });
 
 // Endpoint Media Gambar dengan sanitasi path ketat & validasi realpath di dalam public/images
@@ -98,5 +108,6 @@ Route::get('/media/{filename}', function (string $filename) {
 // 3. API Halaman 'Untuk Anda'
 Route::get('/for-you', [ForYouController::class, 'index']);
 
-// 4. API Halaman 'Aktivitas' (Feed publik)
+// 4. API Halaman 'Aktivitas' (Feed publik & daftar komentar)
 Route::get('/activities', [ActivityPostController::class, 'index']);
+Route::get('/activities/{id}/comments', [ActivitySocialController::class, 'commentsIndex']);

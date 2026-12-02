@@ -1,10 +1,12 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import SabahMascot from './SabahMascot'
+import SafeImage from './SafeImage'
 import {
   BellIcon,
   CheckIcon,
   HeartIcon,
+  MessageCircleIcon,
   RouteWaypointsIcon,
   UserIcon,
   XIcon,
@@ -15,6 +17,7 @@ import {
   formatNotificationTime,
   getAppNotifications,
 } from '../../utils/notifications'
+import { DEFAULT_AVATAR_PLACEHOLDER } from '../../utils/imageHelper'
 import { usePreferences } from '../../utils/preferences'
 
 const READ_STORAGE_KEY = 'sabah_read_notifications_v1'
@@ -54,6 +57,10 @@ function NotificationDrawer({
   favorites = [],
   onSelectPlace,
   items = null,
+  socialNotifications = [],
+  onMarkSocialRead = null,
+  onMarkAllSocialRead = null,
+  onOpenActivityPost = null,
 }) {
   const { language, t, tCategory, tDynamic } = usePreferences()
   const [prevOpen, setPrevOpen] = useState(isOpen)
@@ -62,6 +69,11 @@ function NotificationDrawer({
   const [storedNotifications, setStoredNotifications] = useState(() => getAppNotifications())
   const cardRef = useRef(null)
   const previousFocusRef = useRef(null)
+  const onCloseRef = useRef(onClose)
+
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
 
   const [readIds, setReadIds] = useState(() => {
     try {
@@ -129,7 +141,7 @@ function NotificationDrawer({
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        onClose?.()
+        onCloseRef.current?.()
         return
       }
       if (e.key === 'Tab') {
@@ -155,7 +167,7 @@ function NotificationDrawer({
         previousFocusRef.current.focus()
       }
     }
-  }, [shouldRender, onClose])
+  }, [shouldRender])
 
   const notifications = useMemo(() => {
     if (Array.isArray(items)) {
@@ -164,6 +176,40 @@ function NotificationDrawer({
 
     const list = []
     const seenFavoriteSlugs = new Set()
+
+    // Prioritaskan notifikasi interaksi sosial (like, komentar, balasan) dari database
+    if (Array.isArray(socialNotifications)) {
+      socialNotifications.forEach((entry) => {
+        if (!entry || !entry.id) return
+        const actorName = entry.actor?.name || t('common.defaultUser')
+        let title = t('activities.socialNotifComment', { name: actorName })
+        if (entry.type === 'like') {
+          title = t('activities.socialNotifLike', { name: actorName })
+        } else if (entry.type === 'reply') {
+          title = t('activities.socialNotifReply', { name: actorName })
+        }
+
+        const desc = entry.comment_preview
+          ? `"${entry.comment_preview}"`
+          : entry.post?.title || entry.post?.location || ''
+
+        list.push({
+          id: `social-db-${entry.id}`,
+          isServerSocial: true,
+          serverId: entry.id,
+          serverIsRead: Boolean(entry.is_read),
+          socialType: entry.type,
+          postId: entry.post_id,
+          actorAvatar: entry.actor?.avatar || null,
+          actorName,
+          type: entry.type === 'like' ? 'favorite' : 'social',
+          slug: null,
+          title,
+          desc,
+          time: formatNotificationTime(entry.created_at, language),
+        })
+      })
+    }
 
     storedNotifications.forEach((entry) => {
       if (!ALLOWED_NOTIFICATION_TYPES.has(entry.type)) return
@@ -199,11 +245,14 @@ function NotificationDrawer({
       })
     })
 
-    return list.slice(0, 20)
-  }, [items, storedNotifications, favorites, tourists, language, t, tCategory, tDynamic])
+    return list.slice(0, 30)
+  }, [items, socialNotifications, storedNotifications, favorites, tourists, language, t, tCategory, tDynamic])
 
   const unreadIds = useMemo(
-    () => notifications.filter((item) => !readIds.includes(item.id)).map((item) => item.id),
+    () =>
+      notifications
+        .filter((item) => (item.isServerSocial ? !item.serverIsRead : !readIds.includes(item.id)))
+        .map((item) => item.id),
     [notifications, readIds],
   )
 
@@ -222,8 +271,10 @@ function NotificationDrawer({
   }
 
   const markAllAsRead = () => {
-    const merged = [...new Set([...readIds, ...notifications.map((n) => n.id)])]
+    const localIds = notifications.filter((n) => !n.isServerSocial).map((n) => n.id)
+    const merged = [...new Set([...readIds, ...localIds])]
     persistReadIds(merged)
+    onMarkAllSocialRead?.()
   }
 
   if (!shouldRender) return null
@@ -301,14 +352,26 @@ function NotificationDrawer({
             notifications.map((item) => {
               const config = ICON_MAP[item.type] || ICON_MAP.success
               const IconComponent = config.Icon
-              const isUnread = !readIds.includes(item.id)
+              const isUnread = item.isServerSocial
+                ? !item.serverIsRead
+                : !readIds.includes(item.id)
 
               return (
                 <button
                   key={item.id}
                   type="button"
-                  data-notification-type={item.type}
+                  data-notification-type={item.socialType || item.type}
                   onClick={() => {
+                    if (item.isServerSocial) {
+                      if (!item.serverIsRead) {
+                        onMarkSocialRead?.(item.serverId)
+                      }
+                      onClose?.()
+                      if (item.postId && onOpenActivityPost) {
+                        onOpenActivityPost(item.postId)
+                      }
+                      return
+                    }
                     markAsRead(item.id)
                     if (item.slug && onSelectPlace) {
                       onClose?.()
@@ -321,11 +384,38 @@ function NotificationDrawer({
                       : 'border-white/10 bg-white/[0.04] hover:border-white/[0.18] hover:bg-white/[0.08]'
                   }`}
                 >
-                  <span
-                    className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${config.badgeClass}`}
-                  >
-                    <IconComponent className="h-4 w-4" />
-                  </span>
+                  {item.isServerSocial ? (
+                    <span className="relative mt-0.5 shrink-0">
+                      <SafeImage
+                        src={item.actorAvatar}
+                        fallback={DEFAULT_AVATAR_PLACEHOLDER}
+                        alt={item.actorName}
+                        className="h-9 w-9 rounded-full border border-white/[0.18] object-cover"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span
+                        className={`absolute -right-1 -bottom-1 flex h-4.5 w-4.5 items-center justify-center rounded-full border border-[#141A14] ${
+                          item.socialType === 'like'
+                            ? 'bg-rose-500/90 text-white'
+                            : 'bg-[#2E593E] text-[#C8DEC9]'
+                        }`}
+                        aria-hidden="true"
+                      >
+                        {item.socialType === 'like' ? (
+                          <HeartIcon className="h-2.5 w-2.5" filled />
+                        ) : (
+                          <MessageCircleIcon className="h-2.5 w-2.5" />
+                        )}
+                      </span>
+                    </span>
+                  ) : (
+                    <span
+                      className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${config.badgeClass}`}
+                    >
+                      <IconComponent className="h-4 w-4" />
+                    </span>
+                  )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <p className="text-[13px] font-semibold leading-snug tracking-tight text-[#F5F2EB]">
@@ -337,15 +427,19 @@ function NotificationDrawer({
                         </span>
                         {isUnread && (
                           <span
-                            className="h-2 w-2 shrink-0 rounded-full bg-[#C5A868]"
+                            className={`h-2 w-2 shrink-0 rounded-full ${
+                              item.isServerSocial ? 'bg-rose-400' : 'bg-[#C5A868]'
+                            }`}
                             aria-label={t('notif.unreadAria')}
                           />
                         )}
                       </div>
                     </div>
-                    <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-[#F5F2EB]/70">
-                      {item.desc}
-                    </p>
+                    {item.desc && (
+                      <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-[#F5F2EB]/70">
+                        {item.desc}
+                      </p>
+                    )}
                   </div>
                 </button>
               )

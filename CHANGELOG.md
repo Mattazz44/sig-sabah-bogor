@@ -6,6 +6,52 @@ Format changelog mengikuti standar [Keep a Changelog](https://keepachangelog.com
 
 ---
 
+## [1.6.0] - 2026-12-02
+
+### Added
+- **Fitur Interaksi Sosial Bergaya Instagram pada Halaman Aktivitas (`ActivitiesPage.jsx`, `ActivityDetailModal.jsx`, `ActivitySocialController.php`, `VectorIcons.jsx`, `i18n.js`, `routes/api.php`)**:
+  - Menambahkan action bar di bagian bawah setiap kartu postingan (tab **Kamu** & **Komunitas**) dengan nuansa dark-mode hijau gelap:
+    - **Like** (`POST /api/activities/{id}/like`): Ikon hati dengan counter jumlah like, *optimistic UI update* (rollback otomatis bila gagal), serta proteksi 1 like per user per postingan.
+    - **Comment & Nested Reply** (`GET/POST /api/activities/{id}/comments`): Modal detail postingan & komentar bertingkat (*indented replies*) dengan tombol **"Balas"** per komentar, indikator target balasan di atas input, sanitasi anti-XSS, serta penghitungan counter otomatis.
+    - **Share**: Salin tautan spesifik postingan (`/activities?post={id}`) ke clipboard dengan toast *"Tautan berhasil disalin"*, dukungan *Web Share API* pada perangkat sentuh mobile, serta *deep-link* otomatis membuka modal postingan saat tautan dibuka.
+- **Sistem Notifikasi Interaksi Sosial & Badge Lonceng (`SocialNotification.php`, `ActivitySocialController.php`, `NotificationDrawer.jsx`, `ActivitiesPage.jsx`)**:
+  - Memicu pembuatan record di tabel `notifications` secara otomatis saat pengguna lain menyukai (`like`), mengomentari (`comment`), atau membalas komentar (`reply`) — dengan pengecualian tidak membuat notifikasi untuk aksi terhadap postingan/komentar sendiri.
+  - Menampilkan badge merah jumlah notifikasi belum dibaca pada ikon lonceng kanan atas, polling latar belakang, daftar notifikasi interaktif di `NotificationDrawer`, penandaan sudah dibaca (`PATCH /api/notifications/{id}/read` dengan proteksi anti-IDOR & `PATCH /api/notifications/read-all`), serta navigasi langsung ke postingan terkait saat diklik.
+- **Kontrol Moderasi Admin (`ActivitySocialController.php`, `ActivityPostController.php`, `ActivitiesPage.jsx`, `ActivityDetailModal.jsx`)**:
+  - Menampilkan menu kontrol titik tiga khusus pengguna dengan `role === 'admin'` pada **seluruh kartu postingan** untuk aksi **Sematkan / Lepas Sematan** (`is_pinned`), **Sembunyikan / Tampilkan** (`is_hidden`), dan **Hapus Postingan** (dialog konfirmasi dengan pembersihan file gambar, likes, komentar, dan notifikasi terkait).
+  - Menyediakan tombol hapus komentar (`DELETE /api/activities/{postId}/comments/{commentId}`) untuk pemilik komentar maupun Admin guna moderasi komentar spam/kasar.
+- **Skema Database Sosial & Otomasi Ekspor/Sinkronisasi Destinasi (`2026_12_02_000001_create_activity_social_interactions_tables.php`, `PostLike.php`, `PostComment.php`, `SocialNotification.php`, `ExportTouristSpots.php`, `SyncTouristSpots.php`, `README.md`)**:
+  - Menambahkan tabel `post_likes` (unique constraint `(post_id, user_id)`), `post_comments` (dengan `parent_comment_id` nullable), `notifications`, serta kolom `is_pinned` dan `is_hidden` pada `activity_posts`.
+  - Menambahkan perintah Artisan `php artisan spots:export` dan `php artisan spots:sync` (`composer db-sync`) serta panduan singkat sinkronisasi 71 destinasi wisata dan aset gambar di `backend/public/images/` pasca `git pull`.
+- **Kontrol Smooth Zoom (`+` / `-`) & Pengujian Otomatis (`LocateControl.jsx`, `ActivitySocialInteractionsTest.php`, `TouristSpotExportAndSeedTest.php`)**:
+  - Menambahkan tombol kontrol Zoom In (`+`) dan Zoom Out (`-`) pada panel kontrol kanan peta dengan animasi `zoomTo` (*cubic ease-out*) dan akumulasi klik cepat.
+  - Menambahkan feature test PHPUnit untuk interaksi sosial (like/unlike, nested reply, notifikasi, anti-IDOR, moderasi admin) serta ekspor & seeder destinasi wisata (total 38 tes PHPUnit, 380 assertions lulus).
+
+### Changed
+- **Optimasi Interaksi & Gesture Peta Seperti Google Maps (`MapContainer.jsx`, `MapController.jsx`, `TouristMarkersLayer.jsx`, `useMapControls.js`, `index.css`)**:
+  - Melonggarkan `BOGOR_MAX_BOUNDS` ke `[[106.45, -6.88], [107.15, -6.32]]` agar zoom ke titik kursor/jari dan luncuran *inertia* tidak tertarik paksa ke tengah layar pada laptop maupun tablet landscape.
+  - Mengaktifkan *two-finger pan* halus di trackpad laptop (berbasis `requestAnimationFrame` tanpa membajak *mouse scroll-wheel* maupun *pinch-to-zoom* trackpad), kalibrasi sensitivitas zoom (`scrollZoom`, `touchZoomRotate`), `dragPan` dengan *inertia* halus (`deceleration: 1750`, `maxSpeed: 1900`), `touch-action: none` + `overscroll-behavior: none` pada kontainer peta, `map.stop()` saat klik pin/cluster agar respons instan, serta menghapus `ResizeObserver` duplikat.
+- **Penonaktifan Auto-On Live Traffic (`MapContainer.jsx`, `TrafficLayer.jsx`)**:
+  - Mengubah status awal (*default state*) Live Traffic menjadi nonaktif (`false`) saat peta pertama kali dimuat baik di halaman Explore maupun Navigasi, serta menghapus layer & source `traffic-tiles` saat dimatikan agar benar-benar bebas request API TomTom saat idle.
+- **Penyempurnaan Empty State Aktivitas, Label Kategori `Alam`, & Seeder Idempoten (`ActivitiesPage.jsx`, `ActivityPost.php`, `ActivityPostController.php`, `TouristSpotSeeder.php`, `i18n.js`, `admin/spots/*.blade.php`)**:
+  - Memperbarui tampilan *empty state* tab **Kamu** dan **Komunitas** dengan animasi maskot mengambang halus (`.sabah-mascot-float`) dan ajakan berbagi melalui tombol `+ Post`.
+  - Menyederhanakan label tampilan kategori `Alam & Curug` menjadi **`Alam`** (`Nature` pada EN) di seluruh UI tanpa mengubah nilai ID atau logika filter.
+  - Memperbarui `TouristSpotSeeder` agar menyinkronkan 71 destinasi secara idempoten dari `tourist_spots.geojson` dan memperkaya respons `GET /api/activities` dengan `likes_count`, `comments_count`, `is_liked`, `is_pinned`, serta `is_hidden`.
+
+### Fixed
+- **Perbaikan UI Overlap Tombol "End Trip" pada `/navigate` (`MapContainer.jsx`)**:
+  - Menaikkan posisi vertikal tombol mengambang `#btn-akhiri-perjalanan` secara responsif (`+92px` mobile, `+108px` tablet `md`, `+114px` desktop `lg` ditambah `env(safe-area-inset-bottom, 0px)`) pada `z-[620]` agar berada `~18–20px` di atas bilah navigasi bawah (`BottomNav`, `z-[600]`) tanpa menempel atau bertumpuk.
+- **Perbaikan Bug Modal "Posting Foto Perjalanan" Tertutup Saat Mengetik & Layout Layar (`GlassModal.jsx`, `ActivitiesPage.jsx`)**:
+  - Memperbaiki *focus-stealing bug* di `GlassModal` dengan menyimpan `onClose` di ref (sehingga mengetik di input tidak lagi memindahkan fokus ke tombol tutup `X` dan menutup modal saat menekan Spasi/Enter), menambahkan proteksi backdrop `e.target === e.currentTarget`, `e.preventDefault()`, dan `type="button"` pada tombol non-submit.
+  - Merender `GlassModal` via `createPortal(..., document.body)` dengan ruang backdrop lega (`p-4 sm:p-6 md:p-8`) serta batas tinggi `max-h-[85vh] overflow-y-auto` agar proporsional di semua layar.
+  - Menghapus sisa data uji dummy `QA Tester & Bogor!` dari tabel `activity_posts` agar feed awal bersih (`[]`).
+
+### Removed
+- **Penghapusan Fitur Artikel / Artikel & Info (`ActivitiesPage.jsx`, `TouristDetailPage.jsx`, `App.jsx`, `i18n.js`, `MascotWritingAnimation.tsx`, `AdminPostController.php`, `AdminPostWebController.php`, `Post.php`, `admin/posts/`, `layouts/admin.blade.php`, `routes/web.php`, `routes/api.php`)**:
+  - Menghapus seluruh tab **Artikel & Info**, modal pembaca artikel, artikel terkait destinasi, menu admin **Kelola Postingan**, beserta controller, model, view, rute, dan test khusus artikel agar halaman Aktivitas terfokus pada tab **Kamu** dan **Komunitas**.
+
+---
+
 ## [1.5.0] - 2026-11-30
 
 ### Added

@@ -1,17 +1,28 @@
-import { Suspense, lazy, memo, useCallback, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import GlassModal from '../ui/GlassModal'
 import SafeImage from '../ui/SafeImage'
 import SabahMascot from '../ui/SabahMascot'
 import ScrollToTopButton from '../ui/ScrollToTopButton'
+import ActivityDetailModal from '../ui/ActivityDetailModal'
 
 const NotificationDrawer = lazy(() => import('../ui/NotificationDrawer'))
 import {
   AlertTriangleIcon,
   BellIcon,
   CameraIcon,
+  CheckIcon,
+  EyeIcon,
+  EyeOffIcon,
+  HeartIcon,
   MapPinIcon,
+  MessageCircleIcon,
+  MoreHorizontalIcon,
+  PinIcon,
   PlusIcon,
   RefreshIcon,
+  ShareIcon,
+  TrashIcon,
   UserIcon,
 } from '../ui/VectorIcons'
 import { apiFetch } from '../../utils/api'
@@ -32,8 +43,15 @@ function ActivitiesPage({
   onRequireLogin,
   onOpenProfile,
 }) {
-  const { language, t } = usePreferences()
-  const [subTab, setSubTab] = useState('Kamu')
+  const { language, t, tDynamic } = usePreferences()
+  const isAdmin = currentUser?.role === 'admin'
+  const [subTab, setSubTab] = useState(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('post') ? 'Komunitas' : 'Kamu'
+    } catch {
+      return 'Kamu'
+    }
+  })
   const [showNotificationDrawer, setShowNotificationDrawer] = useState(false)
   const [reloadTick, setReloadTick] = useState(0)
 
@@ -41,6 +59,16 @@ function ActivitiesPage({
   const [communityActivities, setCommunityActivities] = useState([])
   const [loadedKey, setLoadedKey] = useState('')
   const [hasError, setHasError] = useState(false)
+
+  // Interaksi sosial, notifikasi DB, moderasi admin, & toast
+  const [activePostId, setActivePostId] = useState(null)
+  const [openAdminMenuId, setOpenAdminMenuId] = useState(null)
+  const [socialNotifications, setSocialNotifications] = useState([])
+  const [unreadSocialCount, setUnreadSocialCount] = useState(0)
+  const [toastMessage, setToastMessage] = useState('')
+  const toastTimerRef = useRef(0)
+  const deepLinkHandledRef = useRef(false)
+  const likingIdsRef = useRef(new Set())
 
   const [showPostModal, setShowPostModal] = useState(false)
   const [postCaption, setPostCaption] = useState('')
@@ -53,8 +81,79 @@ function ActivitiesPage({
 
   const fileInputRef = useRef(null)
   const scrollContainerRef = useRef(null)
-  const requestKey = `${isLoggedIn}|${currentUser?.id || ''}|${currentUser?.name || ''}|${reloadTick}`
+  const requestKey = `${isLoggedIn}|${currentUser?.id || ''}|${currentUser?.name || ''}|${currentUser?.role || ''}|${reloadTick}`
   const isLoading = loadedKey !== requestKey
+
+  const showToast = useCallback((message) => {
+    setToastMessage(message)
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current)
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastMessage('')
+    }, 2600)
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current)
+    }
+  }, [])
+
+  // Tutup dropdown moderasi admin saat klik di luar
+  useEffect(() => {
+    if (openAdminMenuId === null) return undefined
+    const handleOutsideClick = () => setOpenAdminMenuId(null)
+    window.addEventListener('click', handleOutsideClick)
+    return () => window.removeEventListener('click', handleOutsideClick)
+  }, [openAdminMenuId])
+
+  // Fetch daftar notifikasi interaksi sosial (like, komentar, balasan) dari database
+  const fetchSocialNotifications = useCallback(async () => {
+    if (!isLoggedIn) return
+    try {
+      const res = await apiFetch('/api/notifications')
+      if (!res.ok) return
+      const json = await res.json()
+      if (Array.isArray(json?.data)) {
+        setSocialNotifications(json.data)
+      }
+      if (typeof json?.unread_count === 'number') {
+        setUnreadSocialCount(json.unread_count)
+      }
+    } catch {
+      // Abaikan kegagalan polling notifikasi latar belakang
+    }
+  }, [isLoggedIn])
+
+  useEffect(() => {
+    if (!isLoggedIn) return undefined
+
+    let active = true
+    const runFetch = () => {
+      if (active) void fetchSocialNotifications()
+    }
+
+    const initTimer = window.setTimeout(runFetch, 0)
+    const handleVisibility = () => {
+      if (!document.hidden) runFetch()
+    }
+    const intervalId = window.setInterval(() => {
+      if (!document.hidden) runFetch()
+    }, 25000)
+
+    window.addEventListener('focus', runFetch)
+    document.addEventListener('visibilitychange', handleVisibility)
+
+    return () => {
+      active = false
+      window.clearTimeout(initTimer)
+      window.clearInterval(intervalId)
+      window.removeEventListener('focus', runFetch)
+      document.removeEventListener('visibilitychange', handleVisibility)
+    }
+  }, [isLoggedIn, fetchSocialNotifications])
+
+  const visibleSocialNotifications = isLoggedIn ? socialNotifications : []
+  const visibleUnreadSocialCount = isLoggedIn ? unreadSocialCount : 0
 
   // Fetch daftar postingan aktivitas dari API database
   useEffect(() => {
@@ -85,6 +184,11 @@ function ActivitiesPage({
               title: item.title,
               location: item.location,
               isOtherUser: !isMine,
+              likesCount: Number(item.likes_count ?? 0),
+              commentsCount: Number(item.comments_count ?? 0),
+              isLiked: Boolean(item.is_liked),
+              isPinned: Boolean(item.is_pinned),
+              isHidden: Boolean(item.is_hidden),
             }
           }
 
@@ -97,6 +201,22 @@ function ActivitiesPage({
           }
 
           setCommunityActivities(allMapped)
+
+          // Buka otomatis modal postingan jika pengguna membuka tautan share (?post=ID)
+          if (!deepLinkHandledRef.current) {
+            try {
+              const sharedPostId = new URLSearchParams(window.location.search).get('post')
+              if (sharedPostId) {
+                const matched = allMapped.find((p) => String(p.id) === String(sharedPostId))
+                if (matched) {
+                  deepLinkHandledRef.current = true
+                  setActivePostId(matched.id)
+                }
+              }
+            } catch {
+              // Abaikan jika URL tidak valid
+            }
+          }
         } else {
           setMyActivities([])
           setCommunityActivities([])
@@ -121,6 +241,198 @@ function ActivitiesPage({
       isMounted = false
     }
   }, [requestKey, isLoggedIn, currentUser])
+
+  const activePost = useMemo(() => {
+    if (activePostId === null) return null
+    return (
+      communityActivities.find((p) => Number(p.id) === Number(activePostId)) ||
+      myActivities.find((p) => Number(p.id) === Number(activePostId)) ||
+      null
+    )
+  }, [activePostId, communityActivities, myActivities])
+
+  const updatePostInLists = useCallback((postId, updater) => {
+    const apply = (list) => {
+      const updated = list.map((item) => (Number(item.id) === Number(postId) ? updater(item) : item))
+      return [...updated].sort((a, b) => Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned)))
+    }
+    setMyActivities(apply)
+    setCommunityActivities(apply)
+  }, [])
+
+  const handleToggleLike = useCallback(async (post) => {
+    if (!isLoggedIn) {
+      onRequireLogin?.()
+      return
+    }
+    if (!post?.id || String(post.id).startsWith('post-')) return
+    if (likingIdsRef.current.has(post.id)) return
+
+    likingIdsRef.current.add(post.id)
+    const prevLiked = Boolean(post.isLiked)
+    const prevCount = Number(post.likesCount ?? 0)
+    const nextLiked = !prevLiked
+    const nextCount = Math.max(0, prevCount + (nextLiked ? 1 : -1))
+
+    // Optimistic UI update
+    updatePostInLists(post.id, (item) => ({
+      ...item,
+      isLiked: nextLiked,
+      likesCount: nextCount,
+    }))
+
+    try {
+      const res = await apiFetch(`/api/activities/${post.id}/like`, {
+        method: 'POST',
+      })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const json = await res.json()
+      updatePostInLists(post.id, (item) => ({
+        ...item,
+        isLiked: Boolean(json.liked),
+        likesCount: Number(json.likes_count ?? nextCount),
+      }))
+    } catch {
+      // Rollback bila gagal menyimpan ke database
+      updatePostInLists(post.id, (item) => ({
+        ...item,
+        isLiked: prevLiked,
+        likesCount: prevCount,
+      }))
+    } finally {
+      likingIdsRef.current.delete(post.id)
+    }
+  }, [isLoggedIn, onRequireLogin, updatePostInLists])
+
+  const handleCommentsCountChange = useCallback(
+    (postId, nextCount) => {
+      updatePostInLists(postId, (item) => ({
+        ...item,
+        commentsCount: Number(nextCount),
+      }))
+    },
+    [updatePostInLists],
+  )
+
+  const handleSharePost = useCallback(
+    async (post) => {
+      if (!post?.id) return
+      const shareUrl = `${window.location.origin}/activities?post=${encodeURIComponent(post.id)}`
+      const isTouchMobile =
+        typeof window !== 'undefined' &&
+        window.matchMedia?.('(pointer: coarse)')?.matches &&
+        typeof navigator !== 'undefined' &&
+        typeof navigator.share === 'function'
+
+      if (isTouchMobile) {
+        try {
+          await navigator.share({
+            title: post.title,
+            text: `${post.title} — ${post.location}`,
+            url: shareUrl,
+          })
+          return
+        } catch (err) {
+          if (err?.name === 'AbortError') return
+        }
+      }
+
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(shareUrl)
+        } else {
+          const tempInput = document.createElement('textarea')
+          tempInput.value = shareUrl
+          tempInput.setAttribute('readonly', '')
+          tempInput.style.position = 'fixed'
+          tempInput.style.opacity = '0'
+          document.body.appendChild(tempInput)
+          tempInput.select()
+          document.execCommand('copy')
+          document.body.removeChild(tempInput)
+        }
+        showToast(t('activities.linkCopiedToast'))
+      } catch {
+        showToast(t('activities.shareFailedToast'))
+      }
+    },
+    [showToast, t],
+  )
+
+  const handleModeratePost = useCallback(
+    async (post, changes) => {
+      if (!isAdmin || !post?.id) return
+      setOpenAdminMenuId(null)
+      const prevPinned = Boolean(post.isPinned)
+      const prevHidden = Boolean(post.isHidden)
+
+      updatePostInLists(post.id, (item) => ({
+        ...item,
+        isPinned: changes.is_pinned !== undefined ? Boolean(changes.is_pinned) : item.isPinned,
+        isHidden: changes.is_hidden !== undefined ? Boolean(changes.is_hidden) : item.isHidden,
+      }))
+
+      try {
+        const res = await apiFetch(`/api/activities/${post.id}/moderate`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(changes),
+        })
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        const json = await res.json()
+        if (json?.data) {
+          updatePostInLists(post.id, (item) => ({
+            ...item,
+            isPinned: Boolean(json.data.is_pinned),
+            isHidden: Boolean(json.data.is_hidden),
+          }))
+        }
+      } catch {
+        updatePostInLists(post.id, (item) => ({
+          ...item,
+          isPinned: prevPinned,
+          isHidden: prevHidden,
+        }))
+      }
+    },
+    [isAdmin, updatePostInLists],
+  )
+
+  const handleMarkSocialRead = useCallback(async (notificationId) => {
+    setSocialNotifications((prev) =>
+      prev.map((n) => (Number(n.id) === Number(notificationId) ? { ...n, is_read: true } : n)),
+    )
+    setUnreadSocialCount((prev) => Math.max(0, prev - 1))
+
+    try {
+      const res = await apiFetch(`/api/notifications/${notificationId}/read`, {
+        method: 'PATCH',
+      })
+      if (res.ok) {
+        const json = await res.json()
+        if (typeof json?.unread_count === 'number') {
+          setUnreadSocialCount(json.unread_count)
+        }
+      }
+    } catch {
+      // Abaikan error sinkronisasi status baca
+    }
+  }, [])
+
+  const handleMarkAllSocialRead = useCallback(async () => {
+    setSocialNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })))
+    setUnreadSocialCount(0)
+    try {
+      await apiFetch('/api/notifications/read-all', { method: 'PATCH' })
+    } catch {
+      // Abaikan error sinkronisasi
+    }
+  }, [])
+
+  const handleOpenPostFromNotification = useCallback((postId) => {
+    setSubTab('Komunitas')
+    setActivePostId(postId)
+  }, [])
 
   const handleClosePostModal = useCallback(() => {
     setUploadedImagePreview(null)
@@ -209,6 +521,11 @@ function ActivitiesPage({
       title: titleText,
       location: locText,
       isOtherUser: false,
+      likesCount: 0,
+      commentsCount: 0,
+      isLiked: false,
+      isPinned: false,
+      isHidden: false,
     }
 
     const prevMy = myActivities
@@ -253,6 +570,11 @@ function ActivitiesPage({
           title: json.data.title,
           location: json.data.location,
           isOtherUser: false,
+          likesCount: Number(json.data.likes_count ?? 0),
+          commentsCount: Number(json.data.comments_count ?? 0),
+          isLiked: Boolean(json.data.is_liked),
+          isPinned: Boolean(json.data.is_pinned),
+          isHidden: Boolean(json.data.is_hidden),
         }
         setMyActivities((prev) => prev.map((p) => (p.id === tempId ? savedPost : p)))
         setCommunityActivities((prev) => prev.map((p) => (p.id === tempId ? savedPost : p)))
@@ -333,12 +655,24 @@ function ActivitiesPage({
               <button
                 type="button"
                 id="btn-notifikasi-aktivitas"
-                onClick={() => setShowNotificationDrawer(true)}
+                onClick={() => {
+                  fetchSocialNotifications()
+                  setShowNotificationDrawer(true)
+                }}
                 title={t('activities.notifTitle')}
                 aria-label={t('activities.notifAria')}
                 className="apple-glass-pill relative flex h-11 w-11 items-center justify-center rounded-full text-[#EBF0EB] transition-all duration-150 hover:bg-white/[0.14] active:scale-[0.97]"
               >
                 <BellIcon className="h-[18px] w-[18px]" />
+                {visibleUnreadSocialCount > 0 && (
+                  <span
+                    id="activities-notif-unread-badge"
+                    aria-label={t('notif.newCount', { count: visibleUnreadSocialCount })}
+                    className="absolute -top-0.5 -right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border border-[#141A14] bg-rose-500 px-1 font-mono text-[10px] font-bold leading-none text-white shadow-sm"
+                  >
+                    {visibleUnreadSocialCount > 9 ? '9+' : visibleUnreadSocialCount}
+                  </span>
+                )}
               </button>
 
               <button
@@ -558,18 +892,24 @@ function ActivitiesPage({
               ) : (
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                   {currentFeed.map((post) => {
-                    const canDelete =
+                    const isOwner =
                       !post.isOtherUser ||
-                      (currentUser &&
-                        ((post.userId && Number(post.userId) === Number(currentUser.id)) ||
-                          post.userName === currentUser.name))
+                      Boolean(
+                        currentUser &&
+                          ((post.userId && Number(post.userId) === Number(currentUser.id)) ||
+                            post.userName === currentUser.name),
+                      )
+                    const canDelete = isOwner || isAdmin
 
                     return (
                       <article
                         key={post.id}
-                        className="apple-glass-card apple-glass-card-hover group flex h-full min-w-0 flex-col rounded-2xl p-3.5 text-left sm:p-4"
+                        data-activity-post-id={post.id}
+                        className={`apple-glass-card apple-glass-card-hover group relative flex h-full min-w-0 flex-col rounded-2xl p-3.5 text-left sm:p-4 ${
+                          post.isHidden ? 'opacity-70 ring-1 ring-amber-400/35' : ''
+                        }`}
                       >
-                        {/* Header Post: Author, Date, and Delete Button */}
+                        {/* Header Post: Author, Date, Badges & Owner/Admin Controls */}
                         <div className="mb-3 flex items-center justify-between gap-2">
                           <button
                             type="button"
@@ -594,45 +934,119 @@ function ActivitiesPage({
                                   </span>
                                 )}
                               </span>
-                              <span className="mt-0.5 block truncate font-mono text-[11px] leading-tight tabular-nums tracking-wide text-[#F5F2EB]/55">
-                                {tDynamic(post.date)}
+                              <span className="mt-0.5 flex flex-wrap items-center gap-1.5 font-mono text-[11px] leading-tight tabular-nums tracking-wide text-[#F5F2EB]/55">
+                                <span className="truncate">{tDynamic(post.date)}</span>
+                                {post.isPinned && (
+                                  <span className="inline-flex items-center gap-0.5 rounded-full border border-[#DFAA63]/35 bg-[#DFAA63]/15 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-[#DFAA63]">
+                                    <PinIcon className="h-2.5 w-2.5" />
+                                    {t('activities.pinnedBadge')}
+                                  </span>
+                                )}
+                                {post.isHidden && (
+                                  <span className="inline-flex items-center gap-0.5 rounded-full border border-amber-400/35 bg-amber-500/15 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-amber-200">
+                                    <EyeOffIcon className="h-2.5 w-2.5" />
+                                    {t('activities.hiddenBadge')}
+                                  </span>
+                                )}
                               </span>
                             </span>
                           </button>
 
-                          {canDelete && (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation()
-                                setPostToDelete(post.id)
-                              }}
-                              title={t('activities.deleteMyTitle')}
-                              aria-label={t('activities.deleteMyAria')}
-                              className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#C8D3C8] transition-colors hover:bg-white/[0.08] hover:text-rose-300 active:scale-95 before:absolute before:-inset-1"
-                            >
-                              <svg
-                                width="15"
-                                height="15"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true"
+                          {isAdmin ? (
+                            <div className="relative shrink-0">
+                              <button
+                                type="button"
+                                data-admin-post-menu-btn={post.id}
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  setOpenAdminMenuId((prev) => (prev === post.id ? null : post.id))
+                                }}
+                                aria-expanded={openAdminMenuId === post.id}
+                                aria-haspopup="menu"
+                                aria-label={t('activities.adminMenuAria')}
+                                title={t('activities.adminMenuAria')}
+                                className="relative flex h-9 w-9 items-center justify-center rounded-full text-[#C8D3C8] transition-colors hover:bg-white/[0.1] hover:text-[#F5F2EB] active:scale-95 before:absolute before:-inset-1"
                               >
-                                <polyline points="3 6 5 6 21 6" />
-                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                                <line x1="10" y1="11" x2="10" y2="17" />
-                                <line x1="14" y1="11" x2="14" y2="17" />
-                              </svg>
-                            </button>
+                                <MoreHorizontalIcon className="h-4 w-4" />
+                              </button>
+
+                              {openAdminMenuId === post.id && (
+                                <div
+                                  role="menu"
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="absolute right-0 z-30 mt-1.5 w-52 overflow-hidden rounded-2xl border border-white/[0.16] bg-[#141F17]/95 p-1.5 text-[12.5px] text-[#F5F2EB] shadow-[0_18px_40px_-10px_rgba(0,0,0,0.75)] backdrop-blur-xl"
+                                >
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => handleModeratePost(post, { is_pinned: !post.isPinned })}
+                                    className="flex min-h-[40px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left font-medium transition-colors hover:bg-white/[0.09]"
+                                  >
+                                    <PinIcon className="h-3.5 w-3.5 shrink-0 text-[#DFAA63]" />
+                                    <span>
+                                      {post.isPinned
+                                        ? t('activities.adminUnpinPost')
+                                        : t('activities.adminPinPost')}
+                                    </span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => handleModeratePost(post, { is_hidden: !post.isHidden })}
+                                    className="flex min-h-[40px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left font-medium transition-colors hover:bg-white/[0.09]"
+                                  >
+                                    {post.isHidden ? (
+                                      <EyeIcon className="h-3.5 w-3.5 shrink-0 text-[#8FB596]" />
+                                    ) : (
+                                      <EyeOffIcon className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+                                    )}
+                                    <span>
+                                      {post.isHidden
+                                        ? t('activities.adminUnhidePost')
+                                        : t('activities.adminHidePost')}
+                                    </span>
+                                  </button>
+                                  <div className="my-1 h-px bg-white/[0.09]" />
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                      setOpenAdminMenuId(null)
+                                      setPostToDelete(post.id)
+                                    }}
+                                    className="flex min-h-[40px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left font-semibold text-rose-300 transition-colors hover:bg-rose-500/15"
+                                  >
+                                    <TrashIcon className="h-3.5 w-3.5 shrink-0" />
+                                    <span>{t('activities.adminDeletePost')}</span>
+                                  </button>
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            canDelete && (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  setPostToDelete(post.id)
+                                }}
+                                title={t('activities.deleteMyTitle')}
+                                aria-label={t('activities.deleteMyAria')}
+                                className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#C8D3C8] transition-colors hover:bg-white/[0.08] hover:text-rose-300 active:scale-95 before:absolute before:-inset-1"
+                              >
+                                <TrashIcon className="h-[15px] w-[15px]" />
+                              </button>
+                            )
                           )}
                         </div>
 
-                        {/* Gambar Postingan */}
-                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.1] bg-[#1B261B]">
+                        {/* Gambar Postingan (klik buka detail & komentar) */}
+                        <button
+                          type="button"
+                          onClick={() => setActivePostId(post.id)}
+                          aria-label={t('activities.commentAria')}
+                          className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.1] bg-[#1B261B] text-left"
+                        >
                           <SafeImage
                             src={post.image}
                             fallback={DEFAULT_IMAGE_PLACEHOLDER}
@@ -641,17 +1055,79 @@ function ActivitiesPage({
                             loading="lazy"
                             decoding="async"
                           />
-                        </div>
+                        </button>
 
-                        {/* Konten Keterangan */}
+                        {/* Konten Keterangan & Lokasi */}
                         <div className="mt-3 flex flex-1 flex-col">
-                          <h3 className="line-clamp-2 text-[14px] font-bold leading-snug text-[#EBF0EB] transition-colors group-hover:text-[#E2D7B5]">
-                            {post.title}
-                          </h3>
+                          <button
+                            type="button"
+                            onClick={() => setActivePostId(post.id)}
+                            className="text-left"
+                          >
+                            <h3 className="line-clamp-2 text-[14px] font-bold leading-snug text-[#EBF0EB] transition-colors group-hover:text-[#E2D7B5]">
+                              {post.title}
+                            </h3>
+                          </button>
                           <p className="mt-auto flex items-center gap-1.5 pt-2 text-[12px] text-[#C8D3C8]">
                             <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#E2D7B5]" />
                             <span className="truncate">{post.location}</span>
                           </p>
+                        </div>
+
+                        {/* Action Bar Bergaya Instagram: Like, Komentar, & Bagikan */}
+                        <div className="mt-3 flex items-center justify-between border-t border-white/[0.08] pt-2.5">
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              data-post-like-btn={post.id}
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                handleToggleLike(post)
+                              }}
+                              aria-pressed={Boolean(post.isLiked)}
+                              aria-label={
+                                post.isLiked
+                                  ? t('activities.unlikeAria')
+                                  : t('activities.likeAria')
+                              }
+                              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[12.5px] font-semibold transition-all duration-150 active:scale-95 ${
+                                post.isLiked
+                                  ? 'bg-rose-500/15 text-rose-400'
+                                  : 'text-[#C8D3C8] hover:bg-white/[0.08] hover:text-[#F5F2EB]'
+                              }`}
+                            >
+                              <HeartIcon className="h-[17px] w-[17px]" filled={Boolean(post.isLiked)} />
+                              <span className="font-mono tabular-nums">{post.likesCount ?? 0}</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              data-post-comment-btn={post.id}
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                setActivePostId(post.id)
+                              }}
+                              aria-label={t('activities.commentAria')}
+                              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[12.5px] font-semibold text-[#C8D3C8] transition-colors duration-150 hover:bg-white/[0.08] hover:text-[#F5F2EB] active:scale-95"
+                            >
+                              <MessageCircleIcon className="h-[17px] w-[17px]" />
+                              <span className="font-mono tabular-nums">{post.commentsCount ?? 0}</span>
+                            </button>
+                          </div>
+
+                          <button
+                            type="button"
+                            data-post-share-btn={post.id}
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              handleSharePost(post)
+                            }}
+                            aria-label={t('activities.shareAria')}
+                            title={t('activities.shareAria')}
+                            className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-xl text-[#C8D3C8] transition-colors duration-150 hover:bg-white/[0.08] hover:text-[#E2D7B5] active:scale-95"
+                          >
+                            <ShareIcon className="h-4 w-4" />
+                          </button>
                         </div>
                       </article>
                     )
@@ -816,7 +1292,7 @@ function ActivitiesPage({
             {t('activities.deleteModalTitle')}
           </h3>
           <p className="mt-1.5 text-[12.5px] text-[#C8D3C8]">
-            {t('activities.deleteModalDesc')}
+            {isAdmin ? t('activities.deleteModalDescAdmin') : t('activities.deleteModalDesc')}
           </p>
           <div className="mt-5 flex gap-2.5">
             <button
@@ -838,7 +1314,21 @@ function ActivitiesPage({
         </div>
       </GlassModal>
 
-      {/* Drawer Notifikasi */}
+      {/* Modal Detail Postingan & Komentar Bertingkat */}
+      <ActivityDetailModal
+        post={activePost}
+        isOpen={Boolean(activePost)}
+        onClose={() => setActivePostId(null)}
+        isLoggedIn={isLoggedIn}
+        currentUser={currentUser}
+        onRequireLogin={onRequireLogin}
+        onToggleLike={handleToggleLike}
+        onSharePost={handleSharePost}
+        onCommentsCountChange={handleCommentsCountChange}
+        onOpenAuthorProfile={handleOpenAuthorProfile}
+      />
+
+      {/* Drawer Notifikasi (termasuk Like, Komentar, & Balasan dari Database) */}
       {showNotificationDrawer && (
         <Suspense fallback={null}>
           <NotificationDrawer
@@ -847,9 +1337,30 @@ function ActivitiesPage({
             tourists={tourists}
             favorites={favorites}
             onSelectPlace={onSelectPlace}
+            socialNotifications={visibleSocialNotifications}
+            onMarkSocialRead={handleMarkSocialRead}
+            onMarkAllSocialRead={handleMarkAllSocialRead}
+            onOpenActivityPost={handleOpenPostFromNotification}
           />
         </Suspense>
       )}
+
+      {/* Toast Feedback Salin Tautan */}
+      {toastMessage &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            role="status"
+            aria-live="polite"
+            className="pointer-events-none fixed inset-x-0 bottom-24 z-[2200] flex justify-center px-4"
+          >
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#8FB596]/35 bg-[#152218]/95 px-4 py-2.5 text-[12.5px] font-semibold text-[#F5F2EB] shadow-[0_14px_34px_-8px_rgba(0,0,0,0.68)] backdrop-blur-xl">
+              <CheckIcon className="h-4 w-4 text-[#86efac]" />
+              <span>{toastMessage}</span>
+            </div>
+          </div>,
+          document.body,
+        )}
       </div>
 
       <ScrollToTopButton
